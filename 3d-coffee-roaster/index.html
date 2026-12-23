@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://pagecrate-templates.github.io/3d-coffee-roaster/">
+<title>Halfpast Coffee | Roasted to the minute you choose, in Duluth</title>
+<meta name="description" content="Choose the minute your coffee comes out of the roaster. Halfpast roasts Ethiopian, Colombian and Sumatran beans to order in Duluth, Minnesota.">
+<meta property="og:title" content="Halfpast Coffee">
+<meta property="og:description" content="Choose the minute your coffee comes out of the roaster.">
+<meta property="og:image" content="https://pagecrate-templates.github.io/3d-coffee-roaster/img/share.jpg">
+<meta name="theme-color" content="#E07F45">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<!-- Details for Google. Change these to match your shop. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Store","name":"Halfpast Coffee","description":"Coffee roasted to order","telephone":"+1-218-555-0147","address":{"@type":"PostalAddress","streetAddress":"38 Canal Row","addressLocality":"Duluth","addressRegion":"MN","addressCountry":"US"},"openingHours":["We-Fr 07:00-15:00","Sa 08:00-14:00"]}
+</script>
+</head>
+<body>
+<div style="background:#181715;color:#fff;font:500 16px/1.3 system-ui,sans-serif;padding:10px 20px;display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:center;align-items:center;position:relative;z-index:1"><span>This is a template preview.</span><a href="https://sathvik646.gumroad.com/l/3d-coffee-roaster" style="color:#fff;font-weight:700;padding:8px 0;text-decoration:underline;text-underline-offset:4px">Get this template, $49</a></div>
+<a class="skip" href="#build">Skip to ordering</a>
+<header class="top">
+  <a class="name" href="#roast">Halfpast</a>
+  <nav aria-label="Main"><a href="#grind">Grind</a><a class="opt" href="#cafes">For cafés</a><a class="opt" href="#visit">Visit</a></nav>
+  <a class="btn small" href="#build">Order a bag</a>
+</header>
+
+<main>
+<div class="stage" id="stage">
+  <div class="view" id="view">
+    <img class="poster" src="img/roaster.webp" width="1200" height="1100" alt="Open-fronted coffee roaster with brown beans tumbling in the drum">
+    <canvas id="scene" role="img" aria-label="A coffee roaster. As you scroll, its beans drop to the cooling tray, get ground and fill a bag."></canvas>
+  </div>
+
+  <!-- 1. THE ROAST -->
+  <section class="s hero" id="roast">
+    <div class="copy">
+      <h1>Say when</h1>
+      <p class="lead">Drag the clock. Your coffee comes out of our roaster at the minute you stop it.</p>
+    </div>
+    <div class="clock" id="clock">
+      <div class="read"><output class="big" id="t-time">10:45</output><p><strong id="t-name">Medium</strong> <span id="t-says">Caramel and toasted nuts. Most people stop here.</span></p></div>
+      <div class="curve">
+        <svg viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path id="c-all"/><path id="c-done"/></svg>
+        <span class="mark" style="--at:5">Yellow</span><span class="mark" style="--at:9.5">First crack</span><span class="mark end" style="--at:13">Second crack</span>
+        <i class="knob" id="knob"></i>
+        <input type="range" id="time" min="0" max="14" step="0.25" value="10.75" aria-label="Minutes in the roaster">
+      </div>
+      <div class="under"><span id="t-temp">405°F in the drum</span><button type="button" id="pause" hidden>Stop the drum</button></div>
+    </div>
+  </section>
+
+  <!-- 2. COOLING -->
+  <section class="s cool" id="cool">
+    <div class="copy">
+      <h2>Out of the fire, four minutes to cool</h2>
+      <p>Beans keep cooking after they leave the drum. So we drop them on a cold steel tray and stir until you can hold a handful.</p>
+      <p>We roast on Wednesdays and Fridays, one drum per order day. Your bag goes in the mail that afternoon with the minute written on it.</p>
+    </div>
+  </section>
+
+  <!-- 3. GRIND: the choices come from config.js -->
+  <section class="s grind" id="grind">
+    <div class="copy">
+      <h2>How do you make it?</h2>
+      <fieldset class="picks" id="grinds"><legend class="vh">Grind</legend></fieldset>
+    </div>
+  </section>
+
+  <!-- 4. BUILD A BAG: beans, sizes and prices come from config.js -->
+  <section class="s build" id="build">
+    <form class="copy" id="builder" onsubmit="return false">
+      <h2>Your bag</h2>
+      <noscript><p>Ordering here needs JavaScript. You can also call us on (218)&nbsp;555-0147.</p></noscript>
+      <fieldset class="rows" id="beans"><legend>Beans</legend></fieldset>
+      <div class="field"><label for="time2">Minutes in the roaster</label><div class="inline"><input type="range" id="time2" min="0" max="14" step="0.25" value="10.75"><output id="b-time">10:45</output></div></div>
+      <p class="warn" id="warn" role="status" hidden></p>
+      <fieldset class="chips" id="sizes"><legend>Size</legend></fieldset>
+      <fieldset class="chips" id="bags"><legend>Bag</legend></fieldset>
+      <fieldset class="chips" id="often"><legend>How often</legend></fieldset>
+      <div class="field"><label for="for">Name on the label</label><input id="for" maxlength="14" placeholder="Leave empty for none" autocomplete="off"></div>
+      <div class="total"><p><span id="total">$18</span> <span id="per"></span></p><a class="btn" id="go" href="#order">Order this bag</a></div>
+    </form>
+  </section>
+</div>
+
+<!-- ORDER FORM: get a free key at web3forms.com and paste it in place of YOUR_WEB3FORMS_ACCESS_KEY. -->
+<section class="order" id="order">
+  <div>
+    <h2>Where should it go?</h2>
+    <p class="sum" id="sum">Tell us what you'd like and where to send it.</p>
+    <p>We email you a payment link the same day. Nothing is roasted until you've paid.</p>
+  </div>
+  <form id="form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+    <input type="hidden" name="subject" value="New coffee order">
+    <input type="hidden" name="order" id="order-text" value="">
+    <input type="checkbox" name="botcheck" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="field half"><label for="who">Name</label><input id="who" name="name" autocomplete="name" required></div>
+    <div class="field half"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="addr">Address</label><textarea id="addr" name="address" rows="3" autocomplete="street-address" required></textarea></div>
+    <div class="field"><label for="note">Anything else</label><input id="note" name="note"></div>
+    <button class="btn" type="submit">Send the order</button>
+    <p id="sent" role="status"></p>
+  </form>
+</section>
+
+<section class="cafes" id="cafes">
+  <h2>For cafés and offices</h2>
+  <div class="two">
+    <table>
+      <thead><tr><th scope="col">Each week</th><th scope="col">Per pound</th></tr></thead>
+      <tbody><tr><th scope="row">10 to 25 lb</th><td>$13.50</td></tr><tr><th scope="row">25 to 60 lb</th><td>$12.25</td></tr><tr><th scope="row">Over 60 lb</th><td>$11.00</td></tr></tbody>
+    </table>
+    <div><p>Pick your minute once and we keep to it. We drive within forty miles of Duluth on Thursdays and mail to everyone else.</p>
+    <p>First time? Come and taste six stops from one drum, side by side. It takes an hour and there's no bill.</p>
+    <p><a class="btn" href="mailto:hello@example.com?subject=Coffee%20for%20our%20place">Write to us about a trial</a></p></div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div><h2>Come and hear it crack</h2>
+  <p>First crack sounds like popcorn in the next room. Stand by the roaster on a Wednesday or Friday around 9:30 and you'll catch it.</p></div>
+  <dl>
+    <div><dt>Where</dt><dd>38 Canal Row, Duluth, MN<br><a href="https://www.google.com/maps/search/?api=1&amp;query=38+Canal+Row+Duluth+MN">Get directions</a></dd></div>
+    <div><dt>When</dt><dd>Wednesday to Friday, 7 to 3<br>Saturday, 8 to 2</dd></div>
+    <div><dt>Call</dt><dd><a href="tel:+12185550147">(218) 555-0147</a></dd></div>
+    <div><dt>Mail</dt><dd>$5 anywhere in the US, free from two bags</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer><p class="name">Halfpast</p><p>Halfpast Coffee, 38 Canal Row, Duluth</p></footer>
+<script src="config.js"></script>
+<script src="js/site.js"></script>
+<div style="background:#181715;color:#fff;font:500 16px/1.3 system-ui,sans-serif;padding:10px 20px;display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:center;align-items:center;position:relative;z-index:1"><span>This is a template preview.</span><a href="https://sathvik646.gumroad.com/l/3d-coffee-roaster" style="color:#fff;font-weight:700;padding:8px 0;text-decoration:underline;text-underline-offset:4px">Get this template, $49</a></div>
+<script>document.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();alert('This is a template preview, so nothing was sent. In your copy, this form emails you the message.');},true);</script>
+</body>
+</html>

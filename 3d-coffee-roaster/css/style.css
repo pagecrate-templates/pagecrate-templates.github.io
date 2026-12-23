@@ -1,0 +1,130 @@
+/* The page has two colours, --page and --ink. Both follow the roast, and are set by the clock (see "page" in config.js). */
+:root{--page:#E07F45;--ink:#1C0D07;--head:68px;--gut:clamp(20px,4.4vw,72px);--ease:cubic-bezier(.22,1,.36,1)}
+@font-face{font-family:"Dela Gothic One";src:url(../fonts/dela-gothic-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Albert Sans";font-weight:400;src:url(../fonts/albert-sans-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Albert Sans";font-weight:600;src:url(../fonts/albert-sans-600.woff2) format("woff2");font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:var(--head)}
+body{margin:0;background:var(--page);color:var(--ink);font:400 19px/1.5 "Albert Sans",sans-serif}
+h1,h2,.name,.big,#total{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(36px,4.4vw,72px);line-height:1.02;text-wrap:balance}
+p{margin:0;text-wrap:pretty}a{color:inherit}img{display:block}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0}
+[hidden]{display:none!important}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.skip{position:absolute;left:12px;top:-90px;z-index:20;background:var(--ink);color:var(--page);padding:14px 20px}.skip:focus{top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 28px;background:var(--ink);color:var(--page);border:2px solid var(--ink);border-radius:999px;font:600 19px/1.2 "Albert Sans",sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .25s var(--ease)}
+.btn:hover{transform:scale(1.04)}.btn:active{transform:scale(.98)}
+.btn.small{min-height:44px;padding:6px 20px;font-size:17px}
+.btn[aria-disabled=true]{opacity:.55;transform:none;cursor:not-allowed}
+
+.top{position:sticky;top:0;z-index:5;height:var(--head);display:flex;align-items:center;gap:28px;padding:0 var(--gut);background:var(--page)}
+.top .name{font-size:25px;text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:26px}.top nav a{font-weight:600;text-decoration:none;padding:10px 0}.top nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+
+/* The picture stays put while the four parts of the story scroll past it */
+.stage{position:relative}
+.view{position:sticky;top:var(--head);height:calc(100vh - var(--head));height:calc(100svh - var(--head));margin-bottom:calc(var(--head) - 100vh);margin-bottom:calc(var(--head) - 100svh);overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.gl #scene{opacity:1}.gl .poster{display:none}
+.poster{position:absolute;right:3%;top:2%;height:80%;width:auto;max-width:62%;object-fit:contain}
+.s{position:relative;min-height:calc(100vh - var(--head));min-height:calc(100svh - var(--head));padding:0 var(--gut);pointer-events:none}
+.s .copy,.clock{pointer-events:auto}
+.s+.s{margin-top:34vh}
+.hero{display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(20px,5vh,64px) 22px}
+h1{font-size:clamp(64px,11.6vw,208px);line-height:.86;max-width:4em}
+.lead{font-size:clamp(20px,1.7vw,27px);line-height:1.36;max-width:21em;margin-top:26px}
+.hero .copy{max-width:47vw}
+.read{display:flex;align-items:end;gap:22px;max-width:46vw}
+.big{font-size:clamp(54px,6.4vw,104px);line-height:.9;min-width:3.75em}
+.read p{line-height:1.3;max-width:17em;min-height:3.9em;display:flex;flex-direction:column;justify-content:end}.read strong{font-size:23px;font-weight:600}
+.curve{position:relative;height:118px;margin-top:4px}
+.curve svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.curve path{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}#c-done{stroke-width:9;stroke-linecap:round}
+.mark{position:absolute;left:calc(var(--at)/14*100%);bottom:0;font-size:16px;font-weight:600;padding-left:9px;border-left:2px solid var(--ink);line-height:1.1;padding-top:14px;white-space:nowrap}
+.knob{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--ink);border:4px solid var(--page);box-shadow:0 0 0 2px var(--ink);pointer-events:none}
+.knob::after{content:"";position:absolute;inset:9px 16px;background:var(--page);border-radius:2px}
+.curve input{position:absolute;inset:0;width:calc(100% + 44px);height:100%;margin:0 -22px;opacity:0;cursor:grab;touch-action:pan-y}
+.curve input{-webkit-appearance:none;appearance:none}.curve input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:118px}.curve input::-moz-range-thumb{width:44px;height:118px;border:0}
+.curve input:active{cursor:grabbing}
+.curve:focus-within .knob{outline:3px solid var(--ink);outline-offset:5px}
+.under{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.under button{font:600 17px/1 "Albert Sans",sans-serif;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:5px;min-height:44px;cursor:pointer;padding:0}
+
+.mark.end{border:0;border-right:2px solid;padding:14px 9px 0 0;left:auto;right:calc((1 - var(--at)/14)*100%)}
+html:not(.js) :is(.clock,#grinds,#builder>:not(h2,noscript)){display:none}
+.cool{display:flex;align-items:center;justify-content:flex-end}
+.cool .copy{width:min(41vw,600px);display:grid;gap:22px}.cool p{font-size:21px;max-width:28em}
+.grind{display:flex;align-items:center}.grind .copy{width:min(40vw,600px)}
+.picks{margin-top:30px}
+.picks label{display:grid;grid-template-columns:44px 1fr;align-items:center;padding:13px 0;border-top:2px solid;cursor:pointer;position:relative}
+.picks label:last-child{border-bottom:2px solid}
+.picks b{font-size:25px;font-weight:600;line-height:1.2;transition:transform .35s var(--ease)}
+.picks small{grid-column:2;font-size:17px;display:none}
+.picks input,.rows input,.chips input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.picks i{width:26px;height:26px;border:2px solid;border-radius:50%}
+.picks :checked~i{background:var(--ink);box-shadow:inset 0 0 0 5px var(--page)}.picks :checked~small{display:block}
+label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.build{display:flex;align-items:center;justify-content:flex-end;padding-block:20px}
+.build .copy{width:min(43vw,620px);display:grid;grid-template-columns:auto 1fr;gap:12px 32px}.build .copy>*{grid-column:1/-1}.build #sizes{grid-column:1}.build #bags{grid-column:2}.build .chips label{padding:6px 14px}
+.build h2{font-size:clamp(34px,3.2vw,52px)}
+.build legend,.field label{font-weight:600;font-size:17px;margin-bottom:6px}
+.rows label{position:relative;display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:7px 16px;border:2px solid;margin-top:-2px;cursor:pointer;line-height:1.3}
+.rows b{font-weight:600}.rows small{font-size:16px;grid-column:1}.rows .p{grid-row:1;grid-column:2;font-weight:600}
+.chips>div{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;display:flex;align-items:center;gap:9px;min-height:44px;padding:6px 18px;border:2px solid;border-radius:999px;font-weight:600;font-size:17px;cursor:pointer}
+.chips em{width:20px;height:20px;border-radius:50%;background:var(--c);border:1.5px solid}
+.rows label:has(:checked),.chips label:has(:checked){background:var(--ink);color:var(--page);border-color:var(--ink)}
+.field{display:grid}.field input:not([type=range]),.field textarea{width:100%;min-height:52px;padding:11px 15px;background:transparent;border:2px solid var(--ink);border-radius:0;color:var(--ink);font:400 19px/1.35 "Albert Sans",sans-serif;scroll-margin-top:120px}
+.field ::placeholder{color:var(--ink);opacity:.8}
+.inline{display:flex;gap:18px;align-items:center}.inline output{font-weight:600;font-size:21px;min-width:2.8em;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]#time2{flex:1;min-width:0;height:44px;accent-color:var(--ink);cursor:pointer;margin:0}
+.warn{font-weight:600}.warn button{font:inherit;background:none;border:0;padding:8px 0;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.total{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:2px solid;padding-top:16px}
+#total{font-size:46px;line-height:1}
+
+.order,.cafes,.visit{position:relative;padding:clamp(72px,10vw,150px) var(--gut)}
+.order{display:grid;grid-template-columns:5fr 6fr;gap:48px clamp(40px,8vw,140px);border-top:2px solid;margin-top:16vh}
+.order>div{display:grid;gap:22px;align-content:start}.sum{font-size:23px;font-weight:600;line-height:1.35}
+#form{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-content:start}#form>*{grid-column:span 2}#form>.half{grid-column:span 1}
+#form .btn{justify-self:start}#sent{font-weight:600}.err{font-weight:600;font-size:17px;margin-top:5px}
+.bad{outline:3px solid var(--ink)}
+.cafes{background:var(--ink);color:var(--page)}.cafes :focus-visible{outline-color:var(--page)}
+.cafes .btn{background:var(--page);color:var(--ink);border-color:var(--page)}
+.two{display:grid;grid-template-columns:7fr 5fr;gap:44px clamp(40px,7vw,120px);margin-top:48px;align-items:end}.two>div{display:grid;gap:18px}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-weight:600}td{text-align:right}
+thead th{font-size:17px;padding-bottom:10px}thead th+th{text-align:right}
+tbody th,tbody td{border-top:2px solid;padding:16px 0;font:400 clamp(24px,3vw,46px)/1.1 "Dela Gothic One",sans-serif;letter-spacing:-.02em}
+.visit{display:grid;grid-template-columns:7fr 5fr;gap:44px clamp(40px,8vw,140px)}.visit p{font-size:22px;max-width:27em;margin-top:24px}.visit h2{font-size:clamp(44px,7vw,120px);line-height:.94}
+dl{margin:0;align-self:end}dl div{display:grid;grid-template-columns:90px 1fr;padding:14px 0;border-top:2px solid}dt{font-weight:600}dd{margin:0}dd a{display:inline-block;padding:6px 0}
+footer{padding:0 var(--gut) 34px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;overflow:hidden}
+footer .name{font-size:min(17vw,300px);line-height:.8;letter-spacing:-.05em}
+
+@media(max-width:860px){
+  :root{--head:60px}
+  body{font-size:18px}
+  .top{gap:18px}.top .name{font-size:22px}.top .opt{display:none}
+  .view{height:43vh;height:43svh;margin-bottom:0;background:var(--page);z-index:3}
+  .poster{position:static;margin:auto;height:100%;max-width:100%}
+  .s{min-height:0;padding-block:18px 40px}.s+.s{margin-top:0}
+  .s:not(.hero){min-height:72svh;padding-top:44px}
+  .hero{min-height:calc(57svh - 60px);display:block}.build .copy{gap:18px}.build #sizes,.build #bags{grid-column:1/-1}.build h2{font-size:38px}.hero .copy,.read,.cool .copy,.grind .copy,.build .copy{width:auto;max-width:none}
+  h1{font-size:15.6vw;line-height:1.05;white-space:nowrap}.lead{font-size:18px;line-height:1.3;margin-top:6px;max-width:26em}
+  .curve input{width:calc(100% + 40px);margin:0 -20px}.curve input::-webkit-slider-thumb{width:40px}.curve input::-moz-range-thumb{width:40px}
+  .hero .clock{margin-top:16px}.read{gap:16px}.big{font-size:46px}.read p{min-height:4.4em;font-size:17px}.read strong{font-size:19px}
+  .curve{height:92px}.mark{font-size:14px;padding-left:6px}
+  .cool{display:block}.cool p{font-size:19px}
+  .build{display:block}
+  .order,.two,.visit{grid-template-columns:minmax(0,1fr)}.order{margin-top:0}
+  html{scroll-padding-top:calc(var(--head) + 43svh)}
+  #order,#cafes,#visit{scroll-margin-top:-43svh}#roast{scroll-margin-top:calc(43svh + 60px)}
+}
+@media(max-width:1100px){.mark:nth-of-type(2){border:0;border-right:2px solid;padding:14px 9px 0 0;left:auto;right:calc((1 - var(--at)/14)*100%)}}
+@media(max-width:1240px){.build #sizes,.build #bags{grid-column:1/-1}}
+@media(max-width:860px) and (max-height:760px){.view{height:39svh}.hero{min-height:calc(61svh - 60px)}}
+@media(max-width:480px){.btn.small{padding:6px 16px}#form>.half{grid-column:span 2}.total .btn{padding:10px 20px}.chips label{padding:6px 14px}.mark{font-size:13px}.mark:nth-of-type(1){display:none}.mark.end,.mark:nth-of-type(2){padding-right:6px}}
+@media(max-height:760px) and (min-width:861px){.build .copy{gap:8px 28px}h1{font-size:clamp(64px,10vw,150px)}.lead{margin-top:16px}.curve{height:96px}.rows label{padding-block:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+@media(min-width:481px) and (max-width:860px){.lead{margin-top:28px}}
+@media(max-width:480px){.mark{font-size:11.5px;letter-spacing:-.01em}.mark.end,.mark:nth-of-type(2){padding-right:5px}}
