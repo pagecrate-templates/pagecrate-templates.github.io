@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free 3D coffee bag mockup maker, no sign-up | Pagecrate</title>
-<meta name="description" content="Put your label on a 3D coffee bag, turn it, and save a PNG up to 3,200 pixels wide with a clear background if you want one. Free, no account, no watermark.">
+<meta name="description" content="Put your label on a 3D coffee bag, save the picture, and print the label as a PDF. Free, with no account and no watermark.">
 <link rel="canonical" href="https://pagecrate-templates.github.io/coffee-bag-mockup/">
 <meta property="og:title" content="Free 3D coffee bag mockup maker"><meta property="og:description" content="Add your label, turn the bag, save a PNG. No account and no watermark.">
 <meta property="og:image" content="https://pagecrate-templates.github.io/coffee-bag-mockup/cover.jpg"><meta property="og:url" content="https://pagecrate-templates.github.io/coffee-bag-mockup/"><meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}a:hover{
 #stage{position:sticky;top:0;height:100vh;height:100svh;background:#F2A9A0;overflow:hidden}
 #view{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}#view:active{cursor:grabbing}#view:focus-visible{outline-offset:-6px}
 #stage p{position:absolute;left:0;right:0;bottom:18px;margin:0;text-align:center;pointer-events:none;color:#1D2B23}
-.no3d #view,.no3d #save{display:none}.no3d #stage{background:url(cover.jpg) center/cover}
+.no3d #view,.no3d #controls{display:none}.no3d #stage{background:url(cover.jpg) center/cover}
 #side{padding:22px 26px 34px}
 .name{font-weight:700;margin:0 0 26px}h1{font-size:38px;line-height:1;letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance}.lead{margin:0 0 24px}
 fieldset{border:0;border-top:1px solid #C9D2CC;margin:0;padding:16px 0 20px;min-width:0}legend{float:left;width:100%;font-weight:700;font-size:20px;margin-bottom:12px;padding:0}legend+*{clear:both}
@@ -27,10 +27,11 @@ input[type=color]{width:58px;height:44px;padding:0;border:1px solid #7D8C83;back
 .cols{display:flex;flex-wrap:wrap;gap:10px 18px}.cols label{display:grid;gap:4px}
 .sw{display:flex;gap:8px;margin-bottom:12px}.sw button{flex:1;height:44px;border:1px solid #7D8C83;cursor:pointer;padding:0}
 .btn{display:block;width:100%;font:700 19px/1.2 Familjen,sans-serif;color:#1D2B23;background:#F0C64A;border:0;padding:17px;cursor:pointer}.btn:hover{background:#1D2B23;color:#fff}
+.btn.line{background:#fff;box-shadow:inset 0 0 0 2px #1D2B23}.btn.line:hover{background:#1D2B23}.hint{margin:0 0 12px}
 .up{position:relative;display:block;border:1px dashed #1D2B23;padding:12px;text-align:center;cursor:pointer;margin-bottom:12px}.up:hover{background:#F6F1DC}.up input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.up:focus-within{outline:3px solid #1D2B23;outline-offset:3px}
 .pic{display:none}.haspic .pic{display:block}.haspic .typed{display:none}.pic p{margin:0 0 8px;overflow-wrap:anywhere}.link{font:inherit;color:inherit;background:none;border:0;padding:10px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.check input{width:22px;height:22px;accent-color:#1D2B23}
-#say{min-height:1.4em;margin:10px 0 0}.site{border-top:1px solid #C9D2CC;padding-top:18px}.site p{margin:0 0 8px}.site b{font-size:20px}
+#say,#sayprint{min-height:1.4em;margin:10px 0 0}.site{border-top:1px solid #C9D2CC;padding-top:18px}.site p{margin:0 0 8px}.site b{font-size:20px}
 @media(max-width:800px){body{display:flex;flex-direction:column}#stage{order:-1;height:50svh;flex:none;z-index:2}#side{padding:20px 20px 40px}h1{font-size:34px}.name{margin-bottom:14px}#stage p{bottom:10px;font-size:15px}}
 </style></head><body>
 <main id="side">
@@ -58,6 +59,7 @@ input[type=color]{width:58px;height:44px;padding:0;border:1px solid #7D8C83;back
 <div class="seg" role="radiogroup" aria-label="Picture shape"><label><input type="radio" name="shape" value="2400x2400" checked><span>Square</span></label><label><input type="radio" name="shape" value="2400x3000"><span>Tall</span></label><label><input type="radio" name="shape" value="3200x1800"><span>Wide</span></label></div>
 <label class="check"><input type="checkbox" name="clear">Leave the background clear</label>
 <button class="btn" type="button" id="save">Save the PNG</button><p id="say" role="status"></p></fieldset>
+<fieldset><legend>Print the label</legend><p class="hint">Got plain bags already? Save the label as a PDF and print it on sticker paper. The stuck-on label comes out at 3.25 by 4 inches.</p><button class="btn line" type="button" id="print">Save the label PDF</button><p id="sayprint" role="status"></p></fieldset>
 </form>
 <div class="site"><p><b>Need a website to sell it on?</b></p><p>We also sell a 3D coffee roaster website template. Shoppers roast the beans themselves, then order a bag. It’s $49 once, with no monthly fee.</p><p><a href="/3d-coffee-roaster/">Try the coffee roaster site</a></p></div>
 </main>
