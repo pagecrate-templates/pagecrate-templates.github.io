@@ -2,48 +2,8 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   document.documentElement.classList.add('js');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  
   const money = n => '$' + (n % 1 ? n.toFixed(2) : n);
-
-  /* ---------- The tiled wall ---------- */
-  const wall = $('#wall');
-  const patterns = [                                   // quarter turns for the tile in column x, row y
-    (x, y) => [[2, 3], [1, 0]][y % 2][x % 2],
-    (x, y) => (x + y) % 2,
-    (x, y) => [[0, 1], [3, 2]][y % 2][x % 2],
-    (x, y) => (x + 2 * y) % 4,
-    () => 0
-  ];
-  let tiles = [], cols = 0, now = 0;
-  const arrange = (k, from) => tiles.forEach(t => {
-    const want = patterns[k](t.x, t.y), have = ((t.r % 4) + 4) % 4;
-    t.r += ((want - have + 4) % 4) || (from ? 4 : 0);
-    t.el.style.setProperty('--d', from && !still ? Math.hypot(t.x - from.x, t.y - from.y) * 55 + 'ms' : '0ms');
-    t.el.style.setProperty('--r', t.r);
-  });
-  const build = () => {
-    const n = +getComputedStyle(wall).getPropertyValue('--n');
-    if (n === cols) return;
-    cols = n; tiles.forEach(t => t.el.remove()); tiles = [];
-    const count = { 4: 11, 10: 28, 12: 38, 16: 55 }[n] || n * 3;
-    for (let i = 0; i < count; i++) {
-      const el = document.createElement('div'); el.className = 'tile'; el.setAttribute('aria-hidden', 'true');
-      wall.append(el); tiles.push({ el, r: 0 });
-    }
-    const w = wall.getBoundingClientRect(), s = w.width / n;
-    tiles.forEach(t => { const b = t.el.getBoundingClientRect(); t.x = Math.round((b.left - w.left) / s); t.y = Math.round((b.top - w.top) / s); });
-    arrange(now);
-  };
-  build(); addEventListener('resize', build);
-  wall.addEventListener('click', e => {
-    const t = tiles.find(t => t.el === e.target);
-    if (t) arrange(now = (now + 1) % patterns.length, t);
-  });
-  if (matchMedia('(hover:hover)').matches) wall.addEventListener('pointerover', e => {
-    const t = tiles.find(t => t.el === e.target);
-    if (t && !still) { t.el.style.setProperty('--d', '0ms'); t.el.style.setProperty('--r', ++t.r); }
-  });
-  if (!still) requestAnimationFrame(() => setTimeout(() => arrange(now, tiles[0]), 350));
 
   /* ---------- Menu tabs ---------- */
   const panels = $$('.panel'), tabs = $('#tabs');
@@ -55,7 +15,7 @@
   panels.forEach(p => {
     const b = document.createElement('button');
     b.type = 'button'; b.dataset.for = p.id; b.id = 'tab-' + p.id;
-    b.textContent = $('.when strong', p).textContent.replace('.', '');
+    b.textContent = $('.when strong', p).textContent;
     b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', p.id);
     p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id);
     b.onclick = () => show(p.id); tabs.append(b);
@@ -76,48 +36,72 @@
 
   /* ---------- Your table ---------- */
   let guests = 2;
-  const card = $('#table'), perPerson = +card.dataset.perPerson || 2.5;
+  const section = $('#table'), area = $('#plates'), perPerson = +section.dataset.perPerson || 2.5;
   const dishes = $$('.dish').map(el => {
     const h = $('h4', el).cloneNode(true); $$('abbr', h).forEach(a => a.remove());
-    const d = { el, name: h.textContent.trim(), price: parseFloat($('.price', el).textContent.replace(/[^\d.]/g, '')), menu: el.closest('.panel').id, serves: +el.dataset.serves || 1, n: 0 };
-    const s = document.createElement('div'); s.className = 'step none'; s.setAttribute('role', 'group'); s.setAttribute('aria-label', d.name);
-    s.innerHTML = '<button type="button" class="less">&minus;</button><output>0</output><button type="button" class="more">+</button>';
-    $('.less', s).setAttribute('aria-label', 'Remove one ' + d.name); $('.more', s).setAttribute('aria-label', 'Add ' + d.name);
-    $('.less', s).onclick = () => { d.n = Math.max(0, d.n - 1); if (!d.n) $('.more', s).focus(); draw(); };
-    $('.more', s).onclick = () => { d.n++; draw(); };
-    d.step = s; el.append(s); return d;
+    const d = { el, name: h.textContent.trim(), price: parseFloat($('.price', el).textContent.replace(/[^\d.]/g, '')), menu: el.closest('.panel').id, serves: +el.dataset.serves || 1, plate: el.dataset.plate, size: el.dataset.size, n: 0 };
+    const add = document.createElement('button'), less = document.createElement('button');
+    add.type = less.type = 'button'; add.className = 'add'; less.className = 'less'; less.hidden = true;
+    add.setAttribute('aria-label', 'Add ' + d.name); less.setAttribute('aria-label', 'Take off one ' + d.name);
+    add.onclick = () => put(d); less.onclick = () => take(d);
+    d.less = less; el.append(add, less); return d;
   });
-  card.hidden = false;
+  const free = { name: 'Olives, on the house', plate: 'olives', size: 's' };
   const setGuests = n => { guests = Math.min(10, Math.max(1, n)); $('#people').value = guests; draw(); };
   $('#g-less').onclick = () => setGuests(guests - 1);
   $('#g-more').onclick = () => setGuests(guests + 1);
   $('#people').onchange = e => setGuests(+e.target.value);
 
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const onTable = [];
+  const plate = d => {
+    const el = document.createElement(d === free ? 'span' : 'button'); el.className = 'plate new' + (d === free ? ' free' : '');
+    if (d.plate.startsWith('glass-')) { const g = document.createElement('i'); g.className = 'glass'; g.style.setProperty('--c', '#' + d.plate.slice(6)); el.append(g); }
+    else { const i = new Image(560, 560); i.src = `img/plates/${d.plate}.webp`; i.alt = d === free ? d.name : ''; el.append(i); }
+    if (d !== free) { el.type = 'button'; el.title = 'Take it off'; el.setAttribute('aria-label', 'Take off ' + d.name); }
+    const p = { d, el, r: (rnd() - .5) * 26, jx: rnd() - .5, jy: rnd() - .5 };
+    if (d !== free) el.onclick = () => take(d, p);
+    onTable.push(p); area.append(el); return p;
+  };
+  const put = d => { d.n++; plate(d); draw(); };
+  const take = (d, p) => {
+    p = p || onTable.findLast(p => p.d === d); if (!p) return;
+    const had = document.activeElement; d.n--; onTable.splice(onTable.indexOf(p), 1); p.el.remove(); draw();
+    if (had === p.el || (had === d.less && !d.n)) $('.add', d.el).focus({ preventScroll: true });
+  };
+  const SIZE = { s: .74, m: 1, l: 1.26 };
+  function lay() {                                     // the biggest plates that still fit on the cloth
+    const W = area.clientWidth, H = area.clientHeight, gap = .07; if (!W || !H) return;
+    let rows, d = Math.min(H / 1.26, 250);
+    for (; d > 24; d *= .96) {
+      rows = [[]]; let x = 0;
+      for (const p of onTable) { const s = SIZE[p.d.size] * d; if (x + s > W && x) { rows.push([]); x = 0; } rows.at(-1).push(p); x += s + gap * d; }
+      if (rows.reduce((a, r) => a + Math.max(...r.map(p => SIZE[p.d.size])) * d * .97, 0) <= H + 2) break;
+    }
+    const tall = rows.map(r => Math.max(...r.map(p => SIZE[p.d.size])) * d * .97); let y = (H - tall.reduce((a, b) => a + b, 0)) / 2;
+    rows.forEach((r, k) => {
+      const spare = W - r.reduce((a, p) => a + SIZE[p.d.size] * d, 0), g = Math.min(spare / (r.length + 1), d * .22); let x = (W - (W - spare) - g * (r.length - 1)) / 2;
+      r.forEach(p => { const s = SIZE[p.d.size] * d, slack = tall[k] - s;
+        p.el.style.cssText = `--d:${s}px;--x:${x + p.jx * g * .3}px;--y:${y + slack / 2 + p.jy * Math.max(0, slack) * .9}px;--r:${p.r}deg`; x += s + g; });
+      y += tall[k];
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => onTable.forEach(p => p.el.classList.remove('new'))));
+  }
+  new ResizeObserver(lay).observe(area);
+
   function draw() {
-    const on = dishes.filter(d => d.n), sum = on.reduce((a, d) => a + d.n * d.price, 0), count = on.reduce((a, d) => a + d.n, 0);
-    dishes.forEach(d => { $('output', d.step).textContent = d.n; d.step.classList.toggle('none', !d.n); });
+    const on = dishes.filter(d => d.n), sum = on.reduce((a, d) => a + d.n * d.price, 0);
+    dishes.forEach(d => { d.less.hidden = !d.n; d.less.textContent = d.n > 1 ? `${d.n} on, take one off` : 'Take it off'; d.el.classList.toggle('on', d.n > 0); });
     $('#g-num').textContent = guests;
-    $('#picked').replaceChildren(...on.map(d => {
-      const li = document.createElement('li');
-      [d.n + ' ×', d.name, money(d.n * d.price)].forEach(t => { const s = document.createElement('span'); s.textContent = t; li.append(s); });
-      return li;
-    }));
+    $('#seats').replaceChildren(...Array.from({ length: guests }, () => document.createElement('i')));
     const plates = on.filter(d => d.menu !== 'drinks').reduce((a, d) => a + d.n * d.serves, 0), want = Math.round(guests * perPerson), left = want - plates;
-    $('#advice').textContent = !plates ? `Most tables of ${guests} share about ${want} plates.`
-      : left > 1 ? `Room for about ${left} more plates.` : left === 1 ? 'Room for one more plate.'
-      : left >= -2 ? "That's about right." : "That's a feast. You'll be taking some home.";
-    $('#sum').textContent = money(sum);
-    $('#each').textContent = money(Math.ceil(sum / guests));
+    const advice = left > 1 ? `Room for ${left} more.` : left === 1 ? 'Room for one more.' : left >= -2 ? "That's about right." : "That's a feast.";
+    $('#bill').textContent = !on.length ? `The olives are on us.\nTables of ${guests} share about ${want}.` : `${money(sum)}${guests > 1 ? `, or ${money(Math.ceil(sum / guests))} each` : ''}\n${advice}`;
     const text = on.map(d => `${d.n} × ${d.name}`).join(', ');
     $('#order').value = text ? `${text} (about ${money(sum)})` : '';
-    $('#ticket').hidden = !text; $('#t-text').textContent = text ? text + '. About ' + money(sum) + '.' : '';
-    $('#tray-n').textContent = `${count} added, ${money(sum)}`;
-    tray(); check();
+    $('#ticket').hidden = !text; $('#t-text').textContent = text ? `${on.map(d => (d.n > 1 ? d.n + ' × ' : '') + d.name).join(', ')}. About ${money(sum)} before tax and tip.` : '';
+    lay(); check();
   }
-  let inMenu = false, cardSeen = false;
-  const tray = () => $('#tray').hidden = !(inMenu && !cardSeen && dishes.some(d => d.n));
-  new IntersectionObserver(([e]) => { inMenu = e.isIntersecting; tray(); }).observe($('.menu-main'));
-  new IntersectionObserver(([e]) => { cardSeen = e.isIntersecting; tray(); }).observe(card);
 
   /* ---------- Hours, "open now" and booking times ---------- */
   const table = $('#hours'), days = {}, mins = t => { const [h, m] = t.split(':'); return h * 60 + +m; };
@@ -126,6 +110,13 @@
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: table.dataset.tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
   const today = `${p.year}-${p.month}-${p.day}`, dow = s => new Date(s + 'T12:00:00Z').getUTCDay(), t = p.hour * 60 + +p.minute, d0 = dow(today);
   $(`tr[data-day="${d0}"]`, table)?.classList.add('today');
+  const all = Object.values(days).flat(), from = Math.min(...all.map(s => s.a)), to = Math.max(...all.map(s => s.b));
+  $$('tr[data-day]', table).forEach(r => {              // draw each day's hours to scale
+    const list = days[r.dataset.day], cells = $$('td', r); if (!list.length) return;
+    const track = document.createElement('td'); track.className = 'track';
+    list.forEach((s, i) => { const b = document.createElement('span'); b.className = 'bar'; b.textContent = cells[i]?.textContent || ''; b.style.left = (s.a - from) / (to - from) * 100 + '%'; b.style.width = (s.b - s.a) / (to - from) * 100 + '%'; track.append(b, ' '); });
+    cells.forEach(c => c.remove()); r.append(track);
+  });
   const open = days[d0]?.find(s => t >= s.a && t < s.b), next = days[d0]?.find(s => t < s.a);
   let line = open ? `Open now, until ${clock(open.b)}` : next ? `Opens today at ${clock(next.a)}` : '';
   if (!line) for (let i = 1; i < 8; i++) { const k = (d0 + i) % 7; if (days[k]?.length) { line = `Closed now. Opens ${i === 1 ? 'tomorrow' : $(`tr[data-day="${k}"] th`, table).textContent} at ${clock(days[k][0].a)}`; break; } }
@@ -139,7 +130,7 @@
   date.value = first;
   const fill = () => {
     const was = time.value, list = date.value ? slots(date.value) : [];
-    time.replaceChildren(new Option(list.length ? 'Choose' : 'No tables', ''));
+    time.replaceChildren(new Option(list.length ? 'a time' : 'no tables', ''));
     for (const k of ['lunch', 'dinner']) {
       const l = list.filter(s => s.k === k); if (!l.length) continue;
       const g = document.createElement('optgroup'); g.label = k[0].toUpperCase() + k.slice(1);
@@ -155,14 +146,14 @@
     else if (off.length) m = `At ${k} we don't cook: ${off.join(', ')}. Pick another time, or change your plates.`;
     hint.textContent = m; hint.hidden = !m;
   }
-  date.onchange = fill; time.onchange = check; fill(); draw();
+  date.onchange = fill; time.onchange = check; fill();
 
   /* ---------- Sending the form ---------- */
   const form = $('#form'), sent = $('#sent'); form.noValidate = true;
   const say = (el, msg) => {
     let e = $('.err', el.parentNode); el.classList.toggle('bad', !!msg); el.setAttribute('aria-invalid', !!msg);
     if (!msg) { e?.remove(); el.removeAttribute('aria-describedby'); return; }
-    if (!e) { e = document.createElement('span'); e.className = 'err'; e.id = el.id + '-err'; el.after(e); el.setAttribute('aria-describedby', e.id); }
+    if (!e) { e = document.createElement('span'); e.className = 'err'; e.id = el.id + '-err'; el.parentNode.append(e); el.setAttribute('aria-describedby', e.id); }
     e.textContent = msg;
   };
   const words = { date: 'Pick a day we are open', time: 'Pick a time', name: 'Tell us your name', phone: 'Add a phone number', email: 'Check the email address' };
@@ -181,7 +172,5 @@
     b.disabled = false;
   });
 
-  /* ---------- Photos open as they come into view ---------- */
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
-  $$('figure').forEach(f => io.observe(f));
+  plate(free); draw();
 })();

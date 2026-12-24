@@ -6,12 +6,13 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://pagecrate-templates.github.io/restaurant-table-planner/">
 <title>Tijela | Portuguese restaurant in New Bedford, MA</title>
-<meta name="description" content="Clay-pot seafood rice, grilled fish and custard tarts at Tijela, a Portuguese restaurant on Harbor Street in New Bedford. See the menu, plan your table and book.">
+<meta name="description" content="Seafood rice, grilled fish and custard tarts at Tijela, a Portuguese restaurant on Harbor Street in New Bedford. Set your table before you come.">
 <meta property="og:title" content="Tijela | Portuguese restaurant in New Bedford">
-<meta property="og:description" content="Clay-pot seafood rice, grilled fish and custard tarts. See the menu and plan your table.">
+<meta property="og:description" content="Seafood rice, grilled fish and custard tarts. Set your table before you come.">
 <meta property="og:image" content="https://pagecrate-templates.github.io/restaurant-table-planner/img/share.jpg">
-<meta name="theme-color" content="#1D3F94">
+<meta name="theme-color" content="#0F0D0B">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<script>document.documentElement.className="js"</script>
 <link rel="stylesheet" href="style.css">
 <!-- Details for Google. Change these to match your restaurant. -->
 <script type="application/ld+json">
@@ -22,301 +23,254 @@
 <div style="background:#181715;color:#fff;font:500 16px/1.3 system-ui,sans-serif;padding:10px 20px;display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:center;align-items:center;position:relative;z-index:1"><span>This is a template preview.</span><a href="https://sathvik646.gumroad.com/l/restaurant-table-planner" style="color:#fff;font-weight:700;padding:8px 0;text-decoration:underline;text-underline-offset:4px">Get this template, $29</a></div>
 <a class="skip" href="#main">Skip to the page</a>
 
-<header class="bar">
-  <a class="name" href="#top">Tijela</a>
-  <nav aria-label="Main">
-    <a href="#menu">Menu</a>
-    <a class="opt" href="#room">The room</a>
-    <a href="#visit">Hours<span> and address</span></a>
-  </nav>
-  <a class="tel" href="tel:+15085550163">(508) 555-0163</a>
-  <a class="btn small" href="#book">Book<span>&nbsp;a table</span></a>
-</header>
-
 <main id="main">
 
-<!-- FIRST SCREEN: the tiled wall. script.js lays the tiles around the text and the photo. -->
-<section class="wall-wrap" id="top">
-  <div class="wall" id="wall">
-    <div class="pane">
-      <h1>Seafood rice in the middle, everyone reaching in</h1>
-      <p>Tijela is a Portuguese kitchen two blocks up from the New Bedford docks. We cook what the boats bring in.</p>
-      <div class="acts">
-        <a class="btn" href="#menu">Plan your table</a>
-        <a class="line" href="#book">Book without ordering</a>
-      </div>
-      <p class="status"><span id="status">Open Tuesday to Saturday</span> <a class="call" href="tel:+15085550163">Call (508)&nbsp;555-0163</a></p>
-    </div>
-    <img class="pan" src="img/rice-pan.webp" width="1200" height="1200" alt="Wide pan of rice with shrimp, mussels, clams and lime" fetchpriority="high">
+<section class="hero" id="top">
+  <header>
+    <a class="name" href="#top">Tijela</a>
+    <nav aria-label="Main"><a href="#table">Menu</a><a href="#visit">Hours</a><a href="#book">Book</a></nav>
+  </header>
+  <picture><source media="(max-width:700px)" srcset="img/rice-phone.webp"><img src="img/rice.webp" width="2400" height="1600" alt="A cook holding out a wide pan of rice with shrimp, mussels, clams and lime" fetchpriority="high"></picture>
+  <div class="hero-text">
+    <h1>Order the rice first</h1>
+    <p>It takes forty minutes. Set your table here and it's on the heat before you've parked.</p>
+    <p class="acts"><a class="btn" href="#table">Set your table</a><span id="status">Open Tuesday to Saturday</span></p>
   </div>
 </section>
 
-<!-- MENU: change names, descriptions and prices right here. The page adds up whatever price you type.
-     data-tags: v = vegetarian, gf = gluten free. data-serves="2": a dish for two. -->
-<section class="menu" id="menu">
-  <div class="menu-head">
-    <h2>Pick your plates</h2>
-    <p>Everything is made to share. Add what looks good and we'll have your table's list when you arrive. You can change it once you sit down.</p>
+<!-- YOUR TABLE: plates land here as people tap the menu.
+     data-per-person is how many plates you suggest for each guest. -->
+<section class="order" id="table" data-per-person="2.5">
+  <div class="cloth" id="cloth">
+    <h2><span>A table for</span>
+      <span class="step" role="group" aria-label="How many people"><button type="button" id="g-less" aria-label="One person fewer">&minus;</button><output id="g-num">2</output><button type="button" id="g-more" aria-label="One person more">+</button></span></h2>
+    <div class="plates" id="plates" role="group" aria-label="On your table"></div>
+    <div class="bill"><p id="bill" aria-live="polite">The olives are on us.</p><a class="btn" href="#book">Book<span> this table</span></a></div>
+    <div class="seats" id="seats" aria-hidden="true"></div>
   </div>
-  <div class="menu-grid">
-    <div class="menu-main">
-      <div class="tools">
-        <div class="tabs" id="tabs"></div>
-        <fieldset class="diet" id="diet" hidden>
-          <legend class="vh">Show only</legend>
-          <label><input type="checkbox" value="v"> Vegetarian</label>
-          <label><input type="checkbox" value="gf"> Gluten free</label>
-        </fieldset>
-      </div>
-      <div class="panel" id="lunch" data-menu="lunch">
-        <p class="when"><strong>Lunch.</strong> Tuesday to Friday, noon to 2:30</p>
-        <div class="course">
-          <h3>Plates and bowls</h3>
-          <ul>
-            <li class="dish" data-tags="gf">
-              <h4>Caldo verde <abbr title="Made without gluten">GF</abbr></h4><span class="price">$9</span>
-              <p>Potato and kale soup, smoked sausage on the side</p>
-            </li>
-            <li class="dish" data-tags="">
-              <h4>Bifana</h4><span class="price">$13</span>
-              <p>Garlic pork in a soft roll, mustard, pickled peppers</p>
-            </li>
-            <li class="dish" data-tags="gf">
-              <h4>Tuna and black-eyed peas <abbr title="Made without gluten">GF</abbr></h4><span class="price">$15</span>
-              <p>Olive oil tuna, egg, parsley, red onion</p>
-            </li>
-            <li class="dish" data-tags="v">
-              <h4>Eggs in tomato stew <abbr title="Vegetarian">V</abbr></h4><span class="price">$14</span>
-              <p>Two eggs poached in tomato and pepper, toast</p>
-            </li>
-            <li class="dish" data-tags="gf">
-              <h4>Fish of the day <abbr title="Made without gluten">GF</abbr></h4><span class="price">$21</span>
-              <p>Off the grill, with boiled potatoes and greens</p>
-            </li>
-          </ul>
-        </div>
-        <div class="course">
-          <h3>After</h3>
-          <ul>
-            <li class="dish" data-tags="v">
-              <h4>Custard tart <abbr title="Vegetarian">V</abbr></h4><span class="price">$5</span>
-              <p>Baked every morning, cinnamon if you like it</p>
-            </li>
-            <li class="dish" data-tags="v">
-              <h4>Orange and olive oil cake <abbr title="Vegetarian">V</abbr></h4><span class="price">$8</span>
-              <p>A thick slice, with yogurt</p>
-            </li>
-          </ul>
-        </div>
-      </div>
+
+  <!-- MENU: change names, descriptions and prices right here. The page adds up whatever price you type.
+       data-plate = the picture in img/plates (or glass- and a colour).  data-size = s, m or l.
+       data-tags: v = vegetarian, gf = gluten free.  data-serves="2": a dish for two. -->
+  <div class="menu" id="menu">
+    <div class="tools"><div class="tabs" id="tabs"></div>
+      <fieldset class="diet" id="diet" hidden><legend class="vh">Show only</legend>
+        <label><input type="checkbox" value="v"> Vegetarian</label>
+        <label><input type="checkbox" value="gf"> Gluten free</label></fieldset></div>
       <div class="panel" id="dinner" data-menu="dinner">
-        <p class="when"><strong>Dinner.</strong> Tuesday to Saturday from 5</p>
+        <p class="when"><strong>Dinner</strong> Tuesday to Saturday, from 5</p>
         <div class="course">
-          <h3>Small plates</h3>
+          <h3>Start</h3>
           <ul>
-            <li class="dish" data-tags="v gf">
-              <h4>Olives and lupini beans <abbr title="Vegetarian">V</abbr> <abbr title="Made without gluten">GF</abbr></h4><span class="price">$6</span>
-              <p>Garlic, lemon peel, bay</p>
-            </li>
-            <li class="dish" data-tags="">
-              <h4>Salt cod fritters</h4><span class="price">$13</span>
-              <p>Four to a plate, with aioli</p>
-            </li>
-            <li class="dish" data-tags="">
-              <h4>Clams in garlic and cilantro</h4><span class="price">$18</span>
-              <p>White wine, lemon, bread for the broth</p>
-            </li>
-            <li class="dish" data-tags="gf">
-              <h4>Grilled octopus <abbr title="Made without gluten">GF</abbr></h4><span class="price">$21</span>
-              <p>Smashed potatoes, paprika, a lot of olive oil</p>
-            </li>
-            <li class="dish" data-tags="v">
-              <h4>Charred cabbage <abbr title="Vegetarian">V</abbr></h4><span class="price">$12</span>
-              <p>Toasted corn bread crumbs, almond</p>
-            </li>
+          <li class="dish" data-plate="bread" data-size="s" data-tags="v">
+            <h4>Bread <abbr title="Vegetarian">V</abbr></h4><span class="price">$4</span>
+            <p>Sourdough, cut thick</p>
+          </li>
+          <li class="dish" data-plate="fritters" data-size="m" data-tags="">
+            <h4>Salt cod fritters</h4><span class="price">$13</span>
+            <p>Ten to a plate, with garlic mayonnaise</p>
+          </li>
+          <li class="dish" data-plate="clams" data-size="m" data-tags="">
+            <h4>Clams in garlic and white wine</h4><span class="price">$18</span>
+            <p>With toast for the broth</p>
+          </li>
+          <li class="dish" data-plate="octopus" data-size="m" data-tags="gf">
+            <h4>Octopus <abbr title="Made without gluten">GF</abbr></h4><span class="price">$21</span>
+            <p>Paprika, parsley oil, a handful of greens</p>
+          </li>
           </ul>
         </div>
         <div class="course">
-          <h3>From the clay pot</h3>
+          <h3>From the pan</h3>
           <ul>
-            <li class="dish" data-tags="gf" data-serves="2">
-              <h4>Seafood rice <abbr title="Made without gluten">GF</abbr></h4><span class="price">$46</span>
-              <p>Shrimp, clams and mussels in a loose tomato rice. For two</p>
-            </li>
-            <li class="dish" data-tags="gf">
-              <h4>Pork and clams <abbr title="Made without gluten">GF</abbr></h4><span class="price">$27</span>
-              <p>Marinated overnight in wine and red pepper</p>
-            </li>
-            <li class="dish" data-tags="v gf">
-              <h4>Chickpeas and spinach <abbr title="Vegetarian">V</abbr> <abbr title="Made without gluten">GF</abbr></h4><span class="price">$19</span>
-              <p>Cumin, garlic, soft egg on request</p>
-            </li>
+          <li class="dish" data-plate="seafoodrice" data-size="l" data-tags="gf" data-serves="2">
+            <h4>Seafood rice <abbr title="Made without gluten">GF</abbr></h4><span class="price">$46</span>
+            <p>Shrimp, mussels and clams. For two, and it takes forty minutes</p>
+          </li>
+          <li class="dish" data-plate="beanrice" data-size="l" data-tags="gf" data-serves="2">
+            <h4>Chicken and bean rice <abbr title="Made without gluten">GF</abbr></h4><span class="price">$38</span>
+            <p>Green beans, saffron, rosemary. For two</p>
+          </li>
+          <li class="dish" data-plate="pork" data-size="m" data-tags="">
+            <h4>Pork in red wine</h4><span class="price">$27</span>
+            <p>Cooked overnight, with small potatoes</p>
+          </li>
+          <li class="dish" data-plate="chickpeas" data-size="m" data-tags="v gf">
+            <h4>Chickpeas and tomato <abbr title="Vegetarian">V</abbr> <abbr title="Made without gluten">GF</abbr></h4><span class="price">$19</span>
+            <p>Cumin, peppers, a lot of olive oil</p>
+          </li>
           </ul>
         </div>
         <div class="course">
           <h3>Off the grill</h3>
           <ul>
-            <li class="dish" data-tags="">
-              <h4>Sardines</h4><span class="price">$17</span>
-              <p>Three whole fish, peppers, corn bread</p>
-            </li>
-            <li class="dish" data-tags="gf">
-              <h4>Half chicken piri-piri <abbr title="Made without gluten">GF</abbr></h4><span class="price">$24</span>
-              <p>Hot, medium, or just lemon and salt</p>
-            </li>
+          <li class="dish" data-plate="bass" data-size="l" data-tags="gf" data-serves="2">
+            <h4>Whole sea bass <abbr title="Made without gluten">GF</abbr></h4><span class="price">$32</span>
+            <p>Lemon, red onion, pomegranate</p>
+          </li>
+          <li class="dish" data-plate="chicken" data-size="m" data-tags="">
+            <h4>Half chicken piri-piri</h4><span class="price">$24</span>
+            <p>Hot, medium, or just lemon and salt</p>
+          </li>
           </ul>
         </div>
         <div class="course">
           <h3>Sweet</h3>
           <ul>
-            <li class="dish" data-tags="v">
-              <h4>Custard tart <abbr title="Vegetarian">V</abbr></h4><span class="price">$5</span>
-              <p>Baked every morning, cinnamon if you like it</p>
-            </li>
-            <li class="dish" data-tags="v gf">
-              <h4>Rice pudding <abbr title="Vegetarian">V</abbr> <abbr title="Made without gluten">GF</abbr></h4><span class="price">$9</span>
-              <p>Set with lemon, served cold</p>
-            </li>
+          <li class="dish" data-plate="tart" data-size="s" data-tags="v">
+            <h4>Custard tart <abbr title="Vegetarian">V</abbr></h4><span class="price">$5</span>
+            <p>Baked every morning. Cinnamon if you like it</p>
+          </li>
+          <li class="dish" data-plate="pudding" data-size="s" data-tags="v gf">
+            <h4>Burnt rice pudding <abbr title="Vegetarian">V</abbr> <abbr title="Made without gluten">GF</abbr></h4><span class="price">$9</span>
+            <p>In its clay pot, with hazelnuts</p>
+          </li>
+          <li class="dish" data-plate="cake" data-size="s" data-tags="v">
+            <h4>Cinnamon cake <abbr title="Vegetarian">V</abbr></h4><span class="price">$8</span>
+            <p>Made with olive oil</p>
+          </li>
+          </ul>
+        </div>
+      </div>
+      <div class="panel" id="lunch" data-menu="lunch">
+        <p class="when"><strong>Lunch</strong> Tuesday to Friday, noon to 2:30</p>
+        <div class="course">
+          <h3>Plates and bowls</h3>
+          <ul>
+          <li class="dish" data-plate="soup" data-size="m" data-tags="gf">
+            <h4>Kale and potato soup <abbr title="Made without gluten">GF</abbr></h4><span class="price">$9</span>
+            <p>Crisp smoked ham and cheese on top</p>
+          </li>
+          <li class="dish" data-plate="eggs" data-size="l" data-tags="v gf">
+            <h4>Eggs in tomato stew <abbr title="Vegetarian">V</abbr> <abbr title="Made without gluten">GF</abbr></h4><span class="price">$14</span>
+            <p>Four eggs, baked in the pan</p>
+          </li>
+          <li class="dish" data-plate="salad" data-size="m" data-tags="v gf">
+            <h4>Tomato and onion salad <abbr title="Vegetarian">V</abbr> <abbr title="Made without gluten">GF</abbr></h4><span class="price">$11</span>
+            <p>Cucumber, greens, red wine vinegar</p>
+          </li>
+          <li class="dish" data-plate="fish" data-size="m" data-tags="gf">
+            <h4>Cod with clams <abbr title="Made without gluten">GF</abbr></h4><span class="price">$21</span>
+            <p>In saffron broth</p>
+          </li>
+          </ul>
+        </div>
+        <div class="course">
+          <h3>Alongside</h3>
+          <ul>
+          <li class="dish" data-plate="cornbread" data-size="m" data-tags="v">
+            <h4>Seeded loaf <abbr title="Vegetarian">V</abbr></h4><span class="price">$8</span>
+            <p>A whole one, still warm</p>
+          </li>
+          <li class="dish" data-plate="tart" data-size="s" data-tags="v">
+            <h4>Custard tart <abbr title="Vegetarian">V</abbr></h4><span class="price">$5</span>
+            <p>Baked every morning. Cinnamon if you like it</p>
+          </li>
           </ul>
         </div>
       </div>
       <div class="panel" id="drinks" data-menu="drinks">
-        <p class="when"><strong>Drinks.</strong> Poured whenever we are open</p>
+        <p class="when"><strong>Drinks</strong> Whenever we are open</p>
         <div class="course">
           <h3>Wine by the glass</h3>
           <ul>
-            <li class="dish" data-tags="v gf">
-              <h4>Vinho verde <abbr title="Vegetarian">V</abbr> <abbr title="Made without gluten">GF</abbr></h4><span class="price">$11</span>
-              <p>Light, cold, a little fizz</p>
-            </li>
-            <li class="dish" data-tags="v gf">
-              <h4>Dão white <abbr title="Vegetarian">V</abbr> <abbr title="Made without gluten">GF</abbr></h4><span class="price">$13</span>
-              <p>Fuller, good with the octopus</p>
-            </li>
-            <li class="dish" data-tags="v gf">
-              <h4>Alentejo red <abbr title="Vegetarian">V</abbr> <abbr title="Made without gluten">GF</abbr></h4><span class="price">$13</span>
-              <p>Ripe and soft, good with the pork</p>
-            </li>
+          <li class="dish" data-plate="glass-E9E4A6" data-size="s" data-tags="v gf">
+            <h4>Vinho verde <abbr title="Vegetarian">V</abbr> <abbr title="Made without gluten">GF</abbr></h4><span class="price">$11</span>
+            <p>Light, cold, a little fizz</p>
+          </li>
+          <li class="dish" data-plate="glass-6E1026" data-size="s" data-tags="v gf">
+            <h4>Alentejo red <abbr title="Vegetarian">V</abbr> <abbr title="Made without gluten">GF</abbr></h4><span class="price">$13</span>
+            <p>Ripe and soft, good with the pork</p>
+          </li>
           </ul>
         </div>
         <div class="course">
           <h3>Everything else</h3>
           <ul>
-            <li class="dish" data-tags="v gf">
-              <h4>White port and tonic <abbr title="Vegetarian">V</abbr> <abbr title="Made without gluten">GF</abbr></h4><span class="price">$12</span>
-              <p>Tall, with orange and mint</p>
-            </li>
-            <li class="dish" data-tags="v">
-              <h4>Sour cherry liqueur <abbr title="Vegetarian">V</abbr></h4><span class="price">$8</span>
-              <p>A small pour in a chocolate cup</p>
-            </li>
-            <li class="dish" data-tags="v">
-              <h4>Lager <abbr title="Vegetarian">V</abbr></h4><span class="price">$7</span>
-              <p>Half pint, very cold</p>
-            </li>
-            <li class="dish" data-tags="v gf">
-              <h4>Passion fruit soda <abbr title="Vegetarian">V</abbr> <abbr title="Made without gluten">GF</abbr></h4><span class="price">$6</span>
-              <p>Made here, no alcohol</p>
-            </li>
-            <li class="dish" data-tags="v gf">
-              <h4>Milky coffee <abbr title="Vegetarian">V</abbr> <abbr title="Made without gluten">GF</abbr></h4><span class="price">$5</span>
-              <p>In a glass, the way it should be</p>
-            </li>
+          <li class="dish" data-plate="glass-F3EBCB" data-size="s" data-tags="v gf">
+            <h4>White port and tonic <abbr title="Vegetarian">V</abbr> <abbr title="Made without gluten">GF</abbr></h4><span class="price">$12</span>
+            <p>With orange and mint</p>
+          </li>
+          <li class="dish" data-plate="glass-FFF6DF" data-size="s" data-tags="v">
+            <h4>Lager <abbr title="Vegetarian">V</abbr></h4><span class="price">$7</span>
+            <p>Half pint, very cold</p>
+          </li>
+          <li class="dish" data-plate="glass-F08A1D" data-size="s" data-tags="v gf">
+            <h4>Passion fruit soda <abbr title="Vegetarian">V</abbr> <abbr title="Made without gluten">GF</abbr></h4><span class="price">$6</span>
+            <p>Made here, no alcohol</p>
+          </li>
+          <li class="dish" data-plate="coffee" data-size="s" data-tags="v gf">
+            <h4>Coffee <abbr title="Vegetarian">V</abbr> <abbr title="Made without gluten">GF</abbr></h4><span class="price">$4</span>
+            <p>Short and strong</p>
+          </li>
           </ul>
         </div>
       </div>
-      <p class="fine">V is vegetarian. GF is made without gluten, in a kitchen that uses flour. Tell us about any allergy when you book.</p>
-    </div>
-
-    <!-- YOUR TABLE: data-per-person is how many plates you suggest for each guest. -->
-    <aside class="table-card" id="table" data-per-person="2.5" aria-label="Your table" hidden>
-      <h3>Your table</h3>
-      <div class="guests"><span id="g-lab">People</span>
-        <div class="step" role="group" aria-labelledby="g-lab"><button type="button" id="g-less" aria-label="One person fewer">&minus;</button><output id="g-num">2</output><button type="button" id="g-more" aria-label="One person more">+</button></div>
-      </div>
-      <ul id="picked"></ul>
-      <p class="advice" id="advice" aria-live="polite"></p>
-      <dl><div><dt>Total</dt><dd id="sum">$0</dd></div><div><dt>Each, about</dt><dd id="each">$0</dd></div></dl>
-      <p class="fine">Before tax and tip. You pay at the restaurant.</p>
-      <a class="btn light" href="#book">Book this table</a>
-    </aside>
+    <p class="fine">V is vegetarian. GF is made without gluten, in a kitchen that uses flour. Tell us about any allergy when you book.</p>
   </div>
 </section>
 
 <section class="room" id="room">
-  <figure class="r1"><img src="img/long-table.webp" width="1500" height="1000" loading="lazy" alt="Friends eating together along both sides of a long table"></figure>
-  <div class="r-text">
-    <h2>One long table, eleven small ones</h2>
-    <p>The long table seats fourteen and we don't split it up. Come alone and you'll be passed the bread. Come with ten and it's yours for the night, no room fee.</p>
-    <p>The small tables line the tiled wall. Table six has the window.</p>
+  <img src="img/grill.webp" width="2400" height="1600" loading="lazy" alt="Cook at the grill with flames behind him, bread and a potato omelette on the counter">
+  <p>The grill is at the end of the room, so you'll smell dinner before you see it. One long table seats fourteen and we don't split it up. Come alone and you'll be passed the bread.</p>
+</section>
+
+<section class="visit" id="visit">
+  <a class="where" href="https://www.google.com/maps/search/?api=1&amp;query=214+Harbor+Street+New+Bedford+MA"><b>214 Harbor Street</b><span>New Bedford, two blocks up from the docks. Get directions</span></a>
+  <!-- HOURS: edit the words AND the data- values (24-hour clock). The bars, the booking times and the "Open now" line are read from here.
+       data-tz is your time zone. Leave data-lunch or data-dinner out when you're closed. -->
+  <table id="hours" data-tz="America/New_York">
+    <caption class="vh">Opening hours</caption>
+    <tbody>
+      <tr data-day="2" data-lunch="12:00-14:30" data-dinner="17:00-21:30"><th scope="row">Tuesday</th><td>12 to 2:30</td><td>5 to 9:30</td></tr>
+      <tr data-day="3" data-lunch="12:00-14:30" data-dinner="17:00-21:30"><th scope="row">Wednesday</th><td>12 to 2:30</td><td>5 to 9:30</td></tr>
+      <tr data-day="4" data-lunch="12:00-14:30" data-dinner="17:00-21:30"><th scope="row">Thursday</th><td>12 to 2:30</td><td>5 to 9:30</td></tr>
+      <tr data-day="5" data-lunch="12:00-14:30" data-dinner="17:00-22:30"><th scope="row">Friday</th><td>12 to 2:30</td><td>5 to 10:30</td></tr>
+      <tr data-day="6" data-dinner="17:00-22:30"><th scope="row">Saturday</th><td>5 to 10:30</td></tr>
+      <tr data-day="0"><th scope="row">Sunday</th><td class="shut">Closed</td></tr>
+      <tr data-day="1"><th scope="row">Monday</th><td class="shut">Closed</td></tr>
+    </tbody>
+  </table>
+  <div class="know">
+    <p><b>Parking is free</b> on the street after 5. The lot behind the bank opens to us at night.</p>
+    <p><b>Bring your own bottle</b> on Tuesdays and Wednesdays. It's $15 to open it.</p>
+    <p><b>Kids get</b> plain rice and grilled chicken, which isn't on the menu.</p>
+    <p><b>No steps.</b> The door, the long table and the restroom all fit a wheelchair.</p>
   </div>
-  <figure class="r2"><img src="img/fish-on-ice.webp" width="1000" height="1250" loading="lazy" alt="Whole fish, crab and shellfish laid out on ice"><figcaption>The fish counter is by the door. Point at one and we'll grill it.</figcaption></figure>
-  <figure class="r3"><img src="img/prawn-bowl.webp" width="1200" height="900" loading="lazy" alt="Enamel bowl of shrimp stew with rice and cilantro"><figcaption>Thursday is stew night. It's done when the pot's empty.</figcaption></figure>
 </section>
 
 <section class="book" id="book">
-  <div class="book-text">
-    <h2>Book a table</h2>
-    <p>We hold it for fifteen minutes. For more than ten people, call <a href="tel:+15085550163">(508)&nbsp;555-0163</a>.</p>
-    <div class="ticket" id="ticket" hidden><h3>Coming with you</h3><p id="t-text"></p><a href="#menu">Change it</a></div>
-  </div>
+  <img src="img/sharing.webp" width="2400" height="1154" loading="lazy" alt="Hands reaching across a table covered in small bowls of olives, tomatoes and bread">
   <!-- FORM: get a free key at web3forms.com and paste it in place of YOUR_WEB3FORMS_ACCESS_KEY. -->
   <form id="form" action="https://api.web3forms.com/submit" method="POST">
     <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
     <input type="hidden" name="subject" value="New table request">
     <input type="hidden" name="table_order" id="order" value="">
     <input type="checkbox" name="botcheck" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="f third"><label for="people">People</label><select id="people" name="people"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
-    <div class="f third"><label for="date">Day</label><input id="date" name="date" type="date" required></div>
-    <div class="f third"><label for="time">Time</label><select id="time" name="time" required><option value="">Choose</option><option>12:00 PM</option><option>1:00 PM</option><option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option></select></div>
+    <h2 class="vh">Book a table</h2>
+    <div class="say">
+      <span class="f"><label for="people">Table for</label> <select id="people" name="people"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></span>
+      <span class="f"><label for="date">on</label> <input id="date" name="date" type="date" required></span>
+      <span class="f"><label for="time">at</label> <select id="time" name="time" required><option value="">a time</option><option>12:00 PM</option><option>1:00 PM</option><option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option></select></span>
+      <span class="f"><label for="who">under</label> <input id="who" name="name" autocomplete="name" placeholder="your name" required></span>
+      <span class="f"><label for="phone">Call me on</label> <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="phone" required></span>
+      <span class="f"><label for="email">or write to</label> <input id="email" name="email" type="email" autocomplete="email" placeholder="email" required></span>
+      <span class="f wide"><label for="note">You should know</label> <input id="note" name="note" placeholder="allergies, a birthday"></span>
+    </div>
     <p class="hint" id="hint" aria-live="polite" hidden></p>
-    <div class="f half"><label for="who">Name</label><input id="who" name="name" autocomplete="name" required></div>
-    <div class="f half"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
-    <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-    <div class="f"><label for="note">Allergies, a high chair, a birthday</label><textarea id="note" name="note" rows="3"></textarea></div>
+    <p class="coming" id="ticket" hidden><span id="t-text"></span> <a href="#table">Change it</a></p>
     <button class="btn" type="submit">Ask for this table</button>
+    <p class="fine">We hold it for fifteen minutes. For more than ten people, call <a href="tel:+15085550163">(508)&nbsp;555-0163</a>.</p>
     <p class="sent" id="sent" role="status"></p>
   </form>
-</section>
-
-<section class="visit" id="visit">
-  <div>
-    <h2>Hours and address</h2>
-    <!-- HOURS: edit the words AND the data- values (24-hour clock). The booking times and the "Open now" line are read from here.
-         data-tz is your time zone. Leave data-lunch or data-dinner out when you're closed. -->
-    <table id="hours" data-tz="America/New_York">
-      <thead class="vh"><tr><th>Day</th><th>Lunch</th><th>Dinner</th></tr></thead>
-      <tbody>
-        <tr data-day="1"><th scope="row">Monday</th><td colspan="2">Closed</td></tr>
-        <tr data-day="2" data-lunch="12:00-14:30" data-dinner="17:00-21:30"><th scope="row">Tuesday</th><td>12 to 2:30</td><td>5 to 9:30</td></tr>
-        <tr data-day="3" data-lunch="12:00-14:30" data-dinner="17:00-21:30"><th scope="row">Wednesday</th><td>12 to 2:30</td><td>5 to 9:30</td></tr>
-        <tr data-day="4" data-lunch="12:00-14:30" data-dinner="17:00-21:30"><th scope="row">Thursday</th><td>12 to 2:30</td><td>5 to 9:30</td></tr>
-        <tr data-day="5" data-lunch="12:00-14:30" data-dinner="17:00-22:30"><th scope="row">Friday</th><td>12 to 2:30</td><td>5 to 10:30</td></tr>
-        <tr data-day="6" data-dinner="17:00-22:30"><th scope="row">Saturday</th><td></td><td>5 to 10:30</td></tr>
-        <tr data-day="0"><th scope="row">Sunday</th><td colspan="2">Closed</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="v-text">
-    <address>214 Harbor Street<br>New Bedford, MA</address>
-    <p><a class="line" href="https://www.google.com/maps/search/?api=1&amp;query=214+Harbor+Street+New+Bedford+MA">Get directions</a></p>
-    <dl>
-      <dt>Parking</dt><dd>Free on the street after 5. The lot behind the bank opens to us at night.</dd>
-      <dt>Kids</dt><dd>Yes, and there's plain rice and grilled chicken that isn't on the menu.</dd>
-      <dt>Your own wine</dt><dd>Bring a bottle on Tuesdays and Wednesdays, $15 to open it.</dd>
-      <dt>Steps</dt><dd>None. The door, the long table and the restroom all fit a wheelchair.</dd>
-    </dl>
-  </div>
-  <img src="img/wine.webp" width="1000" height="1000" loading="lazy" alt="Glasses of red wine held up in a toast outdoors">
 </section>
 </main>
 
 <footer>
-  <div class="band" aria-hidden="true"></div>
-  <div class="foot"><p class="name">Tijela</p><p>214 Harbor Street, New Bedford<br><a href="tel:+15085550163">(508) 555-0163</a></p><p>Tijela means bowl.<br>You say it tee-ZHEH-la.</p></div>
+  <p class="big">Tijela</p>
+  <p>It means bowl. You say it tee-ZHEH-la.</p>
+  <p><a href="tel:+15085550163">(508) 555-0163</a></p>
 </footer>
-
-<a class="tray" id="tray" href="#table" hidden><span id="tray-n"></span><b>See your table</b></a>
 <script src="script.js"></script>
 <div style="background:#181715;color:#fff;font:500 16px/1.3 system-ui,sans-serif;padding:10px 20px;display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:center;align-items:center;position:relative;z-index:1"><span>This is a template preview.</span><a href="https://sathvik646.gumroad.com/l/restaurant-table-planner" style="color:#fff;font-weight:700;padding:8px 0;text-decoration:underline;text-underline-offset:4px">Get this template, $29</a></div>
 <script>document.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();alert('This is a template preview, so nothing was sent. In your copy, this form emails you the message.');},true);</script>
