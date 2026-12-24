@@ -2,7 +2,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   document.documentElement.classList.add('js');
-  
+  const moves = document.documentElement.classList.contains('move');
   const money = n => '$' + (n % 1 ? n.toFixed(2) : n);
 
   /* ---------- Menu tabs ---------- */
@@ -63,10 +63,29 @@
     if (d !== free) el.onclick = () => take(d, p);
     onTable.push(p); area.append(el); return p;
   };
-  const put = d => { d.n++; plate(d); draw(); };
+  const put = d => { d.n++; const p = plate(d); draw(); fly(p); };
+  const spot = p => { const a = area.getBoundingClientRect(), v = n => parseFloat(p.el.style.getPropertyValue(n)); return { x: a.left + v('--x'), y: a.top + v('--y'), s: v('--d'), r: v('--r') }; };
+  const ghost = (p, t) => { const g = document.createElement('div'); g.className = 'ghost'; g.append(p.el.firstChild.cloneNode()); g.style.cssText = `left:${t.x}px;top:${t.y}px;width:${t.s}px;height:${t.s}px`; document.body.append(g); return g; };
+  function fly(p) {                                     // from the dish you tapped, over to the table
+    if (!moves) return;
+    const t = spot(p), c = area.parentNode.getBoundingClientRect(), r = p.d.el.getBoundingClientRect();
+    if (c.bottom < 0 || r.bottom < 0) return;
+    const g = ghost(p, t), dx = r.left + r.width * .5 - t.x - t.s / 2, dy = Math.min(r.top + r.height / 2, innerHeight) - t.y - t.s / 2, up = Math.min(-40, dy * .1 - 60);
+    p.el.classList.add('wait');
+    g.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.3,.1,.3,1)' });
+    g.firstChild.animate([{ transform: `scale(.25) rotate(${t.r - 160}deg)`, opacity: 0 }, { opacity: 1, offset: .16 }, { transform: `translateY(${up}px) scale(1.22) rotate(${t.r - 30}deg)`, offset: .62, easing: 'cubic-bezier(.5,0,.9,.6)' }, { transform: `scale(1) rotate(${t.r}deg)`, opacity: 1 }], { duration: 620, easing: 'cubic-bezier(.2,.6,.4,1)' }).onfinish = () => {
+      g.remove(); p.el.classList.remove('wait');
+      p.el.firstChild.animate([{ transform: 'scale(1)' }, { transform: 'scale(.94,.97) rotate(-2deg)' }, { transform: 'scale(1.015) rotate(1deg)' }, { transform: 'none' }], { duration: 340, easing: 'ease-out' });
+    };
+  }
+  function clear(p) {                                   // lifted off and carried away
+    if (!moves) return;
+    const t = spot(p), g = ghost(p, t);
+    g.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-14px) scale(1.08)', opacity: 1, offset: .3 }, { transform: 'translate(60px,-220px) scale(.9) rotate(24deg)', opacity: 0 }], { duration: 460, easing: 'cubic-bezier(.4,0,.7,.4)' }).onfinish = () => g.remove();
+  }
   const take = (d, p) => {
     p = p || onTable.findLast(p => p.d === d); if (!p) return;
-    const had = document.activeElement; d.n--; onTable.splice(onTable.indexOf(p), 1); p.el.remove(); draw();
+    const had = document.activeElement; d.n--; clear(p); onTable.splice(onTable.indexOf(p), 1); p.el.remove(); draw();
     if (had === p.el || (had === d.less && !d.n)) $('.add', d.el).focus({ preventScroll: true });
   };
   const SIZE = { s: .74, m: 1, l: 1.26 };
@@ -89,14 +108,20 @@
   }
   new ResizeObserver(lay).observe(area);
 
+  const bill = $('#bill'); let said = '';
+  function write(text) {                                // the waiter writes it on the cloth
+    if (text === said) return; const old = said.split('\n'); said = text;
+    bill.replaceChildren(...text.split('\n').flatMap((t, i) => { const s = document.createElement('span'); s.textContent = t; if (moves && t !== old[i]) s.style.animation = `pen ${.25 + t.length * .022}s ${i * .4 + .1}s linear both`; return i ? ['\n', s] : [s]; }));
+  }
+
   function draw() {
     const on = dishes.filter(d => d.n), sum = on.reduce((a, d) => a + d.n * d.price, 0);
     dishes.forEach(d => { d.less.hidden = !d.n; d.less.textContent = d.n > 1 ? `${d.n} on, take one off` : 'Take it off'; d.el.classList.toggle('on', d.n > 0); });
     $('#g-num').textContent = guests;
-    $('#seats').replaceChildren(...Array.from({ length: guests }, () => document.createElement('i')));
+    const seats = $('#seats'); while (seats.children.length > guests) seats.lastChild.remove(); while (seats.children.length < guests) seats.append(document.createElement('i'));
     const plates = on.filter(d => d.menu !== 'drinks').reduce((a, d) => a + d.n * d.serves, 0), want = Math.round(guests * perPerson), left = want - plates;
     const advice = left > 1 ? `Room for ${left} more.` : left === 1 ? 'Room for one more.' : left >= -2 ? "That's about right." : "That's a feast.";
-    $('#bill').textContent = !on.length ? `The olives are on us.\nTables of ${guests} share about ${want}.` : `${money(sum)}${guests > 1 ? `, or ${money(Math.ceil(sum / guests))} each` : ''}\n${advice}`;
+    write(!on.length ? `The olives are on us.\nTables of ${guests} share about ${want}.` : `${money(sum)}${guests > 1 ? `, or ${money(Math.ceil(sum / guests))} each` : ''}\n${advice}`);
     const text = on.map(d => `${d.n} × ${d.name}`).join(', ');
     $('#order').value = text ? `${text} (about ${money(sum)})` : '';
     $('#ticket').hidden = !text; $('#t-text').textContent = text ? `${on.map(d => (d.n > 1 ? d.n + ' × ' : '') + d.name).join(', ')}. About ${money(sum)} before tax and tip.` : '';
@@ -173,4 +198,48 @@
   });
 
   plate(free); draw();
+
+  /* ---------- Movement. None of this runs for people who ask their device for less of it. ---------- */
+  if (!moves) return;
+  const lift = (el, step, from = 0) => {               // split a line into words that rise one after another
+    const w = el.textContent.trim().split(/\s+/);
+    el.replaceChildren(...w.flatMap((t, i) => { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; s.style.animationDelay = from + i * step + 'ms'; return i ? [' ', s] : [s]; }));
+  };
+  lift($('h1'), 90, 250); lift($('.room p'), 28); lift($('.where b'), 90);
+  const big = $('.big'); big.setAttribute('aria-label', big.textContent); big.replaceChildren(...[...big.textContent].map((c, i) => { const s = document.createElement('span'); s.className = 'w'; s.setAttribute('aria-hidden', 'true'); s.textContent = c; s.style.animationDelay = i * 60 + 'ms'; return s; }));
+  $$('#hours tr').forEach((r, i) => r.style.setProperty('--i', i)); $$('.say .f').forEach((f, i) => f.style.setProperty('--i', i));
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { threshold: .2 });
+  $$('.cloth, .room p, .where, #hours, .say, .big').forEach(e => seen.observe(e));
+  tabs.addEventListener('click', () => $$('.panel:not([hidden]) .dish').forEach((d, i) => d.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: i * 28, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' })));
+
+  /* Photos drift a little slower than the page */
+  const drift = [['.hero picture img', .16], ['.fire img', -.07], ['.wide img', -.07]].map(([s, k]) => ({ el: $(s), box: $(s).parentNode, k }));
+  let due = false;
+  const onScroll = () => { due = false; const H = innerHeight; drift.forEach(d => { const r = d.box.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) return; const at = d.k > 0 ? -r.top : r.top + r.height / 2 - H / 2; d.el.style.translate = `0 ${(at * d.k).toFixed(1)}px`; }); };
+  addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(onScroll); } }, { passive: true }); onScroll();
+
+  /* Steam off the rice, sparks off the grill: drawn only while you can see them */
+  const air = (canvas, rate, shrink, make, paint) => {
+    const c = canvas.getContext('2d'), bits = []; let on = false, last = 0, owe = 0, W, H;
+    const size = () => { const r = canvas.getBoundingClientRect(); W = canvas.width = Math.round(r.width / shrink); H = canvas.height = Math.round(r.height / shrink); };
+    const tick = t => {
+      if (!on || document.hidden) { last = 0; return; }
+      const dt = Math.min(.05, last ? (t - last) / 1000 : 0); last = t; owe += dt * rate;
+      while (owe > 1) { owe--; bits.push(make(W, H)); }
+      c.clearRect(0, 0, W, H);
+      for (let i = bits.length; i--;) { const b = bits[i]; b.t += dt; if (b.t > b.life) { bits.splice(i, 1); continue; } b.x += (b.vx + Math.sin(b.t * b.w + b.p) * b.sway) * dt; b.y += b.vy * dt; paint(c, b, b.t / b.life); }
+      requestAnimationFrame(tick);
+    };
+    const go = () => { if (on && !document.hidden) { last = 0; requestAnimationFrame(tick); } };
+    size(); addEventListener('resize', size); document.addEventListener('visibilitychange', go);
+    new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) go(); }).observe(canvas);
+  };
+  const R = (a, b) => a + Math.random() * (b - a);
+  const puff = document.createElement('canvas'); puff.width = puff.height = 128;
+  { const c = puff.getContext('2d'), g = c.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,250,240,.5)'); g.addColorStop(.45, 'rgba(255,250,240,.2)'); g.addColorStop(1, 'rgba(255,250,240,0)'); c.fillStyle = g; c.fillRect(0, 0, 128, 128); }
+  air($('#steam'), 9, 5, (W, H) => ({ x: W * R(.16, .84), y: H * R(.42, .72), vx: R(-1.5, 2.5), vy: -H * R(.07, .13), sway: 4, w: R(.6, 1.3), p: R(0, 6), t: 0, life: R(3.5, 6), s: Math.max(H, W * .5) * R(.13, .26), r: R(0, 6), turn: R(-.25, .25) }),
+    (c, b, k) => { const s = b.s * (1 + k * 1.7); c.save(); c.globalAlpha = .8 * Math.sin(Math.PI * Math.min(1, k * 1.15)) ** 1.4; c.translate(b.x, b.y); c.rotate(b.r + b.turn * b.t); c.drawImage(puff, -s * .34, -s, s * .68, s * 2); c.restore(); });
+  const spark = getComputedStyle($('.fire'));
+  air($('#sparks'), 18, 2, (W, H) => ({ x: W * (parseFloat(spark.getPropertyValue('--fx')) / 100 + R(-.035, .035)), y: H * parseFloat(spark.getPropertyValue('--fy')) / 100, vx: R(-8, 16), vy: -H * R(.12, .34), sway: 22, w: R(2, 5), p: R(0, 6), t: 0, life: R(.8, 2.3), s: R(.7, 2) }),
+    (c, b, k) => { c.globalAlpha = 1 - k * k; c.fillStyle = k < .4 ? '#FFE3A0' : '#FF8A2B'; c.beginPath(); c.arc(b.x, b.y, b.s, 0, 7); c.fill(); });
 })();

@@ -64,7 +64,7 @@ abbr{text-decoration:none;font-size:16px;letter-spacing:0;vertical-align:.5em;ma
 
 /* Hours and address */
 .visit{padding:clamp(50px,6vw,110px) var(--gap)}
-.where{display:block;text-decoration:none}.where b{display:block;font-size:14.9vw;line-height:.74;letter-spacing:-.05em;margin-left:-.05em;padding-bottom:.17em;white-space:nowrap}.where span{font-size:clamp(23px,2vw,34px);text-decoration:underline;text-decoration-thickness:2px}.where:hover b{color:#C23A15}
+.where{display:block;text-decoration:none}.where b{display:block;font-size:14.9vw;line-height:.74;letter-spacing:-.05em;margin-left:-.05em;padding-bottom:.17em;white-space:nowrap}.where>span{font-size:clamp(23px,2vw,34px);text-decoration:underline;text-decoration-thickness:2px}.where:hover b{color:#C23A15}
 #hours{width:100%;border-collapse:collapse;margin:clamp(40px,5vw,84px) 0}#hours tr{display:flex;align-items:center;border-top:2px solid;min-height:58px}#hours th{flex:0 0 clamp(120px,20vw,340px);text-align:left;font-weight:800;font-size:clamp(27px,2.6vw,42px);letter-spacing:-.02em;line-height:1}
 #hours td{padding:0 24px 0 0;font-weight:800;font-size:25px}
 .js #hours tr{position:relative}.js #hours .track{position:relative;flex:1;height:44px}.js #hours .bar{position:absolute;top:0;height:44px;background:var(--cloth);padding:4px 0 0 12px;white-space:nowrap;line-height:1.2}
@@ -103,3 +103,39 @@ footer{background:var(--black);color:var(--white);padding:30px var(--gap) 34px;d
   form .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Movement. The "move" class is only added when the visitor hasn't asked for less motion. */
+#steam,#sparks{display:none}.fire,.wide{position:relative;overflow:hidden}.fire{--fx:77%;--fy:55%}
+.ghost{position:fixed;z-index:8;pointer-events:none}.ghost>*{display:block;width:100%;height:100%;border-radius:50%;filter:drop-shadow(10px 22px 16px rgba(60,8,0,.45))}
+.plate.wait{visibility:hidden}
+.move .plate.new{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}
+.move #steam{display:block;position:absolute;inset:68px 0 auto;width:100%;height:calc(100svh - 68px - 10.9vw);pointer-events:none}
+.move #sparks{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.move .hero-text{z-index:1}.move .hero picture{overflow:hidden}
+.move .hero picture img{height:112%;margin-top:-3%;animation:serve 1.6s cubic-bezier(.16,1,.3,1) both}
+@keyframes serve{from{scale:1.22;opacity:0}40%{opacity:1}to{scale:1}}
+.w{display:inline-block}
+.move h1 .w,.move .in .w,.move .in.big .w{animation:rise .85s cubic-bezier(.16,1,.3,1) both}
+.move .room p:not(.in) .w,.move .where:not(.in) .w,.move .big:not(.in) .w{opacity:0}
+.move .room p .w{animation-duration:.6s}
+@keyframes rise{from{transform:translateY(100%);clip-path:inset(-20% -10% 100% -10%)}to{transform:none;clip-path:inset(-20% -10% -40% -10%)}}
+.move .hero-text>p{animation:up .7s .75s cubic-bezier(.22,1,.36,1) both}.move .hero-text>.acts{animation-delay:.9s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+@keyframes pen{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -6% -20% 0)}}
+.bill p span{display:inline-block}
+.move .seats i{animation:sit .6s cubic-bezier(.22,1.3,.36,1) both}@keyframes sit{from{transform:translateY(110%) rotate(-40deg)}}
+.move .cloth:not(.in) .seats i,.move .cloth:not(.in) .plate>*{animation:none;transform:translateY(400px)}
+.move .cloth .plate.free>*{transition:transform .9s cubic-bezier(.22,1.2,.36,1)}
+.move .step output{display:inline-block}
+.move .dish{background:linear-gradient(var(--cloth),var(--cloth)) 0 0/0 100% no-repeat;transition:background-size .38s cubic-bezier(.22,1,.36,1),box-shadow .2s;box-shadow:-14px 0 transparent,14px 0 transparent}
+.move .dish.on{background-size:100% 100%;box-shadow:-14px 0 var(--cloth),14px 0 var(--cloth);transition:background-size .38s cubic-bezier(.22,1,.36,1),box-shadow .1s .3s}
+@media(hover:hover){.move .dish:hover{background-size:100% 100%;box-shadow:-14px 0 var(--cloth),14px 0 var(--cloth)}}
+.move .fire img,.move .wide img{scale:1.13}
+.move .fire::after{content:"";position:absolute;left:var(--fx);top:var(--fy);width:90%;aspect-ratio:1;translate:-50% -55%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,150,50,.5),rgba(255,95,20,.2) 30%,transparent 62%);animation:flicker 2.3s linear infinite}
+@keyframes flicker{0%,100%{opacity:.55}7%{opacity:.85}13%{opacity:.5}22%{opacity:.95}31%{opacity:.62}38%{opacity:.8}47%{opacity:.4}55%{opacity:.9}64%{opacity:.68}72%{opacity:1}81%{opacity:.5}90%{opacity:.78}}
+.move #hours tr{border-top-color:transparent;position:relative}.move #hours tr::before{content:"";position:absolute;inset:-2px 0 auto;height:2px;background:var(--black);transform-origin:0 0;transition:transform .8s calc(var(--i)*70ms) cubic-bezier(.65,0,.35,1)}
+.move #hours:not(.in) tr::before{transform:scaleX(0)}
+.move #hours .bar{transition:clip-path .8s calc(var(--i)*70ms + 250ms) cubic-bezier(.22,1,.36,1);clip-path:inset(0 -60px 0 0)}.move #hours:not(.in) .bar{clip-path:inset(0 100% 0 0)}
+.move .say .f{transition:opacity .5s calc(var(--i)*80ms),transform .7s calc(var(--i)*80ms) cubic-bezier(.22,1,.36,1)}.move .say:not(.in) .f{opacity:0;transform:translateY(30px)}
+.move .btn{transition:background .2s,color .2s,transform .15s}.move .btn:active{transform:scale(.96)}
+@media(max-width:700px){.fire{--fx:92%;--fy:50%}.move #steam{inset:60px 0 auto;height:calc(100svh - 24vw - 250px)}.move .fire::after{width:190%}}

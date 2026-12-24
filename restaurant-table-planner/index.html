@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://pagecrate-templates.github.io/restaurant-table-planner/img/share.jpg">
 <meta name="theme-color" content="#0F0D0B">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<script>document.documentElement.className="js"</script>
+<script>document.documentElement.className="js"+(matchMedia("(prefers-reduced-motion: reduce)").matches?"":" move")</script>
 <link rel="stylesheet" href="style.css">
 <!-- Details for Google. Change these to match your restaurant. -->
 <script type="application/ld+json">
@@ -31,6 +31,7 @@
     <nav aria-label="Main"><a href="#table">Menu</a><a href="#visit">Hours</a><a href="#book">Book</a></nav>
   </header>
   <picture><source media="(max-width:700px)" srcset="img/rice-phone.webp"><img src="img/rice.webp" width="2400" height="1600" alt="A cook holding out a wide pan of rice with shrimp, mussels, clams and lime" fetchpriority="high"></picture>
+  <canvas id="steam" aria-hidden="true"></canvas>
   <div class="hero-text">
     <h1>Order the rice first</h1>
     <p>It takes forty minutes. Set your table here and it's on the heat before you've parked.</p>
@@ -211,7 +212,7 @@
 </section>
 
 <section class="room" id="room">
-  <img src="img/grill.webp" width="2400" height="1600" loading="lazy" alt="Cook at the grill with flames behind him, bread and a potato omelette on the counter">
+  <div class="fire"><img src="img/grill.webp" width="2400" height="1600" loading="lazy" alt="Cook at the grill with flames behind him, bread and a potato omelette on the counter"><canvas id="sparks" aria-hidden="true"></canvas></div>
   <p>The grill is at the end of the room, so you'll smell dinner before you see it. One long table seats fourteen and we don't split it up. Come alone and you'll be passed the bread.</p>
 </section>
 
@@ -240,7 +241,7 @@
 </section>
 
 <section class="book" id="book">
-  <img src="img/sharing.webp" width="2400" height="1154" loading="lazy" alt="Hands reaching across a table covered in small bowls of olives, tomatoes and bread">
+  <div class="wide"><img src="img/sharing.webp" width="2400" height="1154" loading="lazy" alt="Hands reaching across a table covered in small bowls of olives, tomatoes and bread"></div>
   <!-- FORM: get a free key at web3forms.com and paste it in place of YOUR_WEB3FORMS_ACCESS_KEY. -->
   <form id="form" action="https://api.web3forms.com/submit" method="POST">
     <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
