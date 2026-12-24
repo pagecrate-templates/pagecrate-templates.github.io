@@ -1,0 +1,2 @@
+three.js 0.188, MIT licence, https://github.com/mrdoob/three.js
+Familjen Grotesk, Dela Gothic One and Gloock, SIL Open Font License 1.1, https://openfontlicense.org

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free 3D coffee bag mockup maker, no sign-up | Pagecrate</title>
+<meta name="description" content="Put your label on a 3D coffee bag, turn it, and save a PNG up to 3,200 pixels wide with a clear background if you want one. Free, no account, no watermark.">
+<link rel="canonical" href="https://pagecrate-templates.github.io/coffee-bag-mockup/">
+<meta property="og:title" content="Free 3D coffee bag mockup maker"><meta property="og:description" content="Add your label, turn the bag, save a PNG. No account and no watermark.">
+<meta property="og:image" content="https://pagecrate-templates.github.io/coffee-bag-mockup/cover.jpg"><meta property="og:url" content="https://pagecrate-templates.github.io/coffee-bag-mockup/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='%23223B2D' d='M0 0h10v10H0z'/%3E%3Cpath fill='%23F0C64A' d='M2 3h6v1.4H2zM2 5.6h6V7H2z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Coffee bag mockup maker","url":"https://pagecrate-templates.github.io/coffee-bag-mockup/","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+@font-face{font-family:Familjen;font-weight:400 700;src:url(fonts/familjen-grotesk.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Dela Gothic One";src:url(fonts/dela-gothic-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Gloock;src:url(fonts/gloock.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}html,body{margin:0}body{color:#1D2B23;font:400 17px/1.4 Familjen,sans-serif;background:#fff;display:grid;grid-template-columns:minmax(330px,390px) 1fr;min-height:100vh}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}a:hover{text-decoration-thickness:3px}:focus-visible{outline:3px solid #1D2B23;outline-offset:3px}
+#stage{position:sticky;top:0;height:100vh;height:100svh;background:#F2A9A0;overflow:hidden}
+#view{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}#view:active{cursor:grabbing}#view:focus-visible{outline-offset:-6px}
+#stage p{position:absolute;left:0;right:0;bottom:18px;margin:0;text-align:center;pointer-events:none;color:#1D2B23}
+.no3d #view,.no3d #save{display:none}.no3d #stage{background:url(cover.jpg) center/cover}
+#side{padding:22px 26px 34px}
+.name{font-weight:700;margin:0 0 26px}h1{font-size:38px;line-height:1;letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance}.lead{margin:0 0 24px}
+fieldset{border:0;border-top:1px solid #C9D2CC;margin:0;padding:16px 0 20px;min-width:0}legend{float:left;width:100%;font-weight:700;font-size:20px;margin-bottom:12px;padding:0}legend+*{clear:both}
+.f{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:0 12px;margin-bottom:8px}
+input[type=text]{font:inherit;color:inherit;width:100%;height:44px;padding:0 10px;border:1px solid #7D8C83;border-radius:0;background:#fff}
+input[type=color]{width:58px;height:44px;padding:0;border:1px solid #7D8C83;background:none;cursor:pointer}input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0}
+.seg{display:flex;border:1px solid #1D2B23;margin-bottom:12px}.seg label{flex:1;position:relative;cursor:pointer;text-align:center}.seg label+label{border-left:1px solid #1D2B23}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.seg span{display:block;padding:10px 4px}.seg input:checked+span{background:#1D2B23;color:#fff}.seg input:focus-visible+span{outline:3px solid #1D2B23;outline-offset:3px}
+.cols{display:flex;flex-wrap:wrap;gap:10px 18px}.cols label{display:grid;gap:4px}
+.sw{display:flex;gap:8px;margin-bottom:12px}.sw button{flex:1;height:44px;border:1px solid #7D8C83;cursor:pointer;padding:0}
+.btn{display:block;width:100%;font:700 19px/1.2 Familjen,sans-serif;color:#1D2B23;background:#F0C64A;border:0;padding:17px;cursor:pointer}.btn:hover{background:#1D2B23;color:#fff}
+.up{position:relative;display:block;border:1px dashed #1D2B23;padding:12px;text-align:center;cursor:pointer;margin-bottom:12px}.up:hover{background:#F6F1DC}.up input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.up:focus-within{outline:3px solid #1D2B23;outline-offset:3px}
+.pic{display:none}.haspic .pic{display:block}.haspic .typed{display:none}.pic p{margin:0 0 8px;overflow-wrap:anywhere}.link{font:inherit;color:inherit;background:none;border:0;padding:10px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.check input{width:22px;height:22px;accent-color:#1D2B23}
+#say{min-height:1.4em;margin:10px 0 0}.site{border-top:1px solid #C9D2CC;padding-top:18px}.site p{margin:0 0 8px}.site b{font-size:20px}
+@media(max-width:800px){body{display:flex;flex-direction:column}#stage{order:-1;height:50svh;flex:none;z-index:2}#side{padding:20px 20px 40px}h1{font-size:34px}.name{margin-bottom:14px}#stage p{bottom:10px;font-size:15px}}
+</style></head><body>
+<main id="side">
+<p class="name"><a href="/">Pagecrate</a></p>
+<h1>Coffee bag mockup maker</h1>
+<p class="lead">Put your label on the bag, turn it, and save the picture. It’s free, with no account and no watermark, and you can use the pictures in your shop. Your artwork stays in your browser.</p>
+<form id="controls">
+<fieldset><legend>Label</legend>
+<label class="up"><input type="file" name="file" accept="image/*">Use your own artwork (PNG, JPG, SVG)</label>
+<div class="pic"><p id="picname"></p><div class="seg"><label><input type="radio" name="fit" value="cover" checked><span>Fill the label</span></label><label><input type="radio" name="fit" value="contain"><span>Show all of it</span></label></div><button class="link" type="button" id="drop">Remove it and type a label</button></div>
+<div class="typed">
+<div class="seg" role="radiogroup" aria-label="Label design"><label><input type="radio" name="layout" value="loud" checked><span>Loud</span></label><label><input type="radio" name="layout" value="ticket"><span>Ticket</span></label><label><input type="radio" name="layout" value="rings"><span>Rings</span></label></div>
+<label class="f">Roastery<input type="text" name="roaster" value="Your Roastery" maxlength="40"></label>
+<label class="f">Coffee<input type="text" name="name" value="Slow Tuesday" maxlength="40"></label>
+<label class="f">From<input type="text" name="origin" value="Huila, Colombia" maxlength="40"></label>
+<label class="f">Tastes of<input type="text" name="notes" value="Plum, cocoa, brown toast" maxlength="60"></label>
+<label class="f">Weight<input type="text" name="weight" value="250 g" maxlength="16"></label></div>
+<div class="seg" role="radiogroup" aria-label="Label size"><label><input type="radio" name="size" value="label" checked><span>Stuck-on label</span></label><label><input type="radio" name="size" value="front"><span>Whole front</span></label></div>
+<div class="cols"><label>Label<input type="color" name="paper" value="#f7d95c"></label><label class="typed">Ink<input type="color" name="ink" value="#1b3a2d"></label></div></fieldset>
+<fieldset><legend>Bag</legend>
+<div class="sw"><button type="button" data-bag="#a77f57" data-finish="paper" style="background:#a77f57" aria-label="Brown kraft paper"></button><button type="button" data-bag="#f3f0e8" data-finish="paper" style="background:#f3f0e8" aria-label="White paper"></button><button type="button" data-bag="#1a1a1b" data-finish="matte" style="background:#1a1a1b" aria-label="Matte black"></button><button type="button" data-bag="#1d4a3a" data-finish="matte" style="background:#1d4a3a" aria-label="Matte green"></button><button type="button" data-bag="#d9dbe0" data-finish="foil" style="background:#d9dbe0" aria-label="Silver foil"></button></div>
+<div class="seg" role="radiogroup" aria-label="Bag finish"><label><input type="radio" name="finish" value="paper"><span>Paper</span></label><label><input type="radio" name="finish" value="matte" checked><span>Matte</span></label><label><input type="radio" name="finish" value="foil"><span>Foil</span></label></div>
+<div class="cols"><label>Bag<input type="color" name="bag" value="#1d4a3a"></label><label>Background<input type="color" name="back" value="#f2a9a0"></label></div></fieldset>
+<fieldset><legend>Picture</legend>
+<div class="seg" role="radiogroup" aria-label="Picture shape"><label><input type="radio" name="shape" value="2400x2400" checked><span>Square</span></label><label><input type="radio" name="shape" value="2400x3000"><span>Tall</span></label><label><input type="radio" name="shape" value="3200x1800"><span>Wide</span></label></div>
+<label class="check"><input type="checkbox" name="clear">Leave the background clear</label>
+<button class="btn" type="button" id="save">Save the PNG</button><p id="say" role="status"></p></fieldset>
+</form>
+<div class="site"><p><b>Need a website to sell it on?</b></p><p>We also sell a 3D coffee roaster website template. Shoppers roast the beans themselves, then order a bag. It’s $49 once, with no monthly fee.</p><p><a href="/3d-coffee-roaster/">Try the coffee roaster site</a></p></div>
+</main>
+<div id="stage"><canvas id="view" tabindex="0" role="img" aria-label="3D coffee bag with your label. Drag it or use the arrow keys to turn it."></canvas><p>Drag to turn the bag</p></div>
+<noscript><style>#controls,#stage p,#view{display:none}#stage{background:url(cover.jpg) center/cover}</style><p>The mockup maker needs JavaScript turned on.</p></noscript>
+<script src="app.js" defer></script>
+</body></html>
