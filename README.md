@@ -10,11 +10,11 @@ Visitors drag the clock, the beans darken, and they order a bag stopped at that 
 
 [Live preview](https://pagecrate-templates.github.io/3d-coffee-roaster/) · [Get it on Gumroad, $49](https://sathvik646.gumroad.com/l/3d-coffee-roaster)
 
-## [Restaurant website template where guests plan their table](https://pagecrate-templates.github.io/restaurant-website-template/)
+## [Restaurant website template where the menu sets the table](https://pagecrate-templates.github.io/restaurant-website-template/)
 
-[![Restaurant website first screen with blue and clay tiles and a pan of seafood rice](covers/restaurant-table-planner/cover-1.jpg)](https://pagecrate-templates.github.io/restaurant-table-planner/)
+[![Restaurant website first screen with a pan of seafood rice and the headline Order the rice first](covers/restaurant-table-planner-2/cover-1.jpg)](https://pagecrate-templates.github.io/restaurant-table-planner/)
 
-Guests tap the dishes they want, see what it comes to per person and send the list with their booking. It's one HTML page you can host free.
+Guests tap a dish and a real plate of it lands on a red tablecloth, with the cost each beside it. Then they send the table with their booking. It's one HTML page you can host free.
 
 [Live preview](https://pagecrate-templates.github.io/restaurant-table-planner/) · [Get it on Gumroad, $29](https://sathvik646.gumroad.com/l/restaurant-table-planner)
 
