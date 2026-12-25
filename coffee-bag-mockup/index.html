@@ -48,6 +48,7 @@ input[type=color]{width:58px;height:44px;padding:0;border:1px solid #7D8C83;back
 <label class="f">Coffee<input type="text" name="name" value="Slow Tuesday" maxlength="40"></label>
 <label class="f">From<input type="text" name="origin" value="Huila, Colombia" maxlength="40"></label>
 <label class="f">Tastes of<input type="text" name="notes" value="Plum, cocoa, brown toast" maxlength="60"></label>
+<label class="f">Roast<input type="text" name="roast" value="" placeholder="Light, medium, dark" maxlength="24"></label>
 <label class="f">Weight<input type="text" name="weight" value="250 g" maxlength="16"></label>
 <label class="check"><input type="checkbox" name="dated">Leave space to write the roast date</label></div>
 <div class="seg" role="radiogroup" aria-label="Label size"><label><input type="radio" name="size" value="label" checked><span>Stuck-on label</span></label><label><input type="radio" name="size" value="front"><span>Whole front</span></label></div>
@@ -60,7 +61,9 @@ input[type=color]{width:58px;height:44px;padding:0;border:1px solid #7D8C83;back
 <div class="seg" role="radiogroup" aria-label="Picture shape"><label><input type="radio" name="shape" value="2400x2400" checked><span>Square</span></label><label><input type="radio" name="shape" value="2400x3000"><span>Tall</span></label><label><input type="radio" name="shape" value="3200x1800"><span>Wide</span></label></div>
 <label class="check"><input type="checkbox" name="clear">Leave the background clear</label>
 <button class="btn" type="button" id="save">Save the PNG</button><p id="say" role="status"></p></fieldset>
-<fieldset><legend>Print the label</legend><p class="hint">Got plain bags already? Save the label as a PDF and print it on sticker paper. The stuck-on label comes out at 3.25 by 4 inches.</p><button class="btn line" type="button" id="print">Save the label PDF</button><p id="sayprint" role="status"></p></fieldset>
+<fieldset><legend>Print the label</legend><p class="hint">Got plain bags already? Save the label as a PDF and print it on sticker paper. Using a small label printer? Pick the width it prints.</p>
+<div class="seg" role="radiogroup" aria-label="Printed width"><label><input type="radio" name="wide" value="full" checked><span>3.25 in</span></label><label><input type="radio" name="wide" value="72"><span>72 mm</span></label><label><input type="radio" name="wide" value="48"><span>48 mm</span></label></div>
+<label class="check typed"><input type="checkbox" name="mono">Print it black on white</label><button class="btn line" type="button" id="print">Save the label PDF</button><p id="sayprint" role="status"></p></fieldset>
 </form>
 <div class="site"><p><b>Need a website to sell it on?</b></p><p>We also sell a 3D coffee roaster website template. Shoppers roast the beans themselves, then order a bag. It’s $29 until the end of Sunday 27 December, then $49. There’s no monthly fee.</p><p><a href="/3d-coffee-roaster/">Try the coffee roaster site</a></p></div>
 </main>
