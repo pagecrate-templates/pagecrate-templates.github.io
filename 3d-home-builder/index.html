@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corbel &amp; Ash | Custom home builders in Asheville, NC</title>
+<meta name="description" content="Custom homes in Asheville and Buncombe County, built in 34 weeks on a fixed payment schedule. Watch a house go up, then price your own.">
+<meta property="og:title" content="Corbel &amp; Ash, custom home builders in Asheville">
+<meta property="og:description" content="Watch a house go up in 34 weeks, then price your own.">
+<meta property="og:image" content="https://pagecrate-templates.github.io/3d-home-builder/img/poster.webp">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://pagecrate-templates.github.io/3d-home-builder/">
+<meta name="theme-color" content="#d3d6cf">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"GeneralContractor","name":"Corbel & Ash","telephone":"+1-828-555-0142","address":{"@type":"PostalAddress","addressLocality":"Asheville","addressRegion":"NC","addressCountry":"US"},"areaServed":["Asheville","Weaverville","Black Mountain","Hendersonville"],"openingHours":"Mo-Fr 07:30-17:00"}
+</script>
+<style>.buy{position:fixed;z-index:30;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:4px;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap}.buy:hover{text-decoration:underline}@media(max-width:860px){.buy{position:relative;z-index:2;display:block;left:0;bottom:0;transform:none;border-radius:0;text-align:center;background:var(--yellow);color:var(--ink);padding:18px}}</style>
+</head>
+<body>
+<a class="skip" href="#plan">Skip to the price estimator</a>
+
+<!-- The 3D house sits behind the page. The picture shows if a device can't run 3D. -->
+<div class="stage" aria-hidden="true">
+  <img class="poster" src="img/poster.webp" alt="" width="1600" height="1000">
+  <canvas id="house"></canvas>
+</div>
+<div class="labels" id="labels" aria-hidden="true"></div>
+<div class="tape" id="tape" aria-hidden="true"><div class="blade"><div class="marks"></div></div><span class="hook"><b id="week">0</b></span></div>
+
+<header class="nav" id="nav">
+  <a class="mark" href="#top">Corbel &amp; Ash</a>
+  <nav id="menu" aria-label="Main">
+    <a href="#build">How we build</a>
+    <a href="#rooms">Inside</a>
+    <a href="#plan">Price it</a>
+    <a href="#homes">Homes</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="call" href="tel:+18285550142">(828) 555-0142</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main id="top">
+  <section class="hero scene" data-key="hero">
+    <div class="copy">
+      <h1><span><i>Watch your</i></span> <span><i>house go up</i></span></h1>
+      <div class="intro">
+      <p class="lead">We build custom homes around Asheville in 34 weeks. Scroll to see every one of them, then design and price your own.</p>
+      <p class="ctas"><a class="btn" href="#plan">Price your house</a><a class="link" href="#build">See the 34 weeks</a></p>
+      </div>
+    </div>
+    <div class="sun">
+      <label for="sun">Time of day <output id="clock" for="sun">4:30 pm</output></label>
+      <input id="sun" type="range" min="6" max="20.5" step="0.05" value="16.5">
+      <p>Drag the house to turn it</p>
+    </div>
+  </section>
+
+  <section id="build" class="build" aria-label="How we build">
+    <article class="step scene" data-key="site"><div class="panel">
+      <p class="when">Weeks 1 to 3</p><h2>We stake out your lot</h2>
+      <p>A surveyor marks the corners and we test the soil. You stand where the kitchen will be before anyone digs.</p>
+      <p class="due"><b>10%</b> due when the stakes are in</p></div></article>
+    <article class="step scene" data-key="slab"><div class="panel">
+      <p class="when">Weeks 4 to 7</p><h2>The foundation cures</h2>
+      <p>Footings, drains and slab. The county inspects it, and we send you the report the same day.</p>
+      <p class="due"><b>15%</b> due after inspection</p></div></article>
+    <article class="step scene" data-key="frame"><div class="panel">
+      <p class="when">Weeks 8 to 13</p><h2>You can walk through it</h2>
+      <p>Floors, walls and rafters. This is the time to move a doorway: it costs a morning now and a month later.</p>
+      <p class="due"><b>25%</b> due when the frame stands</p></div></article>
+    <article class="step scene" data-key="roof"><div class="panel">
+      <p class="when">Weeks 14 to 18</p><h2>Rain stops mattering</h2>
+      <p>Roof on, windows in. The plumber and electrician start inside while the crane is still on site.</p>
+      <p class="due"><b>20%</b> due when it is watertight</p></div></article>
+    <article class="step scene" data-key="clad"><div class="panel">
+      <p class="when">Weeks 19 to 30</p><h2>It starts to look like yours</h2>
+      <p>Siding goes on board by board. Inside, it's drywall, floors, kitchen and paint, in that order.</p>
+      <p class="due"><b>20%</b> due when the kitchen is in</p></div></article>
+    <article class="step scene" data-key="keys"><div class="panel">
+      <p class="when">Weeks 31 to 34</p><h2>We hand you the keys</h2>
+      <p>We walk every room with a roll of blue tape. You mark what isn't right, and we fix it before you move in.</p>
+      <p class="due"><b>10%</b> due when your list is empty</p></div></article>
+  </section>
+
+  <section id="rooms" class="rooms scene" data-key="rooms"><div class="panel">
+    <h2>Lift the roof off</h2>
+    <p>Take the house apart to see where the light, the stairs and the noise go.</p>
+    <div class="seg" role="group" aria-label="Show floor">
+      <button type="button" data-open="0" aria-pressed="false">Whole house</button>
+      <button type="button" data-open="1" aria-pressed="true">Upstairs</button>
+      <button type="button" data-open="2" aria-pressed="false">Downstairs</button>
+    </div>
+    <p class="note" id="roomnote" aria-live="polite"></p>
+  </div></section>
+
+  <section id="plan" class="plan scene" data-key="plan">
+    <form class="panel" id="planner">
+      <h2>Price it before you call</h2>
+      <div id="options"></div>
+      <div class="total" aria-live="polite">
+        <p>Likely build cost</p>
+        <p class="sum" id="sum"></p>
+        <p class="small" id="sumnote"></p>
+      </div>
+      <a class="btn wide" href="#contact">Send us this house</a>
+    </form>
+  </section>
+
+  <div class="solid">
+    <section id="homes" class="homes">
+      <h2>Three we finished this year</h2>
+      <!-- Sample projects. Swap the pictures and facts for your own. data-build is the clip that plays as a picture loads: delete it when you use a real photo. -->
+      <figure class="big"><img src="img/home-charred.webp" data-build="img/home-charred.mp4" width="1600" height="900" loading="lazy" alt="Four-bedroom house in charred larch with a detached garage">
+        <figcaption><b>Weaverville</b> Four bedrooms in charred larch, 2,900 sq ft, 34 weeks. <span>Sample project</span></figcaption></figure>
+      <figure><img src="img/home-white.webp" data-build="img/home-white.mp4" width="1200" height="1200" loading="lazy" alt="White two-bedroom house with a zinc roof">
+        <figcaption><b>Black Mountain</b> Two bedrooms, painted white, zinc roof, 29 weeks. <span>Sample project</span></figcaption></figure>
+      <figure><img src="img/home-green.webp" data-build="img/home-green.mp4" width="1200" height="1200" loading="lazy" alt="Spruce green house at dusk with its windows lit">
+        <figcaption><b>Hendersonville</b> Three bedrooms in spruce green with a solar roof, 33 weeks. <span>Sample project</span></figcaption></figure>
+    </section>
+
+    <section class="quote">
+      <blockquote><p>They told us in week nine that the stairs would feel tight. We moved them that afternoon. I think about it every time I carry laundry up.</p>
+      <footer>Dana and Marcus Webb, Weaverville <span>Sample review</span></footer></blockquote>
+    </section>
+
+    <section class="faq">
+      <h2>Asked at every first meeting</h2>
+      <div>
+        <details open><summary>Do I need to own land first?</summary><p>No. We'll walk lots with you before you make an offer and tell you what the slope, soil and driveway will add to the build.</p></details>
+        <details><summary>Is the price fixed?</summary><p>Yes, once the drawings are signed. The estimator on this page gives a range. Your contract gives one number, and it only changes if you change the house.</p></details>
+        <details><summary>What if it runs past 34 weeks?</summary><p>Weather and permits can move the start date. After the foundation is poured, any delay on our side comes off the last payment.</p></details>
+        <details><summary>Can we use our own architect?</summary><p>Yes. About half our homes start with someone else's drawings. Bring them to the first meeting and we'll price them as drawn.</p></details>
+        <details><summary>How does financing work?</summary><p>Most clients use a construction loan that becomes a mortgage at the end. The bank releases money at the same six stages shown above.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <section id="contact" class="contact scene" data-key="contact">
+    <form class="panel" id="lead" novalidate>
+      <h2>Tell us about your lot</h2>
+      <p>We reply within one working day. The first site visit is free.</p>
+      <p class="yours" id="yours"></p>
+      <input type="hidden" name="house" id="housefield">
+      <div class="two">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Phone <em>optional</em><input name="phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Where is the lot, and when do you want to move in?<textarea name="message" rows="3"></textarea></label>
+      <input class="trap" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true">
+      <button class="btn wide" type="submit">Book a site visit</button>
+      <p class="status" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="mark">Corbel &amp; Ash</p>
+  <p>14 Sawmill Lane, Asheville, NC 28801<br>Monday to Friday, 7:30 to 5</p>
+  <p><a href="tel:+18285550142">(828) 555-0142</a><br><a href="mailto:hello@example.com">hello@example.com</a></p>
+  <p>NC General Contractor licence 00000 (sample)<br>&copy; <span id="year">2027</span> Corbel &amp; Ash</p>
+</footer>
+
+<a class="buy" href="https://sathvik646.gumroad.com/l/3d-home-builder">This is a template demo. Get it for $49</a>
+
+<script src="config.js"></script>
+<script src="js/site.js" defer></script>
+</body>
+</html>
