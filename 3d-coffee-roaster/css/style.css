@@ -85,7 +85,7 @@ input[type=range]#time2{flex:1;min-width:0;height:44px;accent-color:var(--ink);c
 #total{font-size:46px;line-height:1}
 
 .order,.cafes,.visit{position:relative;padding:clamp(72px,10vw,150px) var(--gut)}
-.order{display:grid;grid-template-columns:5fr 6fr;gap:48px clamp(40px,8vw,140px);border-top:2px solid;margin-top:16vh}
+.order{display:grid;grid-template-columns:5fr 6fr;gap:48px clamp(40px,8vw,140px);border-top:2px solid;margin-top:16vh;background:var(--page)}
 .order>div{display:grid;gap:22px;align-content:start}.sum{font-size:23px;font-weight:600;line-height:1.35}
 #form{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-content:start}#form>*{grid-column:span 2}#form>.half{grid-column:span 1}
 #form .btn{justify-self:start}#sent{font-weight:600}.err{font-weight:600;font-size:17px;margin-top:5px}
