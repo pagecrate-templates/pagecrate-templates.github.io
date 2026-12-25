@@ -139,3 +139,6 @@ footer{background:var(--black);color:var(--white);padding:30px var(--gap) 34px;d
 .move .say .f{transition:opacity .5s calc(var(--i)*80ms),transform .7s calc(var(--i)*80ms) cubic-bezier(.22,1,.36,1)}.move .say:not(.in) .f{opacity:0;transform:translateY(30px)}
 .move .btn{transition:background .2s,color .2s,transform .15s}.move .btn:active{transform:scale(.96)}
 @media(max-width:700px){.fire{--fx:92%;--fy:50%}.move #steam{inset:60px 0 auto;height:calc(100svh - 24vw - 250px)}.move .fire::after{width:190%}}
+
+/* Dropdowns in the booking sentence need more height than the text boxes, or the letters are cut off at the bottom */
+.f select{height:1.42em;line-height:1.3;padding:0;margin-top:-.2em}
