@@ -8,7 +8,7 @@ Live previews of one-page website templates for small businesses. Plain HTML, CS
 
 Visitors drag the clock, the beans darken, and they order a bag stopped at that exact minute. It's one HTML page you can host free.
 
-[Live preview](https://pagecrate-templates.github.io/3d-coffee-roaster/) · [Get it on Gumroad, $49](https://sathvik646.gumroad.com/l/3d-coffee-roaster)
+[Live preview](https://pagecrate-templates.github.io/3d-coffee-roaster/) · [Get it on Gumroad, $29 until Sunday](https://sathvik646.gumroad.com/l/3d-coffee-roaster)
 
 ## [Restaurant website template where the menu sets the table](https://pagecrate-templates.github.io/restaurant-website-template/)
 
