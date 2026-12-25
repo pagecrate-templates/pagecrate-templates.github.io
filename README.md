@@ -18,4 +18,9 @@ Guests tap a dish and a real plate of it lands on a red tablecloth, with the cos
 
 [Live preview](https://pagecrate-templates.github.io/restaurant-table-planner/) · [Get it on Gumroad, $29](https://sathvik646.gumroad.com/l/restaurant-table-planner)
 
+## Free tools
+
+- [Restaurant seating planner](https://pagecrate-templates.github.io/restaurant-seating-planner/): drag tables into your room in 3D, count the seats, and sit in any chair to see the view.
+- [Coffee bag mockup maker](https://pagecrate-templates.github.io/coffee-bag-mockup/): put your label on a 3D bag and save the picture.
+
 The templates are paid. This repository holds the previews only, so please don't copy them into your own site without buying a licence.
