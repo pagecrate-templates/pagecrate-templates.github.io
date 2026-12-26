@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free 3D coffee drum in three.js, with the code</title>
+<meta name="description" content="A coffee roasting drum in three.js with 560 tumbling beans. Drag to roast them from green to black, then take the code. Free, no model files.">
+<link rel="canonical" href="https://pagecrate-templates.github.io/free-3d-coffee-drum/">
+<meta property="og:title" content="Free 3D coffee drum, with the code"><meta property="og:description" content="Drag to roast 560 beans from green to black. No model files.">
+<meta property="og:image" content="https://pagecrate-templates.github.io/free-3d-coffee-drum/cover.jpg"><meta property="og:url" content="https://pagecrate-templates.github.io/free-3d-coffee-drum/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E07F45">
+<style>
+@font-face{font-family:"Dela Gothic One";src:url(fonts/dela-gothic-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Albert Sans";font-weight:400;src:url(fonts/albert-sans-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Albert Sans";font-weight:600;src:url(fonts/albert-sans-600.woff2) format("woff2");font-display:swap}
+:root{--page:#C6CFA6;--ink:#1C0D07;--gut:clamp(20px,4vw,64px)}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:400 18px/1.5 "Albert Sans",sans-serif}
+a{color:inherit;text-underline-offset:4px}p{margin:0}
+h1,h2{font:400 clamp(38px,4.6vw,76px)/1 "Dela Gothic One",sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}h2{font-size:clamp(28px,3vw,46px)}
+.drum{position:relative;height:100vh;height:100svh;min-height:560px;display:grid;grid-template-rows:1fr auto;padding:0 var(--gut) 20px}
+.say{position:absolute;z-index:1;top:22px;left:var(--gut);width:min(34vw,560px);display:grid;gap:18px;justify-items:start}.say p{font-size:20px}.say .name{font-size:18px;font-weight:600;margin-bottom:3vh}
+.btn{display:inline-block;background:var(--ink);color:var(--page);font-weight:600;font-size:19px;line-height:1.2;padding:16px 28px;border-radius:99px;text-decoration:none}.btn:hover{text-decoration:underline}
+#drum{width:calc(100% + 2*var(--gut));margin:0 calc(-1*var(--gut));height:100%;min-height:0;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}#drum:active{cursor:grabbing}
+.read{display:flex;align-items:baseline;gap:20px}
+#time{font:400 clamp(46px,9vw,124px)/.95 "Dela Gothic One",sans-serif;letter-spacing:-.02em;min-width:3.4em}#name{font-weight:600;font-size:clamp(20px,2.4vw,32px)}
+#roast{width:100%;height:44px;margin:2px 0 0;accent-color:var(--ink);cursor:pointer}
+main{background:#FFFDF8;color:#1C0D07;padding:clamp(56px,8vw,120px) var(--gut);display:grid;grid-template-columns:5fr 7fr;gap:clamp(48px,6vw,96px) clamp(32px,6vw,96px)}
+main>div{display:grid;gap:16px;align-content:start;min-width:0}main p{max-width:36em}pre{margin:0;background:#1C0D07;color:#FFF6E6;padding:22px 24px;overflow-x:auto;font:400 15px/1.6 ui-monospace,Menlo,Consolas,monospace;border-radius:4px}
+pre i{font-style:normal;color:#E9A876}.full{grid-column:1/-1;border-top:2px solid;padding-top:32px;grid-template-columns:5fr 7fr;gap:16px clamp(32px,6vw,96px)}.full p+p{margin-top:12px}
+main .btn{color:#FFFDF8;background:#1C0D07;justify-self:start}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}.no3d #drum{visibility:hidden}
+@media(min-width:861px){#drum{margin-left:20vw;width:calc(100% - 20vw + var(--gut))}}
+@media(max-width:860px){.drum{grid-template-rows:auto 1fr auto;min-height:540px;padding-bottom:8px}.say{position:static;width:auto;padding-top:14px;gap:10px}.say .name{margin-bottom:0;font-size:16px}.say p{font-size:17px;line-height:1.35}h1{font-size:min(9.6vw,54px)}.btn{padding:13px 22px;font-size:17px}main,.full{grid-template-columns:minmax(0,1fr)}pre{font-size:13px;padding:18px}}
+</style>
+</head>
+<body>
+<section class="drum">
+  <div class="say"><p class="name"><a href="/">Pagecrate</a></p><h1>Free 3D coffee drum</h1><p>Drag it to roast 560 beans, from green to nearly black. Then take the code.</p><a class="btn" href="https://sathvik646.gumroad.com/l/3d-coffee-drum">Get the code, free</a></div>
+  <canvas id="drum" role="img" aria-label="Coffee roasting drum full of tumbling beans. Drag sideways to roast them."></canvas>
+  <div><div class="read"><output id="time">0:00</output><span id="name">Raw</span></div>
+  <input type="range" id="roast" min="0" max="14" step="0.05" value="0" aria-label="Minutes in the roaster"></div>
+</section>
+<main>
+  <div><h2>Three lines to use it</h2><p>One readable file and three.js 0.188. The background is see-through, so it sits on any page colour. It stops drawing when it's off screen.</p></div>
+  <div><pre>import { createDrum } from './drum.js';
+
+const drum = createDrum(document.querySelector('canvas'));
+drum.roast = 8;   <i>// minutes, 0 to 14</i></pre></div>
+  <div><h2>How the beans move</h2></div>
+  <div><p>There's no physics engine. Each bean rides up the wall for two thirds of a lap, then drops back across the drum on a curve. Every bean has its own depth, speed and tumble, so the loop never looks like one.</p><p>A bean is a squashed ball with a groove pressed into the flat side. Near 9:30, the first crack, they jump higher. After 11:00 they get shiny, because dark beans turn oily.</p></div>
+  <div class="full"><div><h2>The rest of the site</h2></div><div><p>The drum comes from a complete coffee roaster website. When you scroll, the beans fall onto a cooling tray, get ground and fill a bag. Customers pick their minute and the order arrives in your email.</p><p><a href="/3d-coffee-roaster/">Open the full coffee site</a></p></div></div>
+  <div class="full"><div><h2>Take it</h2></div><div><p>Free for your own sites and for client work, with no credit needed. Please don't sell the drum itself or put it in a template you sell.</p><p style="margin-top:22px"><a class="btn" href="https://sathvik646.gumroad.com/l/3d-coffee-drum">Get the code, free</a></p></div></div>
+</main>
+<script src="js/demo.js"></script>
+</body>
+</html>

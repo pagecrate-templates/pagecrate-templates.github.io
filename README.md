@@ -28,6 +28,7 @@ Guests tap a dish and a real plate of it lands on a red tablecloth, with the cos
 
 ## Free tools
 
+- [3D coffee drum in three.js](https://pagecrate-templates.github.io/free-3d-coffee-drum/): drag to roast 560 beans, then take the code.
 - [Restaurant seating planner](https://pagecrate-templates.github.io/restaurant-seating-planner/): drag tables into your room in 3D, count the seats, and sit in any chair to see the view.
 - [Coffee bag mockup maker](https://pagecrate-templates.github.io/coffee-bag-mockup/): put your label on a 3D bag and save the picture.
 
