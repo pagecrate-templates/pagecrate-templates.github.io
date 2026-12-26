@@ -98,7 +98,7 @@ footer{background:var(--black);color:var(--white);padding:30px var(--gap) 34px;d
   .hero picture{top:60px;height:calc(100svh - 24vw - 250px)}
   .room img{height:72svh;object-position:66% 50%}
   .where b{font-size:24vw;white-space:normal;line-height:.72;padding-bottom:.2em}
-  #hours td{font-size:19px}.js #hours .bar{padding:8px 0 0 7px;letter-spacing:-.01em}#hours th{flex-basis:104px;font-size:23px}#hours tr.today th::after{display:block;content:"today"}
+  #hours td{font-size:19px}.js #hours .bar{padding:8px 7px 0;letter-spacing:-.01em;min-width:max-content}#hours th{flex-basis:104px;font-size:23px}#hours tr.today th::after{display:block;content:"today"}
   .book img{height:46svh}.f{flex:1 1 100%;flex-wrap:wrap}.f input{flex:1 1 4em}.f label{white-space:nowrap}.f:has(#people){flex:0 0 auto}.f:has(#date){flex:1 1 60%}.say{gap:.34em .3em;font-size:36px}
   form .btn{width:100%}
 }
