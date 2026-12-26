@@ -36,18 +36,17 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0}
 h1{font-size:clamp(64px,11.6vw,208px);line-height:.86;max-width:4em}
 .lead{font-size:clamp(20px,1.7vw,27px);line-height:1.36;max-width:21em;margin-top:26px}
 .hero .copy{max-width:47vw}
-.read{display:flex;align-items:end;gap:22px;max-width:46vw}
+.read{display:flex;align-items:start;gap:22px;max-width:46vw}
 .big{font-size:clamp(54px,6.4vw,104px);line-height:.9;min-width:3.75em}
-.read p{line-height:1.3;max-width:17em;min-height:3.9em;display:flex;flex-direction:column;justify-content:end}.read strong{font-size:23px;font-weight:600}
-.curve{position:relative;height:118px;margin-top:4px}
+.read p{line-height:1.3;max-width:17em;min-height:3.9em;display:flex;flex-direction:column}.read strong{font-size:23px;font-weight:600}
+.curve{position:relative;height:118px;margin-top:4px;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}.curve::before{content:"";position:absolute;inset:0 -20px}
 .curve svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .curve path{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}#c-done{stroke-width:9;stroke-linecap:round}
 .mark{position:absolute;left:calc(var(--at)/14*100%);bottom:0;font-size:16px;font-weight:600;padding-left:9px;border-left:2px solid var(--ink);line-height:1.1;padding-top:14px;white-space:nowrap}
-.knob{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--ink);border:4px solid var(--page);box-shadow:0 0 0 2px var(--ink);pointer-events:none}
+.knob{position:absolute;left:0;top:0;will-change:transform;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--ink);border:4px solid var(--page);box-shadow:0 0 0 2px var(--ink);pointer-events:none}
 .knob::after{content:"";position:absolute;inset:9px 16px;background:var(--page);border-radius:2px}
-.curve input{position:absolute;inset:0;width:calc(100% + 44px);height:100%;margin:0 -22px;opacity:0;cursor:grab;touch-action:pan-y}
-.curve input{-webkit-appearance:none;appearance:none}.curve input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:118px}.curve input::-moz-range-thumb{width:44px;height:118px;border:0}
-.curve input:active{cursor:grabbing}
+.curve input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none} /* for the keyboard and screen readers, dragging is in src/main.js */
+.curve:active{cursor:grabbing}
 .curve:focus-within .knob{outline:3px solid var(--ink);outline-offset:5px}
 .under{display:flex;justify-content:space-between;align-items:center;min-height:44px}
 .under{margin-top:8px}.quick{display:flex;gap:8px}.quick:empty{display:none}
@@ -73,7 +72,7 @@ label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 .build .copy{width:min(43vw,620px);display:grid;grid-template-columns:auto 1fr;gap:12px 32px}.build .copy>*{grid-column:1/-1}.build #sizes{grid-column:1}.build #bags{grid-column:2}.build .chips label{padding:6px 14px}
 .build h2{font-size:clamp(34px,3.2vw,52px)}
 .build legend,.field label{font-weight:600;font-size:17px;margin-bottom:6px}
-.rows label{position:relative;display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:7px 16px;border:2px solid;margin-top:-2px;cursor:pointer;line-height:1.3}
+.rows label{position:relative;display:grid;align-content:center;grid-template-columns:1fr auto;gap:0 16px;padding:7px 16px;border:2px solid;margin-top:-2px;cursor:pointer;line-height:1.3}
 .rows b{font-weight:600}.rows small{font-size:16px;grid-column:1}.rows .p{grid-row:1;grid-column:2;font-weight:600}
 .chips>div{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{position:relative;display:flex;align-items:center;gap:9px;min-height:44px;padding:6px 18px;border:2px solid;border-radius:999px;font-weight:600;font-size:17px;cursor:pointer}
@@ -83,7 +82,7 @@ label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 .field ::placeholder{color:var(--ink);opacity:.8}
 .inline{display:flex;gap:18px;align-items:center}.inline output{font-weight:600;font-size:21px;min-width:2.8em;text-align:right;font-variant-numeric:tabular-nums}
 input[type=range]#time2{flex:1;min-width:0;height:44px;accent-color:var(--ink);cursor:pointer;margin:0}
-.warn{font-weight:600}.warn button{font:inherit;background:none;border:0;padding:8px 0;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.note{line-height:1.35}.warn{font-weight:600}.warn button{margin:-8px 0;font:inherit;background:none;border:0;padding:8px 0;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .total{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:2px solid;padding-top:16px}
 #total{font-size:46px;line-height:1}
 
@@ -105,19 +104,20 @@ footer{padding:0 var(--gut) 34px;display:flex;flex-wrap:wrap;align-items:end;jus
 footer .name{font-size:min(17vw,300px);line-height:.8;letter-spacing:-.05em}
 
 @media(max-width:860px){
-  :root{--head:60px}
+  :root{--head:60px;--pic:36svh}
   body{font-size:18px}
   .top{gap:18px}.top .name{font-size:22px}.top .opt{display:none}
   .view{height:43vh;height:var(--pic);margin-bottom:0;background:var(--page);z-index:3}
+  .view{overflow:visible}.view::after{content:"";position:absolute;inset:100% 0 auto;height:18px;background:linear-gradient(var(--page),transparent);pointer-events:none}
   .poster{position:static;margin:auto;height:100%;max-width:100%}
   .s{min-height:0;padding-block:18px 40px}.s+.s{margin-top:0}
   .s:not(.hero){min-height:72svh;padding-top:44px}
   .hero{min-height:calc(100svh - var(--pic) - 60px);display:block}.build .copy{gap:18px}.build #sizes,.build #bags{grid-column:1/-1}.build h2{font-size:38px}.hero .copy,.read,.cool .copy,.grind .copy,.build .copy{width:auto;max-width:none}
   h1{font-size:15.6vw;line-height:1.05;white-space:nowrap}.lead{font-size:18px;line-height:1.3;margin-top:6px;max-width:26em}
-  .curve input{width:calc(100% + 40px);margin:0 -20px}.curve input::-webkit-slider-thumb{width:40px}.curve input::-moz-range-thumb{width:40px}
-  .hero .clock{margin-top:16px}.read{gap:16px}.big{font-size:46px}.read p{min-height:4.4em;font-size:17px}.read strong{font-size:19px}
+  .order,.cafes,.visit,footer{content-visibility:auto;contain-intrinsic-size:auto 700px}
+  .hero .clock{margin-top:10px}.read{gap:16px}.big{font-size:46px}.read p{min-height:4.4em;font-size:17px}.read strong{font-size:19px}
   .under{flex-wrap:wrap}.quick{order:-1;width:100%;margin:10px 0 4px}.quick button{flex:1;padding:0 10px}
-  .curve{height:92px}.mark{font-size:14px;padding-left:6px}
+  .curve{height:80px}.mark{font-size:14px;padding-left:6px}
   .cool{display:block}.cool p{font-size:19px}
   .build{display:block}
   .order,.two,.visit{grid-template-columns:minmax(0,1fr)}.order{margin-top:0}
@@ -126,11 +126,11 @@ footer .name{font-size:min(17vw,300px);line-height:.8;letter-spacing:-.05em}
 }
 @media(max-width:1100px){.mark:nth-of-type(2){border:0;border-right:2px solid;padding:14px 9px 0 0;left:auto;right:calc((1 - var(--at)/14)*100%)}}
 @media(max-width:1240px){.build #sizes,.build #bags{grid-column:1/-1}}
-@media(max-width:860px) and (max-height:760px){:root{--pic:35svh}}
+@media(max-width:860px) and (max-height:720px){:root{--pic:32svh}.hero{padding-top:8px}.curve{height:76px}}
 @media(max-width:480px){.btn.small{padding:6px 16px}#form>.half{grid-column:span 2}.total .btn{padding:10px 20px}.chips label{padding:6px 14px}.mark{font-size:13px}.mark:nth-of-type(1){display:none}.mark.end,.mark:nth-of-type(2){padding-right:6px}}
 @media(max-height:760px) and (min-width:861px){.build .copy{gap:8px 28px}h1{font-size:clamp(64px,10vw,150px)}.lead{margin-top:16px}.curve{height:96px}.rows label{padding-block:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 @media(min-width:481px) and (max-width:860px){.lead{margin-top:28px}}
 @media(max-width:480px){.mark{font-size:11.5px;letter-spacing:-.01em}.mark.end,.mark:nth-of-type(2){padding-right:5px}}
-@media(max-width:350px){.top nav{display:none}h1{font-size:14.8vw}}
+@media(max-width:350px){.read{flex-wrap:wrap;row-gap:6px}.read p{width:100%;max-width:none}.top nav{display:none}h1{font-size:14.8vw}}
 @media(max-width:350px){.mark:nth-of-type(2){display:none}}
