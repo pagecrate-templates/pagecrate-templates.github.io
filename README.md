@@ -2,6 +2,14 @@
 
 Live previews of one-page website templates for small businesses. Plain HTML, CSS and JavaScript, with no page builder and no monthly fee.
 
+## [Home builder website template with a 3D house](https://pagecrate-templates.github.io/home-builder-website-template/)
+
+[![Home builder website with a 3D cedar house and a time of day slider](covers/3d-home-builder/cover-1.jpg)](https://pagecrate-templates.github.io/3d-home-builder/)
+
+Visitors scroll and a house goes up, from empty lot to keys. Then they lift the roof off, design their own and see what it would cost.
+
+[Live preview](https://pagecrate-templates.github.io/3d-home-builder/) · [Get it on Gumroad, $49](https://sathvik646.gumroad.com/l/3d-home-builder)
+
 ## [Coffee roaster website template with a 3D roasting drum](https://pagecrate-templates.github.io/coffee-roaster-website-template/)
 
 [![Coffee roaster website with a 3D drum of beans and a roast clock](covers/3d-coffee-roaster/cover-1.jpg)](https://pagecrate-templates.github.io/3d-coffee-roaster/)
