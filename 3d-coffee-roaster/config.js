@@ -15,6 +15,8 @@ window.SHOP = {
     { from: 12,    name: "Dark",       says: "Cocoa and a little smoke. Stands up to milk." },
     { from: 13.25, name: "Very dark",  says: "Oily, smoky, bitter in a good way. The last stop we sell." }
   ],
+  // The quick buttons under the clock. "at" is in minutes. Empty the list to leave them out: quick: []
+  quick: [{ name: "Light", at: 10 }, { name: "Medium", at: 11 }, { name: "Dark", at: 12.5 }],
   // Bean temperature during a roast: [minutes, degrees Fahrenheit]
   curve: [[0, 380], [1.3, 195], [3, 262], [5, 320], [7.5, 362], [9.5, 385], [11, 409], [13, 435], [14, 450]],
   // Page colour during a roast: [minutes, colour]
