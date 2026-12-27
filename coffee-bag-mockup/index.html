@@ -31,7 +31,7 @@ input[type=color]{width:58px;height:44px;padding:0;border:1px solid #7D8C83;back
 .up{position:relative;display:block;border:1px dashed #1D2B23;padding:12px;text-align:center;cursor:pointer;margin-bottom:12px}.up:hover{background:#F6F1DC}.up input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.up:focus-within{outline:3px solid #1D2B23;outline-offset:3px}
 .pic{display:none}.haspic .pic{display:block}.haspic .typed{display:none}.pic p{margin:0 0 8px;overflow-wrap:anywhere}.link{font:inherit;color:inherit;background:none;border:0;padding:10px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.check input{width:22px;height:22px;accent-color:#1D2B23}
-#say,#sayprint{min-height:1.4em;margin:10px 0 0}.site{border-top:1px solid #C9D2CC;padding-top:18px}.site p{margin:0 0 8px}.site b{font-size:20px}
+#say a,#sayprint a{display:none}.after{background:#F0C64A;padding:14px 16px;margin-top:14px}.after a{font-weight:700;display:inline-block;padding:6px 0}#say,#sayprint{min-height:1.4em;margin:10px 0 0}.site{border-top:1px solid #C9D2CC;padding-top:18px}.site p{margin:0 0 8px}.site b{font-size:20px}
 @media(max-width:800px){body{display:flex;flex-direction:column}#stage{order:-1;height:50svh;flex:none;z-index:2}#side{padding:20px 20px 40px}h1{font-size:34px}.name{margin-bottom:14px}#stage p{bottom:10px;font-size:15px}}
 </style></head><body>
 <main id="side">
@@ -60,7 +60,7 @@ input[type=color]{width:58px;height:44px;padding:0;border:1px solid #7D8C83;back
 <fieldset><legend>Picture</legend>
 <div class="seg" role="radiogroup" aria-label="Picture shape"><label><input type="radio" name="shape" value="2400x2400" checked><span>Square</span></label><label><input type="radio" name="shape" value="2400x3000"><span>Tall</span></label><label><input type="radio" name="shape" value="3200x1800"><span>Wide</span></label></div>
 <label class="check"><input type="checkbox" name="clear">Leave the background clear</label>
-<button class="btn" type="button" id="save">Save the PNG</button><p id="say" role="status"></p><p class="hint">Rather use Photoshop or Canva? <a href="https://sathvik646.gumroad.com/l/blank-coffee-bags">Get 15 blank bags as PNGs, free</a></p></fieldset>
+<button class="btn" type="button" id="save">Save the PNG</button><p id="say" role="status"></p><p class="hint" id="blank">Rather use Photoshop or Canva? <a href="https://sathvik646.gumroad.com/l/blank-coffee-bags">Get 15 blank bags as PNGs, free</a></p></fieldset>
 <fieldset><legend>Print the label</legend><p class="hint">Got plain bags already? Save the label as a PDF and print it on sticker paper. Using a small label printer? Pick the width it prints.</p>
 <div class="seg" role="radiogroup" aria-label="Printed width"><label><input type="radio" name="wide" value="full" checked><span>3.25 in</span></label><label><input type="radio" name="wide" value="72"><span>72 mm</span></label><label><input type="radio" name="wide" value="48"><span>48 mm</span></label></div>
 <label class="check typed"><input type="checkbox" name="mono">Print it black on white</label><button class="btn line" type="button" id="print">Save the label PDF</button><p id="sayprint" role="status"></p></fieldset>
@@ -70,4 +70,13 @@ input[type=color]{width:58px;height:44px;padding:0;border:1px solid #7D8C83;back
 <div id="stage"><canvas id="view" tabindex="0" role="img" aria-label="3D coffee bag with your label. Drag it or use the arrow keys to turn it."></canvas><p>Drag to turn the bag</p></div>
 <noscript><style>#controls,#stage p,#view{display:none}#stage{background:url(cover.jpg) center/cover}</style><p>The mockup maker needs JavaScript turned on.</p></noscript>
 <script src="app.js" defer></script>
-<script src="/count.js" defer></script></body></html>
+<script>
+/* After someone saves a picture or a label, offer the next free thing right where they are looking. */
+document.querySelectorAll('#save,#print').forEach(b => b.addEventListener('click', () => setTimeout(() => {
+  let n = document.querySelector('.after');
+  if (!n) { n = document.createElement('p'); n.className = 'after';
+    n.innerHTML = 'Selling it online?<br><a href="https://sathvik646.gumroad.com/l/blank-coffee-bags">Take 15 blank bag pictures, free</a><br><a href="/3d-coffee-roaster/">See our coffee website template</a>'; }
+  b.closest('fieldset').append(n);
+  document.querySelector('#blank').hidden = b.id === 'save';
+}, 1200)));
+</script><script src="/count.js" defer></script></body></html>
