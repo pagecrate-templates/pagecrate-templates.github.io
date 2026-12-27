@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chiropractor website template, live preview</title><link rel="canonical" href="https://pagecrate-templates.github.io/chiropractor-website/"><meta property="og:title" content="Chiropractor website template"><meta property="og:description" content="A one-page clinic site where a skeleton does the stretching. People say where it hurts and get one thing to try tonight."><meta property="og:image" content="https://pagecrate-templates.github.io/chiropractor-website/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="A one-page clinic site where a skeleton does the stretching. People say where it hurts and get one thing to try tonight.">
+<meta name="theme-color" content="#221a1b">
+
+
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23e79ea2'/%3E%3Cpath d='M9 8c4 1.500 10 1.500 14 0 2 1 1 4 1 4-4 1.500-12 1.500-16 0 0 0-1-3 1-4zM9 20c4 1.500 10 1.500 14 0 2 1 1 4 1 4-4 1.500-12 1.500-16 0 0 0-1-3 1-4zM10 14h12v3H10z' fill='%23221a1b'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Gloock;src:url(fonts/gloock.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --ink:#221a1b; --ink-2:#5a494a; --pink:#e79ea2; --sand:#f1cfb2; --bone:#f6f0e6;
+  --pad:clamp(20px,4.6vw,96px); --gap:clamp(88px,10.5vw,176px);
+  --disp:Gloock,Georgia,serif; --sans:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --in:cubic-bezier(.22,1,.36,1); --move:cubic-bezier(.65,0,.35,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bone);color:var(--ink);font:400 18px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+h1,h2,h3,p,ol,ul,dl,dd,figure,blockquote,fieldset{margin:0;padding:0;border:0}
+ol,ul{list-style:none}
+h1,h2,h3{font-family:var(--disp);font-weight:400;letter-spacing:-.022em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(46px,6.4vw,118px)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:var(--ink);color:var(--pink)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.pad{padding-inline:var(--pad)}
+.nums{font-variant-numeric:tabular-nums}
+.lead{font-size:clamp(19px,1.5vw,25px);line-height:1.45;max-width:38ch}
+.skip{position:fixed;left:12px;top:-70px;z-index:100;background:var(--ink);color:#fff;padding:12px 16px}
+.skip:focus{top:12px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 32px;border:0;border-radius:30px;background:var(--ink);color:#fff;font-weight:600;font-size:19px;text-decoration:none;transition:background-color .15s,color .15s}
+.go:hover{background:#fff;color:var(--ink)}
+.lead .nums{white-space:nowrap}
+.under{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.24em}
+
+
+/* first screen */
+.hero{position:relative;height:calc(100svh - 108px);min-height:540px;max-height:1160px;background:var(--pink);overflow:hidden;container-type:size}
+.hero>picture img{position:absolute;inset:0;object-position:50% 100%}
+.hero .over img{z-index:2;pointer-events:none}
+.hdr{position:absolute;z-index:3;left:0;right:0;top:0}
+.hdr .pad{display:flex;align-items:center;gap:32px;min-height:84px}
+.brand{margin-right:auto;font-family:var(--disp);font-size:24px;line-height:1.05;letter-spacing:-.01em;text-decoration:none;max-width:16em;text-wrap:balance}
+.hdr nav{display:flex;gap:30px}
+.hdr nav a,.hdr .tel{text-decoration:none;white-space:nowrap}
+.hdr nav a:hover,.hdr .tel:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+.hdr .tel{font-weight:700}
+.hero h1{position:absolute;z-index:2;left:0;right:0;top:max(76px,9.5cqh);text-align:center;font-size:min(11.4cqw,24cqh);letter-spacing:-.03em;line-height:.95}
+.table{background:var(--sand)}
+.table .pad{display:flex;align-items:center;gap:20px 40px;min-height:108px;padding-block:18px}
+.table a{flex:none}
+.table p{margin-right:auto;font-size:clamp(18px,1.45vw,24px);line-height:1.4;max-width:46ch}
+
+/* where does it hurt */
+.where{padding-top:var(--gap)}
+.where .pick{display:flex;flex-wrap:wrap;gap:2px clamp(20px,2vw,42px);margin:clamp(26px,2.8vw,48px) 0 clamp(30px,3.4vw,60px)}
+.where .pick button{border:0;background:none;padding:8px 0;font-family:var(--disp);font-size:clamp(25px,2.1vw,40px);letter-spacing:-.015em;line-height:1.15;color:var(--ink-2);border-bottom:4px solid transparent}
+.where .pick button:hover{color:var(--ink)}
+.where .pick [aria-pressed=true]{color:var(--ink);border-color:var(--pink)}
+.poses{position:relative;aspect-ratio:2;max-height:1150px;width:100%;background:var(--pink)}
+.pose{position:absolute;inset:0}
+.do{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px clamp(36px,7vw,140px);padding-block:clamp(36px,4vw,72px) var(--gap)}
+.do h3{font-size:clamp(27px,2.4vw,42px);margin-bottom:12px}
+.do p{max-width:44ch;font-size:clamp(18px,1.4vw,23px)}
+
+/* the noise */
+.noise{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);background:var(--pink)}
+.noise .pic{position:relative;min-height:min(58vw,900px)}.noise .pic img{position:absolute;inset:0;object-position:60% 50%}
+.noise .txt{align-self:center;padding:var(--gap) var(--pad) var(--gap) clamp(36px,5vw,96px)}
+.noise p{margin-top:22px}
+
+/* six visits: a spine, one bone for each */
+.six{background:var(--ink);color:#fff;padding-block:var(--gap)}
+.six ol{margin-top:clamp(40px,4.6vw,84px);--h:clamp(104px,9.4vw,168px)}
+.six li{display:grid;grid-template-columns:calc(var(--h)*2) minmax(4.2em,.32fr) minmax(0,1fr);align-items:center;gap:0 clamp(24px,4vw,76px);min-height:var(--h)}
+.six svg{display:block;height:var(--h);width:calc(var(--h)*2);overflow:visible;transform:translateX(var(--x)) rotate(var(--t))}
+.six path{fill:var(--bone)}.six .d{fill:var(--pink)}
+.six b{font-family:var(--disp);font-weight:400;font-size:clamp(40px,4.3vw,80px);letter-spacing:-.03em;line-height:1}
+.six p{max-width:38ch;font-size:clamp(18px,1.55vw,26px);line-height:1.4}
+
+/* not us */
+.not{padding-block:var(--gap);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px clamp(36px,7vw,140px)}
+.not li{padding:20px 0;border-top:2px solid var(--ink);font-size:clamp(18px,1.4vw,23px);line-height:1.45}
+.not li b{display:block}
+
+.dance .pic{aspect-ratio:1.8;max-height:1100px;width:100%}
+.dance .txt{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px clamp(36px,7vw,140px);padding-block:clamp(40px,4.6vw,84px) var(--gap);align-items:start}
+.dance blockquote{font-size:clamp(20px,1.75vw,30px);line-height:1.42;max-width:32ch}
+.dance blockquote+p{margin-top:14px}
+
+/* he points at the form */
+.book{position:relative;background:var(--pink)}
+.book .pic{position:absolute;inset:0}.book .pic img{object-position:0 100%}
+.book .in{position:relative;margin-left:44%;padding:clamp(64px,6.4vw,120px) var(--pad) clamp(64px,6.4vw,120px) 0;min-height:min(50vw,1000px)}
+.book h2+p{margin-top:16px;max-width:44ch}
+.book form{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:30px}
+.wide{grid-column:1/-1}
+.f{display:block}
+.f>span{display:block;font-weight:600;margin-bottom:6px}
+.f input,.f select{display:block;width:100%;height:58px;padding:0 20px;border:0;border-radius:29px;background:#fff;color:var(--ink);font-size:18px}
+.f select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none' stroke='%23221a1b' stroke-width='2.4'%3E%3Cpath d='M1.5 1.5L8 8l6.5-6.5'/%3E%3C/svg%3E") no-repeat right 20px center;padding-right:46px}
+.err{margin-top:6px;font-size:16px;font-weight:700}
+.err:empty{display:none}
+.book [aria-invalid=true]{outline:3px solid var(--ink)}
+.thanks{margin-top:34px}.thanks h3{font-size:clamp(36px,3.6vw,64px);margin-bottom:12px}
+.thanks:focus{outline:0}
+.ftr{background:var(--ink);color:#fff;padding-block:36px 40px;font-size:16px}
+.ftr .pad{display:grid;grid-template-columns:1.1fr 1fr;gap:24px clamp(40px,6vw,120px)}
+.ftr b{font-family:var(--disp);font-weight:400;font-size:23px}
+.bar-m{display:none}
+
+@media (max-width:1100px){.hdr nav{display:none}}
+@media (max-width:899px){
+  .hero{height:min(calc(100svh - 194px),140vw);min-height:430px}
+  .hdr .pad{min-height:64px;gap:16px}.brand{font-size:18px;line-height:1}
+  .hero h1{top:74px;font-size:min(20.5cqw,20cqh);line-height:.9;padding-inline:var(--pad)}
+  .table .pad{flex-wrap:wrap;gap:16px;padding-block:18px 22px}
+  .table .under{display:none}.table .go{width:100%}
+  .where .pick{gap:0 22px}.where .pick button{font-size:26px}
+  .poses{aspect-ratio:1.15}
+  .do,.noise,.not,.dance .txt,.ftr .pad{grid-template-columns:minmax(0,1fr)}
+  .noise .pic{min-height:0;aspect-ratio:1.1}.noise .txt{padding:52px var(--pad) 72px}
+  .six ol{--h:56px}
+  .six li{grid-template-columns:112px minmax(0,1fr);gap:2px 20px;padding-block:0 26px;align-items:start;position:relative}
+  .six svg{grid-row:1/3}.six b{font-size:38px;padding-top:6px}.six p{grid-column:2}
+  .dance .pic{aspect-ratio:.89}
+  .book .pic{position:relative;aspect-ratio:.92}.book .in{margin:0;padding:44px var(--pad) 80px;min-height:0;background:var(--sand)}
+  .ftr{padding-bottom:104px}
+  .bar-m{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;background:var(--bone);border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom);transform:translateY(105%);visibility:hidden;transition:transform .25s var(--move),visibility 0s .25s}
+  .bar-m.show{transform:none;visibility:visible;transition-delay:0s}
+  .bar-m>*{display:grid;place-items:center;min-height:56px;text-decoration:none;font-weight:700}
+  .bar-m a:last-child{background:var(--ink);color:#fff}
+}
+@media (max-width:520px){.book form{grid-template-columns:minmax(0,1fr)}}
+@keyframes up{from{transform:translateY(30%);opacity:0}}
+@keyframes show{from{opacity:0}}
+@media (prefers-reduced-motion:no-preference){.hero h1{animation:up .8s var(--in) both}.pose{animation:show .35s var(--move)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><div class="pv-top"><style>.pv-top{background:#181715;color:#fff;font:500 16px/1.3 system-ui,sans-serif;letter-spacing:0;padding:6px 20px;display:flex;flex-wrap:wrap;gap:0 28px;justify-content:center;position:relative;z-index:1}.pv-top a{color:#fff;font-weight:700;padding:10px 0;text-decoration:underline;text-underline-offset:4px}.pv-top a+a{font-weight:500}@media(max-width:1000px){.pv-bar{display:none}}</style><a href="https://sathvik646.gumroad.com/l/iqybwm">Get this template, $29</a><a href="/">All templates</a></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="hdr"><div class="pad">
+    <a class="brand" href="#top" data-biz>Align Chiropractic</a>
+    <nav aria-label="Main"><a href="#where">Where it hurts</a><a href="#noise">That noise</a><a href="#visits">Visits and prices</a><a href="#not">When not to come</a></nav>
+    <a class="tel nums" href="tel:+15125550142" data-phone>(512) 555-0142</a>
+  </div></div>
+  <picture><source media="(max-width:899px)" srcset="img/split-m-560.webp 560w,img/split-m-1040.webp 1040w" sizes="100vw"><img src="img/split-1900.webp" srcset="img/split-1200.webp 1200w,img/split-1900.webp 1900w,img/split-2900.webp 2900w" sizes="100vw" width="1900" height="991" alt="A white skeleton doing the splits on a table in front of a pink wall" fetchpriority="high"></picture>
+  <h1 id="hero-h">You only get one.</h1>
+  <picture class="over" aria-hidden="true"><source media="(max-width:899px)" srcset="img/skull-m-560.webp 560w,img/skull-m-1040.webp 1040w" sizes="100vw"><img src="img/skull-1900.webp" srcset="img/skull-1900.webp 1900w,img/skull-2900.webp 2900w" sizes="100vw" width="1900" height="991" alt=""></picture>
+</section>
+<div class="table"><div class="pad"><p><span data-biz>Align Chiropractic</span> looks after backs, necks and hips in <span data-city>Austin</span>. The first visit is $79 and takes an hour.</p><a class="under" href="#where">Where does it hurt?</a><a class="go" href="#book">Book a first visit</a></div></div>
+
+<section class="where" id="where" aria-labelledby="where-h">
+  <div class="pad"><h2 id="where-h">Where does it hurt?</h2><div class="pick" id="pick" role="group" aria-label="Pick a place"><button type="button" data-p="neck">My neck</button><button type="button" data-p="shoulders">Between my shoulders</button><button type="button" data-p="back">My low back</button><button type="button" data-p="hip">My hip</button><button type="button" data-p="leg">It goes down my leg</button><button type="button" data-p="all">All of it</button></div></div>
+  <div class="poses" id="poses"><div class="pose" data-p="neck" hidden><picture><source media="(max-width:899px)" srcset="img/p59-m-560.webp 560w,img/p59-m-1040.webp 1040w" sizes="100vw"><img src="img/p59-1900.webp" srcset="img/p59-1200.webp 1200w,img/p59-1900.webp 1900w,img/p59-2700.webp 2700w" sizes="100vw" width="1900" height="950" alt="A skeleton leaning back with its hands behind its head" loading="lazy" decoding="async"></picture></div><div class="pose" data-p="shoulders" hidden><picture><source media="(max-width:899px)" srcset="img/p63-m-560.webp 560w,img/p63-m-1040.webp 1040w" sizes="100vw"><img src="img/p63-1900.webp" srcset="img/p63-1200.webp 1200w,img/p63-1900.webp 1900w,img/p63-2700.webp 2700w" sizes="100vw" width="1900" height="950" alt="A skeleton reaching both arms out to one side" loading="lazy" decoding="async"></picture></div><div class="pose" data-p="back" hidden><picture><source media="(max-width:899px)" srcset="img/p60-m-560.webp 560w,img/p60-m-1040.webp 1040w" sizes="100vw"><img src="img/p60-1900.webp" srcset="img/p60-1200.webp 1200w,img/p60-1900.webp 1900w,img/p60-2700.webp 2700w" sizes="100vw" width="1900" height="950" alt="A skeleton on hands and knees with one leg straight out behind" loading="lazy" decoding="async"></picture></div><div class="pose" data-p="hip" hidden><picture><source media="(max-width:899px)" srcset="img/p56-m-560.webp 560w,img/p56-m-1040.webp 1040w" sizes="100vw"><img src="img/p56-1900.webp" srcset="img/p56-1200.webp 1200w,img/p56-1900.webp 1900w,img/p56-2700.webp 2700w" sizes="100vw" width="1900" height="950" alt="A skeleton in a long lunge with one arm out in front" loading="lazy" decoding="async"></picture></div><div class="pose" data-p="leg" hidden><picture><source media="(max-width:899px)" srcset="img/p64-m-560.webp 560w,img/p64-m-1040.webp 1040w" sizes="100vw"><img src="img/p64-1900.webp" srcset="img/p64-1200.webp 1200w,img/p64-1900.webp 1900w,img/p64-2700.webp 2700w" sizes="100vw" width="1900" height="950" alt="A skeleton sitting on the floor with its legs apart" loading="lazy" decoding="async"></picture></div><div class="pose" data-p="all" hidden><picture><source media="(max-width:899px)" srcset="img/p55-m-560.webp 560w,img/p55-m-1040.webp 1040w" sizes="100vw"><img src="img/p55-1900.webp" srcset="img/p55-1200.webp 1200w,img/p55-1900.webp 1900w,img/p55-2700.webp 2700w" sizes="100vw" width="1900" height="950" alt="A skeleton balancing on one arm in a very showy side plank" loading="lazy" decoding="async"></picture></div></div>
+  <div class="do pad" role="status"><div><h3>Try this tonight</h3><p id="p-home"></p></div><div><h3>Still there on Monday?</h3><p id="p-here"></p></div></div>
+</section>
+
+<section class="noise" id="noise" aria-labelledby="noise-h">
+  <div class="pic"><img src="img/push-1300.webp" srcset="img/push-700.webp 700w,img/push-1300.webp 1300w" sizes="(max-width:899px) 100vw, 56vw" width="1300" height="990" alt="A chiropractor in a navy shirt leaning over a patient who is lying on her side with her eyes closed" loading="lazy" decoding="async"></div>
+  <div class="txt"><h2 id="noise-h">That noise is a bubble</h2><p class="lead">It isn’t bone, and nothing is going back in. When a joint opens a little, the pressure drops and gas pops out of the fluid inside it. Knuckles do the same.</p><p class="lead">Some people never make a sound. It works just as well, and if you’d rather we didn’t touch your neck, say so and we won’t.</p></div>
+</section>
+
+<section class="six" id="visits" aria-labelledby="six-h">
+  <div class="pad"><h2 id="six-h">Six visits, not forty</h2><p class="lead" style="margin-top:20px">That’s what most sore backs take here. Nobody sells you a year up front.</p>
+  <ol><li style="--t:-5deg;--x:0px"><svg viewBox="0 0 200 100" aria-hidden="true"><path class="d" d="M100 88C118 84 148 84 165 88 172 92 172 104 165 108 148 112 118 112 100 108 93 104 93 92 100 88z"/><path d="M96 34C82 30 70 36 62 45 46 51 24 62 8 78 3 85 10 91 18 89 38 84 58 76 72 67 82 69 90 66 96 62z"/><path d="M68 44C62 30 68 14 78 11 87 13 84 27 88 38z"/><path d="M70 60C64 72 68 88 77 91 86 88 84 74 90 62z"/><path d="M96 18C113 25 150 25 168 16 178 22 173 40 173 50 173 60 178 78 168 84 150 75 113 75 96 82 87 76 91 60 91 50 91 40 87 24 96 18z"/></svg><b class="nums">$79</b><p>Talk, tests and the first adjustment. Allow an hour. If it isn’t our kind of problem, you pay nothing and we tell you whose it is.</p></li>
+<li style="--t:-3deg;--x:10px"><svg viewBox="0 0 200 100" aria-hidden="true"><path class="d" d="M100 88C118 84 148 84 165 88 172 92 172 104 165 108 148 112 118 112 100 108 93 104 93 92 100 88z"/><path d="M96 34C82 30 70 36 62 45 46 51 24 62 8 78 3 85 10 91 18 89 38 84 58 76 72 67 82 69 90 66 96 62z"/><path d="M68 44C62 30 68 14 78 11 87 13 84 27 88 38z"/><path d="M70 60C64 72 68 88 77 91 86 88 84 74 90 62z"/><path d="M96 18C113 25 150 25 168 16 178 22 173 40 173 50 173 60 178 78 168 84 150 75 113 75 96 82 87 76 91 60 91 50 91 40 87 24 96 18z"/></svg><b class="nums">$55</b><p>Two or three days later. You may be sore in a new place, which is normal.</p></li>
+<li style="--t:0deg;--x:15px"><svg viewBox="0 0 200 100" aria-hidden="true"><path class="d" d="M100 88C118 84 148 84 165 88 172 92 172 104 165 108 148 112 118 112 100 108 93 104 93 92 100 88z"/><path d="M96 34C82 30 70 36 62 45 46 51 24 62 8 78 3 85 10 91 18 89 38 84 58 76 72 67 82 69 90 66 96 62z"/><path d="M68 44C62 30 68 14 78 11 87 13 84 27 88 38z"/><path d="M70 60C64 72 68 88 77 91 86 88 84 74 90 62z"/><path d="M96 18C113 25 150 25 168 16 178 22 173 40 173 50 173 60 178 78 168 84 150 75 113 75 96 82 87 76 91 60 91 50 91 40 87 24 96 18z"/></svg><b class="nums">$55</b><p>This is usually the week people sleep through the night again.</p></li>
+<li style="--t:3deg;--x:14px"><svg viewBox="0 0 200 100" aria-hidden="true"><path class="d" d="M100 88C118 84 148 84 165 88 172 92 172 104 165 108 148 112 118 112 100 108 93 104 93 92 100 88z"/><path d="M96 34C82 30 70 36 62 45 46 51 24 62 8 78 3 85 10 91 18 89 38 84 58 76 72 67 82 69 90 66 96 62z"/><path d="M68 44C62 30 68 14 78 11 87 13 84 27 88 38z"/><path d="M70 60C64 72 68 88 77 91 86 88 84 74 90 62z"/><path d="M96 18C113 25 150 25 168 16 178 22 173 40 173 50 173 60 178 78 168 84 150 75 113 75 96 82 87 76 91 60 91 50 91 40 87 24 96 18z"/></svg><b class="nums">$55</b><p>Your exercises start doing more of the work than we do.</p></li>
+<li style="--t:6deg;--x:7px"><svg viewBox="0 0 200 100" aria-hidden="true"><path class="d" d="M100 88C118 84 148 84 165 88 172 92 172 104 165 108 148 112 118 112 100 108 93 104 93 92 100 88z"/><path d="M96 34C82 30 70 36 62 45 46 51 24 62 8 78 3 85 10 91 18 89 38 84 58 76 72 67 82 69 90 66 96 62z"/><path d="M68 44C62 30 68 14 78 11 87 13 84 27 88 38z"/><path d="M70 60C64 72 68 88 77 91 86 88 84 74 90 62z"/><path d="M96 18C113 25 150 25 168 16 178 22 173 40 173 50 173 60 178 78 168 84 150 75 113 75 96 82 87 76 91 60 91 50 91 40 87 24 96 18z"/></svg><b class="nums">$55</b><p>We leave a longer gap, to see if it holds.</p></li>
+<li style="--t:9deg;--x:-5px"><svg viewBox="0 0 200 100" aria-hidden="true"><path d="M96 34C82 30 70 36 62 45 46 51 24 62 8 78 3 85 10 91 18 89 38 84 58 76 72 67 82 69 90 66 96 62z"/><path d="M68 44C62 30 68 14 78 11 87 13 84 27 88 38z"/><path d="M70 60C64 72 68 88 77 91 86 88 84 74 90 62z"/><path d="M96 18C113 25 150 25 168 16 178 22 173 40 173 50 173 60 178 78 168 84 150 75 113 75 96 82 87 76 91 60 91 50 91 40 87 24 96 18z"/></svg><b class="nums">$55</b><p>Done. That’s $354 in all. Come back if it does, not because a calendar says so.</p></li>
+</ol></div>
+</section>
+
+<section class="not pad" id="not" aria-labelledby="not-h">
+  <div><h2 id="not-h">When not to come to us</h2><p class="lead" style="margin-top:20px">Most back pain is dull, annoying and safe. These aren’t.</p></div>
+  <ul><li><b>Numb between the legs, or trouble with your bladder</b>Emergency room, now. Don’t wait for morning.</li><li><b>Fever, or weight you didn’t mean to lose</b>See your doctor first and tell them about your back.</li><li><b>After a crash or a bad fall</b>X-rays before anything else. We can send you for them the same day.</li><li><b>Pain that’s the same in every position</b>That may not be your back at all. Your doctor can check.</li></ul>
+</section>
+
+<section class="dance" aria-labelledby="dance-h">
+  <div class="pic"><picture><source media="(max-width:899px)" srcset="img/dance-m-560.webp 560w,img/dance-m-1040.webp 1040w" sizes="100vw"><img src="img/dance-1900.webp" srcset="img/dance-1200.webp 1200w,img/dance-1900.webp 1900w" sizes="100vw" width="1900" height="1059" alt="An older couple dancing in their living room, laughing at each other" loading="lazy" decoding="async"></picture></div>
+  <div class="txt pad"><h2 id="dance-h">Then go and use it</h2><div><blockquote>“I came in because I couldn’t put my socks on. I left with homework and a dance class.”</blockquote><p>Walter, <span data-city>Austin</span>. A sample review.</p></div></div>
+</section>
+
+<section class="book" id="book" aria-labelledby="book-h">
+  <div class="pic"><picture><source media="(max-width:899px)" srcset="img/sit-m-560.webp 560w,img/sit-m-1040.webp 1040w" sizes="100vw"><img src="img/sit-1900.webp" srcset="img/sit-1200.webp 1200w,img/sit-1900.webp 1900w,img/sit-2900.webp 2900w" sizes="100vw" width="1900" height="950" alt="The skeleton in a half squat, both arms held out toward the form" loading="lazy" decoding="async"></picture></div>
+  <div class="in">
+    <h2 id="book-h">After you</h2><p class="lead">We ring back the same day with a time. Or call <a class="nums" href="tel:+15125550142" data-phone>(512) 555-0142</a>, 8am to 6pm, and Saturdays until noon.</p>
+    <form id="form" action="https://api.web3forms.com/submit" method="post" novalidate>
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="New request from the website">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <div><label class="f"><span>Your name</span><input id="f-name" name="name" autocomplete="name" required data-msg="Please add your name." aria-describedby="f-name-err"></label><p class="err" id="f-name-err"></p></div>
+      <div><label class="f"><span>Phone</span><input id="f-phone" name="phone" type="tel" autocomplete="tel" required data-msg="Please add a number we can call." aria-describedby="f-phone-err"></label><p class="err" id="f-phone-err"></p></div>
+      <label class="f"><span>Where does it hurt?</span><select id="f-what" name="what"></select></label>
+      <label class="f"><span>How will you pay?</span><select name="pay"><option>Not sure yet</option><option>Insurance, please check mine</option><option>Cash or card</option><option>HSA or FSA card</option></select></label>
+      <p class="err wide" id="form-err" role="alert"></p>
+      <button class="go wide" type="submit">Ask for a time</button>
+    </form>
+    <div class="thanks" id="thanks" hidden tabindex="-1" role="status"><h3 id="thanks-h">Thank you.</h3><p>We have your message and will call you back.</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr"><div class="pad">
+  <p><b data-biz>Align Chiropractic</b><br>Chiropractic care in <span data-city>Austin</span></p>
+  <p>© 2026 Align Chiropractic. The stretches are general advice, not a diagnosis. Your address, parking notes and insurance list go here.</p>
+</div></footer>
+
+<div class="bar-m" id="bar"><a href="tel:+15125550142">Call</a><a href="#book">Ask for a time</a></div>
+
+<script>
+(function () {
+  // Your business: change it here (and in the page text, see README.txt).
+  var D = { biz: "Align Chiropractic", city: "Austin", phone: "(512) 555-0142", label: "Chiropractor", tagline: "chiropractor" };
+  function clean(v, max) { return v ? String(v).replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max) : ""; }
+  function $(id) { return document.getElementById(id); }
+  function all(s, f) { Array.prototype.forEach.call(document.querySelectorAll(s), f); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var biz = D.biz, city = D.city, phone = D.phone;
+  var bare = phone.replace(/\D/g, "");
+  if (bare.length === 11 && bare.charAt(0) === "1") bare = bare.slice(1);
+  if (bare.length === 10) phone = "(" + bare.slice(0, 3) + ") " + bare.slice(3, 6) + "-" + bare.slice(6);
+  var tel = bare.length === 10 ? "+1" + bare : phone.replace(/[^\d+]/g, "");
+  [["biz", biz], ["city", city], ["phone", phone]].forEach(function (p) { all("[data-" + p[0] + "]", function (e) { e.textContent = p[1]; }); });
+  all('a[href^="tel:"]', function (a) { a.setAttribute("href", "tel:" + tel); a.setAttribute("aria-label", a.textContent.trim() + (a.hasAttribute("data-phone") ? ", call " : ", ") + biz + (a.hasAttribute("data-phone") ? "" : " at " + phone)); });
+  document.title = biz + " | " + D.label + " in " + city;
+  document.querySelector('meta[name="description"]').setAttribute("content", biz + ": " + D.tagline + " in " + city + ".");
+
+
+  // where it hurts: the skeleton shows the stretch, and the form remembers the answer
+  var DO = {
+    neck: ["Hands behind your head, elbows wide, lean back and look at the ceiling. Ten slow breaths. Then move your screen up until you’re looking straight at it.", "We check how far your neck turns each way and find the joint that isn’t moving. Most stiff necks take three or four visits."],
+    shoulders: ["Reach both arms out to one side and let your upper back follow them. Twenty seconds, then the other side. Do it every time you’ve been on a call for an hour.", "That spot is usually your ribs and upper back rather than the muscle you keep rubbing. We loosen it, then show you how to keep it loose."],
+    back: ["On hands and knees, slide one leg straight out behind you and hold for ten seconds. Swap. Eight each side, and keep your belly from sagging.", "We find out if it’s a joint, a disc or a tired muscle, because each one is treated differently. Then you hear how many visits, before you pay for any."],
+    hip: ["One long step forward, back leg straight, hips square. Hold it for thirty seconds and swap. If you sit all day, do this before you do anything else.", "Hips often hurt because of what the back is doing, and the other way round. We test both on the first visit."],
+    leg: ["Sit on the floor and lean gently toward one foot with a straight back. If it tingles, stop. That’s a nerve, and nerves don’t like being stretched.", "Pain that runs below the knee gets a nerve test before anything else. If you need a scan, we’ll send you for one instead of guessing."],
+    all: ["Not this. He’s showing off. Lie on your back with your calves up on a chair for ten minutes, and breathe.", "Come in. We start with whichever part is stopping you sleeping."]
+  };
+  var picks = document.querySelectorAll("#pick button"), poses = document.querySelectorAll(".pose"), what = $("f-what");
+  Array.prototype.forEach.call(picks, function (b) {
+    var o = el("option", "", b.textContent); o.value = b.getAttribute("data-p"); what.appendChild(o);
+    b.addEventListener("click", function () { pose(b.getAttribute("data-p")); });
+  });
+  what.appendChild(el("option", "", "Nowhere, just a check"));
+  function pose(k) {
+    Array.prototype.forEach.call(picks, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-p") === k ? "true" : "false"); });
+    Array.prototype.forEach.call(poses, function (d) { d.hidden = d.getAttribute("data-p") !== k; });
+    $("p-home").textContent = DO[k][0]; $("p-here").textContent = DO[k][1]; what.value = k;
+  }
+  pose("back");
+
+  // form: checked here, then sent to your email through Web3Forms
+  var form = $("form"), thanks = $("thanks");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var first = null;
+    [$("f-name"), $("f-phone")].forEach(function (f) {
+      var bad = f.type === "tel" ? f.value.replace(/\D/g, "").length < 7 : !f.value.trim();
+      f.setAttribute("aria-invalid", bad ? "true" : "false");
+      $(f.id + "-err").textContent = bad ? f.getAttribute("data-msg") : "";
+      if (bad && !first) first = f;
+    });
+    if (first) { first.focus(); return; }
+    var btn = form.querySelector("[type=submit]"), oops = $("form-err"), label = btn.textContent;
+    oops.textContent = ""; btn.disabled = true; btn.textContent = "Sending";
+    fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.success) throw d;
+        $("thanks-h").textContent = "Thank you, " + clean(form.elements.name.value, 40).split(" ")[0] + ".";
+        form.hidden = true; thanks.hidden = false; thanks.focus();
+      })
+      .catch(function () { oops.textContent = "That didn’t send. Please try again, or call " + phone + "."; })
+      .then(function () { btn.disabled = false; btn.textContent = label; });
+  });
+
+  // phones: call bar after the first screen, not over the form
+  if ("IntersectionObserver" in window) {
+    var past = false, atForm = false, upd = function () { $("bar").classList.toggle("show", past && !atForm); };
+    new IntersectionObserver(function (es) { es.forEach(function (x) { past = !x.isIntersecting; }); upd(); }).observe($("top"));
+    new IntersectionObserver(function (es) { es.forEach(function (x) { atForm = x.isIntersecting; }); upd(); }, { rootMargin: "0px 0px -30% 0px" }).observe($("book"));
+  }
+})();
+</script>
+<script>
+// Slide and scroll moves, run by scroll.js. Headings stretch out, and the spine stacks up one bone at a time.
+var MOVE = { ease: "cubic-bezier(.22,1,.36,1)", ms: 1000, moves: [
+  ["#where-h,#noise-h,#six-h,#not-h,#dance-h,#book-h", "stretch", { ms: 1300 }],
+  ["#pick button", "pop", { gap: 80, by: 0.7 }],
+  ["#poses", "enterright", { ms: 1500 }],
+  [".do > div", "up", { gap: 140 }],
+  [".noise .pic", "wipeup", { ms: 1200, ease: "cubic-bezier(.65,0,.35,1)" }],
+  [".noise .lead", "right", { gap: 160, by: 90 }],
+  [".six li", "drop", { gap: 190, by: 150 }],
+  [".not li", "left", { gap: 120 }],
+  [".dance .pic img", "drift"],
+  [".dance blockquote", "right"],
+  [".book .pic", "enterleft", { ms: 1600 }],
+  ["#form > *", "up", { gap: 70, by: 50 }]
+] };
+</script>
+<script src="scroll.js" defer></script>
+<script src="/preview.js" defer></script><script src="/count.js" defer></script></body>
+</html>

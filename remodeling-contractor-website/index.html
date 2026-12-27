@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remodeling contractor website template, live preview</title><link rel="canonical" href="https://pagecrate-templates.github.io/remodeling-contractor-website/"><meta property="og:title" content="Remodeling contractor website template"><meta property="og:description" content="A one-page site for a remodeler. On the first screen a wall slides out of a kitchen, and then people point at their own problem on a floor plan."><meta property="og:image" content="https://pagecrate-templates.github.io/remodeling-contractor-website/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="A one-page site for a remodeler. On the first screen a wall slides out of a kitchen, and then people point at their own problem on a floor plan.">
+<meta name="theme-color" content="#c93a22">
+
+
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M2 5h28v5H2z' fill='%231b2220'/%3E%3Cpath d='M11 10h10v18H11z' fill='%23c93a22'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/sofiaxc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sofia.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:SofiaXC;src:url(fonts/sofiaxc.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:Sofia;src:url(fonts/sofia.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --ink:#1b2220; --ink-2:#4b5552; --red:#c93a22; --red-d:#a52c17; --plaster:#e3e5e0; --white:#fff;
+  --pad:clamp(20px,3.4vw,64px); --gap:clamp(80px,9.5vw,160px);
+  --big:SofiaXC,"Arial Narrow",Impact,sans-serif; --sans:Sofia,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --in:cubic-bezier(.22,1,.36,1); --move:cubic-bezier(.65,0,.35,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font:400 19px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+h1,h2,h3,p,ol,ul,figure,blockquote{margin:0;padding:0}
+ol,ul{list-style:none}
+h1,h2{font-family:var(--big);font-weight:800;letter-spacing:-.012em;line-height:.86;text-wrap:balance}
+h2{font-size:clamp(62px,8.6vw,150px)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pad{padding-inline:var(--pad)}
+.nums{font-variant-numeric:lining-nums tabular-nums}
+.small{font-size:16px;color:var(--ink-2)}
+.skip{position:fixed;left:12px;top:-70px;z-index:100;background:var(--ink);color:#fff;padding:12px 16px}
+.skip:focus{top:12px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border:0;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;transition:background-color .15s,color .15s}
+.go:hover{background:#38433f}
+.under{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
+
+/* top */
+.hdr .pad{display:flex;align-items:center;gap:32px;min-height:78px}
+.brand{margin-right:auto;font:800 34px/.92 var(--big);text-decoration:none;text-wrap:balance}
+.hdr nav{display:flex;gap:30px}
+.hdr nav a{text-decoration:none;white-space:nowrap}
+.hdr nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+.hdr .tel{font:800 34px/1 var(--big);text-decoration:none;white-space:nowrap}
+.hdr .tel:hover{color:var(--red)}
+
+/* the wall */
+.hero{position:relative;height:calc(100svh - 78px);min-height:560px;max-height:1120px;overflow:hidden;background:#bdbcb4;--l:42vw;--w:clamp(380px,33vw,620px)}
+.hero>picture,.hero>picture img{position:absolute;inset:0;width:100%;height:100%}
+.hero picture img{object-position:50% 72%}
+.wall{position:absolute;top:0;bottom:0;left:var(--l);width:var(--w);background:var(--red);color:#fff;display:flex;flex-direction:column;padding:clamp(20px,3.4vh,40px) 30px clamp(22px,3.6vh,40px);clip-path:inset(0 0 0 -24px)}
+.wall::before{content:"";position:absolute;right:100%;top:0;bottom:0;width:18px;background:var(--red-d)}
+.wall h1{font-size:min(calc((var(--w) - 60px)/(var(--n)*.302)),25vh);line-height:.8;letter-spacing:-.015em}
+.wall h1 span{display:block}
+.wall p{margin-top:auto;padding-top:20px;font-size:20px;line-height:1.4;max-width:34ch}
+.wall .go{margin-top:20px;align-self:flex-start;background:#fff;color:var(--ink)}
+.wall .go:hover{background:var(--ink);color:#fff}
+.wall :focus-visible,.beam :focus-visible,.contact :focus-visible{outline-color:#fff}
+.beam{position:absolute;left:0;right:0;top:0;background:var(--red);color:#fff;visibility:hidden;transform:scaleX(0);transform-origin:calc(var(--l) + var(--w)/2) 0}
+.beam::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;background:var(--red-d)}
+.beam .pad{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(20px,3vw,56px);padding-block:18px 14px}
+.beam b{font:800 clamp(80px,8.4vw,140px)/.8 var(--big);letter-spacing:-.015em}
+.beam p{max-width:48ch;font-size:20px;line-height:1.4}
+.beam button{background:none;border:0;padding:12px 0;font-weight:600}
+.beam .do{display:flex;gap:26px;align-items:center}
+.beam .go{background:#fff;color:var(--ink)}
+.beam .go:hover{background:var(--ink);color:#fff}
+.gone .wall{clip-path:inset(0 0 100% -24px);visibility:hidden}
+.gone .beam{visibility:visible;transform:none}
+@media (prefers-reduced-motion:no-preference){
+  .wall{transition:clip-path .8s var(--move),visibility 0s}
+  .gone .wall{transition:clip-path .8s var(--move),visibility 0s .8s}
+  .beam{transition:transform .35s var(--move),visibility 0s .35s}
+  .gone .beam{transition:transform .6s var(--in) .62s,visibility 0s .62s}
+}
+
+/* the plan */
+.plan{background:var(--plaster);padding-block:var(--gap)}
+.plan .in{display:grid;grid-template-columns:minmax(330px,31vw) minmax(0,1fr);gap:clamp(28px,4vw,80px);margin-top:clamp(28px,3.4vw,56px);align-items:start}
+.rooms button{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+.rooms b{display:block;font:800 clamp(36px,3.1vw,56px)/1 var(--big);padding:7px 0 5px;transition:color .15s}
+.rooms button:hover b{color:var(--red)}
+.rooms [aria-expanded=true] b{color:var(--red)}
+.rooms .more{display:grid;grid-template-rows:0fr}
+.rooms .more>div{overflow:hidden;visibility:hidden}
+.rooms .on .more{grid-template-rows:1fr}
+.rooms .on .more>div{visibility:visible}
+.rooms .more p{max-width:38ch}
+.rooms .more p+p{padding:6px 0 18px;font-weight:600}
+@media (prefers-reduced-motion:no-preference){.rooms .more{transition:grid-template-rows .28s var(--move)}.rooms .more>div{transition:visibility .28s}#hl{animation:mark .35s var(--in)}}
+@keyframes mark{from{opacity:0}}
+.draw{margin-right:calc(var(--pad)*-1)}
+.draw svg{display:block;width:100%;height:auto}
+.draw text{font:500 17px var(--sans);fill:var(--ink)}
+.draw .hit{fill:transparent;cursor:pointer}
+.plan .small{margin-top:26px;max-width:60ch}
+
+/* the noise */
+.loud{padding-block:var(--gap)}
+.loud .top,.msgs .top{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);gap:20px clamp(28px,5vw,96px);align-items:end}
+.loud .top p,.msgs .top p{max-width:38ch;padding-bottom:.4em}
+.noise{display:flex;margin-top:clamp(30px,4vw,64px)}
+.noise li{flex:var(--d) 1 0;min-width:0}
+.noise button{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+.bars{display:flex;align-items:flex-end;height:clamp(200px,25vw,430px);border-bottom:3px solid var(--ink)}
+.bars i{flex:1;margin-right:4px;height:calc(var(--h)*1%);background:var(--ink);transition:background-color .15s}
+.loudest .bars i{background:var(--red)}
+.noise strong{display:block;padding:12px 8px 0 0;font-weight:600;font-size:17px;line-height:1.2}
+.noise em{display:block;margin-top:2px;font-style:normal;font-weight:400;font-size:16px;color:var(--ink-2);white-space:nowrap}
+.noise li+li em u{display:none}
+.noise u{text-decoration:none}
+.noise p{display:none}
+.noise button:hover .bars i{background:#7d8885}
+.noise .loudest button:hover .bars i{background:#e4705c}
+.noise [aria-pressed=true] strong>span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.3em}
+.say{margin-top:clamp(26px,3vw,48px);font:800 clamp(36px,3.9vw,68px)/1 var(--big);max-width:32ch;min-height:2em;text-wrap:balance}
+
+/* the texts */
+.msgs{background:var(--ink);color:#fff;padding-top:var(--gap)}
+.msgs .scene{position:relative;margin-top:clamp(36px,4.6vw,76px)}
+.msgs .pic{height:min(62vw,96vh);min-height:600px}
+.chat{position:absolute;left:var(--pad);bottom:clamp(24px,4vw,64px);width:min(520px,40vw);display:flex;flex-direction:column;gap:8px;line-height:1.38}
+.chat li{align-self:flex-start;max-width:88%;padding:14px 18px 15px;background:#fff;color:var(--ink);border-radius:20px 20px 20px 5px}
+.chat .me{align-self:flex-end;background:var(--red);color:#fff;border-radius:20px 20px 5px 20px}
+
+/* finished rooms */
+.done{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto}
+.done .k{grid-row:1/3;aspect-ratio:1.34}
+.done figure{position:relative;min-height:0;overflow:hidden}
+.done figure img{position:absolute;inset:0}
+.quote{padding:clamp(64px,7.4vw,124px) var(--pad)}
+.quote blockquote{font:800 clamp(52px,7vw,124px)/.9 var(--big);letter-spacing:-.012em;max-width:19ch;text-wrap:balance}
+.quote p{margin-top:24px}
+
+/* who comes */
+.who{position:relative;background:#b9b4b4}
+.who .pic{aspect-ratio:1.75}
+.who .txt{position:absolute;left:var(--pad);top:clamp(40px,6vw,110px);width:44%}
+.who h2{font-size:clamp(54px,7.2vw,128px)}
+.who p{margin-top:22px;max-width:34ch;font-size:20px}
+
+/* questions */
+.faq{padding-block:var(--gap)}
+.faq details{border-top:3px solid var(--ink)}
+.faq details:last-child{border-bottom:3px solid var(--ink)}
+.faq .list{margin-top:clamp(28px,3.4vw,56px)}
+.faq summary{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:16px 0 14px;font:800 clamp(32px,3.4vw,58px)/1 var(--big);cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--red)}
+.faq summary svg{flex:none;width:30px;transition:transform .2s var(--move)}
+.faq [open] summary svg{transform:rotate(45deg)}
+.faq details p{max-width:62ch;padding:0 0 26px}
+
+/* contact, at the very end */
+.contact{background:var(--red);color:#fff;padding-block:var(--gap)}
+.contact .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(36px,6vw,120px);align-items:end}
+.contact h2{font-size:clamp(76px,11vw,196px)}
+.contact h2+p{margin-top:26px;max-width:34ch;font-size:20px}
+.contact .call{display:inline-block;margin-top:8px;font:800 clamp(52px,5.4vw,96px)/1 var(--big);text-decoration:none}
+.contact .call:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.12em}
+.contact form{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}
+.contact .wide{grid-column:1/-1}
+.f{display:block}
+.f>span{display:block;font-weight:600;margin-bottom:6px}
+.f input,.f select{display:block;width:100%;height:58px;padding:0 14px;border:0;border-radius:0;background:#fff;color:var(--ink);font-size:19px}
+.contact .go{min-height:62px;font-size:20px}
+.err{margin-top:6px;font-size:17px;font-weight:600}
+.err:empty{display:none}
+.contact [aria-invalid=true]{outline:4px solid var(--ink)}
+.thanks h3{font:800 clamp(52px,5.6vw,100px)/.9 var(--big);margin-bottom:16px}
+.thanks:focus{outline:0}
+.ftr{background:var(--ink);color:#fff;padding-block:36px 40px;font-size:17px}
+.ftr .pad{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(36px,6vw,120px)}
+.ftr b{font:800 30px/1 var(--big)}
+.ftr .small{color:#cdd3d0}
+.bar-m{display:none}
+
+@media (max-width:1120px){.hdr nav{display:none}}
+@media (max-width:899px){
+  body{font-size:18px}
+  .hdr .pad{min-height:62px;gap:16px;padding-block:10px}
+  .brand{font-size:27px}
+  .hdr .tel{font-size:27px}
+  .hero{height:calc(100svh - 78px);min-height:540px;max-height:820px;--l:21vw;--w:63vw}
+  .hero picture img{object-position:50% 50%}
+  .wall{padding:18px 18px 20px}
+  .wall::before{width:12px}
+  .wall h1{font-size:min(calc((var(--w) - 34px)/(var(--n)*.302)),21vh)}
+  .wall p{font-size:18px;line-height:1.36}
+  .wall .go{align-self:stretch;margin-top:16px}
+  .beam .pad{grid-template-columns:1fr;gap:12px;padding-block:20px 12px}
+  .beam p{font-size:18px}
+  .beam .do{justify-content:space-between}
+  .plan .in{display:block;margin-top:24px}
+  .plan .draw{position:sticky;top:0;z-index:2;margin-inline:calc(var(--pad)*-1);background:var(--plaster);padding:10px 8px 12px}
+  .draw text{display:none}
+  .plan .in{display:flex;flex-direction:column;align-items:stretch}
+  .plan .draw{order:-1}
+  .rooms{padding-top:10px}
+  .rooms b{font-size:42px;padding:9px 0 6px}
+  .loud .top,.msgs .top{grid-template-columns:1fr}
+  .noise{display:block;border-top:3px solid var(--ink)}
+  .noise button{display:grid;grid-template-columns:minmax(0,1fr) 38%;gap:0 16px;align-items:end;border-bottom:3px solid var(--ink);padding:0;cursor:default}
+  .noise .bars{order:2;grid-row:1/3;grid-column:2;height:100%;min-height:104px;border:0}
+  .noise .bars i{flex:none;width:calc((38vw - 46px)/7 - 3px);margin-right:3px}
+  .noise strong{grid-column:1;grid-row:1;padding-top:12px;font:800 32px/1 var(--big);}
+  .noise strong>span{text-decoration:none!important}
+  .noise p{display:block;grid-column:1;grid-row:2;padding-bottom:14px;font-size:17px;line-height:1.36}
+  .noise em{font:400 17px/1.3 var(--sans);margin-top:3px}
+  .noise li+li em u{display:inline}
+  .say{display:none}
+  .msgs .pic{height:128vw;min-height:0}
+  .msgs .pic img{object-position:92% 50%}
+  .chat{position:static;width:auto;padding:20px var(--pad) 48px}
+  .done{display:block}
+  .done .k{aspect-ratio:1.12}.done .b,.done .o{aspect-ratio:1.4}
+  .who .pic{aspect-ratio:.94}.who .pic img{object-position:70% 100%}
+  .who .txt{position:static;width:auto;padding:44px var(--pad) 0}
+  .contact .in,.ftr .pad{grid-template-columns:1fr}
+  .ftr{padding-bottom:104px}
+  .bar-m{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:3px solid var(--ink);padding-bottom:env(safe-area-inset-bottom);transform:translateY(105%);visibility:hidden;transition:transform .25s var(--move),visibility 0s .25s}
+  .bar-m.show{transform:none;visibility:visible;transition-delay:0s}
+  .bar-m a{display:grid;place-items:center;min-height:56px;text-decoration:none;font-weight:600}
+  .bar-m a+a{background:var(--ink);color:#fff}
+}
+@media (max-width:520px){.contact form{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><div class="pv-top"><style>.pv-top{background:#181715;color:#fff;font:500 16px/1.3 system-ui,sans-serif;letter-spacing:0;padding:6px 20px;display:flex;flex-wrap:wrap;gap:0 28px;justify-content:center;position:relative;z-index:1}.pv-top a{color:#fff;font-weight:700;padding:10px 0;text-decoration:underline;text-underline-offset:4px}.pv-top a+a{font-weight:500}@media(max-width:1000px){.pv-bar{display:none}}</style><a href="https://sathvik646.gumroad.com/l/bmgxu">Get this template, $29</a><a href="/">All templates</a></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" id="top">
+  <div class="pad">
+    <a class="brand" href="#top" data-biz>Keystone Remodeling</a>
+    <nav aria-label="Main"><a href="#plan">What we do</a><a href="#loud">Living through it</a><a href="#found">Surprises</a><a href="#faq">Questions</a></nav>
+    <a class="tel nums" href="tel:+15125550142" data-phone>(512) 555-0142</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="hero" aria-labelledby="hero-h">
+  <picture><img src="img/hero-1600.webp" srcset="img/hero-900.webp 900w,img/hero-1600.webp 1600w,img/hero-2400.webp 2400w" sizes="(max-width:899px) 180vw, 100vw" width="1600" height="960" alt="A kitchen with a marble island, open to the dining table and the garden beyond" fetchpriority="high"></picture>
+  <div class="wall" id="wall">
+    <h1 id="hero-h" style="--n:7"><span>That </span><span>wall </span><span>can go.</span></h1>
+    <p>Kitchens, baths, additions and whole houses in <span data-city>Austin</span>. You get one price in writing before anything comes out.</p>
+    <button class="go" type="button" id="take">Take it out</button>
+  </div>
+  <div class="beam" id="beam" tabindex="-1">
+    <div class="pad">
+      <b>Gone.</b>
+      <p>A beam holds the ceiling up now, and the city has signed it off. A wall like this one takes about two weeks.</p>
+      <div class="do"><a class="go" href="#contact">Tell us about yours</a><button type="button" id="back"><span class="under">Put it back</span></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="plan pad" id="plan" aria-labelledby="plan-h">
+  <h2 id="plan-h">Point at the problem</h2>
+  <div class="in">
+    <ul class="rooms" id="rooms">
+      <li data-d="M410 60H630V290H410z"><b>The kitchen</b><p>New layout, cabinets, counters and lighting. We set up a sink and a hot plate in another room first.</p><p>From $38,000, 6 to 8 weeks</p></li>
+      <li data-d="M290 60H410V290H290z"><b>The bathroom</b><p>Tub out, shower in, or both. Waterproofed behind the tile, not only on top of it.</p><p>From $18,000, 3 to 4 weeks</p></li>
+      <li data-d="M614 60H646V290H614z"><b>A wall in the way</b><p>We find out what it carries, get the permit and put a beam in where it needs one.</p><p>From $6,500, about 2 weeks</p></li>
+      <li data-d="M290 520H580V622H290z"><b>Not enough rooms</b><p>An addition that lines up with the roof, floors and windows you already have.</p><p>From $95,000, 4 to 6 months</p></li>
+      <li data-d="M40 345H290V520H40z"><b>A garage full of boxes</b><p>Insulated, wired and finished as a bedroom, an office or a place for your mother to live.</p><p>From $32,000, 6 to 8 weeks</p></li>
+      <li data-d="M880 60H1040V345H880z"><b>Nowhere to sit outside</b><p>Decks, porches and covered patios, with the footings done properly.</p><p>From $14,000, 2 to 3 weeks</p></li>
+    </ul>
+    <div class="draw" aria-hidden="true">
+      <svg viewBox="24 44 1200 592" fill="none" stroke="#1b2220" stroke-width="2">
+        <path id="hl" fill="#c93a22" stroke="none" d="M410 60H630V290H410z"/>
+        
+        <path d="M880 60H1040V345H880M880 88H1040M880 116H1040M880 144H1040M880 172H1040M880 200H1040M880 228H1040M880 256H1040M880 284H1040M880 312H1040" stroke-width="1.5"/>
+        <path d="M1034 54h12v12h-12zM1034 196h12v12h-12zM1034 339h12v12h-12z" fill="#1b2220"/>
+        <path d="M1096 120c44-34 104-14 104 40 0 40-30 48-28 86 2 42-28 74-66 62-40-12-40-52-28-86 10-32-14-76 18-102z"/>
+        <path d="M1100 134c36-26 84-10 84 28 0 34-30 46-28 84 2 34-20 56-46 48-30-10-30-40-18-72 10-30-16-68 8-88z" stroke-width="1.2"/>
+        <path d="M40 520V636M290 520V636" stroke-width="1.5" stroke-dasharray="3 7"/>
+        
+        <path d="M40 60H880V520H40z" stroke-width="11"/>
+        <path d="M290 60V290M290 345V520M410 60V290M630 60V290M40 290H630M40 345H880M490 345V520M580 345V520M690 345V520" stroke-width="7"/>
+        
+        <g id="gaps" stroke="#e3e5e0" stroke-width="13"><path d="M90 60H220M322 60H378M460 60H560M690 60H830M40 130V230M880 110V270M880 390V470M340 520H440M75 520H255M608 520H662"/>
+        <path d="M226 290H276M344 290H394M560 290H616M300 345H350M500 345H550M600 345H670M790 345H840M290 420V470" stroke-width="9"/></g>
+        <path d="M90 57H220M90 63H220M322 57H378M322 63H378M460 57H560M460 63H560M690 57H830M690 63H830M37 130V230M43 130V230M877 110V270M883 110V270M877 390V470M883 390V470M340 517H440M340 523H440M75 517H255M75 523H255" stroke-width="1.5"/>
+        
+        <path d="M226 290v-50a50 50 0 0 1 50 50M394 290v-50a50 50 0 0 0-50 50M350 345v50a50 50 0 0 1-50-50M550 345v50a50 50 0 0 1-50-50M840 345v50a50 50 0 0 1-50-50M608 520v-54a54 54 0 0 1 54 54M290 420h-50a50 50 0 0 0 50 50" stroke-width="1.5"/>
+        
+        <path d="M416 66H624V98H448V240H416zM500 160H584V204H500zM490 72h40v20h-40zM422 150h20v40h-20z"/>
+        <path d="M510 218a9 9 0 1 0 .1 0zM542 218a9 9 0 1 0 .1 0zM574 218a9 9 0 1 0 .1 0zM427 157a4 4 0 1 0 .1 0zM437 157a4 4 0 1 0 .1 0zM427 175a4 4 0 1 0 .1 0zM437 175a4 4 0 1 0 .1 0z" stroke-width="1.5"/>
+        <path d="M298 68H402V112H298zM312 76H388a14 14 0 0 1 0 28H312a14 14 0 0 1 0-28zM298 136H326V206H298zM312 160a11 13 0 1 0 .1 0zM384 150a12 16 0 1 0 .1 0zM376 134h18v14h-18z"/>
+        <path d="M52 120H150V240H52zM52 120H78V240M56 128h18v46H56zM56 186h18v46H56z"/>
+        <path d="M664 240H790V278H664zM664 262H790M664 240v38M812 180h36v44h-36zM690 180h76v36h-76z"/>
+        <path d="M716 66H804V84H716zM730 66h60v12h-60z"/>
+        <path d="M304 420H396V512H304zM304 446H396M309 424h38v18h-38zM353 424h38v18h-38z"/>
+        <path d="M498 470h36v42h-36zM538 470h36v42h-36zM516 480a10 10 0 1 0 .1 0zM556 480a10 10 0 1 0 .1 0z" stroke-width="1.5"/>
+        <path d="M720 440H820V476H720zM756 400h28v28h-28z"/>
+        <path d="M112 372q0-12 14-12h78q14 0 14 12v124q0 12-14 12h-78q-14 0-14-12zM122 396h86l-8 26h-70zM128 478h74" transform="translate(0 4)" stroke-width="1.5"/>
+        <path d="M930 130h40v40h-40zM930 200h40v40h-40zM988 150h34v76h-34z"/>
+        <path d="M290 526V622H580V526" stroke-dasharray="12 9" stroke-width="3"/>
+        <g stroke="none"><text x="190" y="112">Bedroom</text><text x="472" y="138">Kitchen</text><text x="732" y="150">Living room</text><text x="330" y="240">Bath</text><text x="136" y="318">Hall</text><text x="56" y="505">Garage</text><text x="412" y="386">Bedroom</text><text x="505" y="440">Laundry</text><text x="618" y="426">Entry</text><text x="832" y="500" text-anchor="end">Office</text><text x="930" y="372">Porch</text><text x="1108" y="222">Pool</text><text x="312" y="600">Room to build</text></g>
+        <g id="hits" stroke="none"></g>
+      </svg>
+    </div>
+  </div>
+  <p class="small">Example prices. Your own services, prices and times go here.</p>
+</section>
+
+<section class="loud pad" id="loud" aria-labelledby="loud-h">
+  <div class="top"><h2 id="loud-h">The loud part is over in nine days</h2><p>One full kitchen, day by day. Each bar is a working day, and taller is louder.</p></div>
+  <ol class="noise" id="noise">
+    <li class="loudest" style="--d:3" data-h="100 94 82"><b>Tear-out</b><i>Days 1 to 3</i><p>Cabinets, counters and the old floor go in the dumpster. Take the dog somewhere else.</p></li>
+    <li class="loudest" style="--d:3" data-h="70 78 64"><b>Framing</b><i>Days 4 to 6</i><p>Nail guns and saws. The new opening is in, and you can walk through it.</p></li>
+    <li class="loudest" style="--d:3" data-h="58 62 55"><b>Pipes, wires</b><i>Days 7 to 9</i><p>Drilling, mostly. The water is off for two hours, and we tell you which two.</p></li>
+    <li style="--d:4" data-h="6 34 38 30"><b>Drywall</b><i>Days 10 to 13</i><p>The inspector comes first. Then dust, so the doorway stays zipped shut.</p></li>
+    <li style="--d:4" data-h="26 9 7 7"><b>Paint</b><i>Days 14 to 17</i><p>One day of sanding, then it only smells for a while.</p></li>
+    <li style="--d:4" data-h="30 34 30 24"><b>Floor</b><i>Days 18 to 21</i><p>Some sawing outside. Stay off it for a night.</p></li>
+    <li style="--d:5" data-h="22 26 22 18 16"><b>Cabinets</b><i>Days 22 to 26</i><p>It starts to look like the drawing.</p></li>
+    <li style="--d:7" data-h="8 2 2 2 2 2 2"><b>Waiting on stone</b><i>Days 27 to 33</i><p>We measure for the counters and go away while they’re cut. Nobody is in your house.</p></li>
+    <li style="--d:3" data-h="32 20 14"><b>Counters</b><i>Days 34 to 36</i><p>The sink goes in and the water goes back on. You can cook tonight.</p></li>
+    <li style="--d:4" data-h="24 18 10 4"><b>Tile and trim</b><i>Days 37 to 40</i><p>Backsplash, handles and the last coat. Then we walk round with you and a roll of blue tape.</p></li>
+  </ol>
+  <p class="say" id="say" aria-live="polite"></p>
+</section>
+
+<section class="msgs" id="found" aria-labelledby="found-h">
+  <div class="top pad"><h2 id="found-h">Then we open the wall and find this</h2><p>Every old house has something. You get a photo, a price and a choice before we touch it, and it goes on the list with the new total.</p></div>
+  <div class="scene">
+    <div class="pic"><img src="img/studs-1600.webp" srcset="img/studs-900.webp 900w,img/studs-1600.webp 1600w,img/studs-2400.webp 2400w" sizes="(max-width:899px) 210vw, 100vw" width="1600" height="1000" alt="A room taken back to its studs, with old lath showing and a woman looking up at the opening" loading="lazy" decoding="async"></div>
+    <ol class="chat" aria-label="Example text messages">
+      <li>Morning. The stove wall is open. The wiring behind it is from the fifties.</li>
+      <li>New cable and a new box is $1,400 and one more day. Or we cap it and the stove stays where it was. Up to you.</li>
+      <li class="me">Do it properly please</li>
+      <li>OK. New total is on your list.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="work" aria-label="Finished rooms">
+  <figure class="quote"><blockquote>They swept up every night. I didn’t ask them to.</blockquote><p>Karen M., example review. Your own Google reviews go here.</p></figure>
+  <div class="done">
+    <figure class="k"><img src="img/kitchen-1300.webp" srcset="img/kitchen-700.webp 700w,img/kitchen-1300.webp 1300w,img/kitchen-1900.webp 1900w" sizes="(max-width:899px) 100vw, 67vw" width="1300" height="867" alt="A finished kitchen with butcher-block counters, open shelves and a farmhouse sink" loading="lazy" decoding="async"></figure>
+    <figure class="b"><img src="img/bath-700.webp" srcset="img/bath-700.webp 700w,img/bath-1600.webp 1600w" sizes="(max-width:899px) 100vw, 34vw" width="700" height="467" alt="A bathroom with deep green tile around the tub" loading="lazy" decoding="async"></figure>
+    <figure class="o"><img src="img/office-700.webp" srcset="img/office-700.webp 700w,img/office-1300.webp 1300w" sizes="(max-width:899px) 100vw, 34vw" width="700" height="467" alt="An attic turned into an office with dark blue walls" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section class="who" id="who" aria-labelledby="who-h">
+  <div class="txt"><h2 id="who-h">Whoever prices it, builds it</h2><p>The person who walks through your house with a tape measure is the one who turns up on the first day.</p></div>
+  <div class="pic"><img src="img/planer-1600.webp" srcset="img/planer-900.webp 900w,img/planer-1600.webp 1600w,img/planer-2400.webp 2400w" sizes="(max-width:899px) 190vw, 100vw" width="1600" height="950" alt="A carpenter in a work apron planing the edge of a door" loading="lazy" decoding="async"></div>
+</section>
+
+<section class="faq pad" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Fair questions</h2>
+  <div class="list">
+    <details open><summary>What if it costs more than you said?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary><p>The price in writing is the price. It only changes if you change your mind, or if we find something behind a wall, and then you decide before we carry on.</p></details>
+    <details><summary>Can we stay in the house?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary><p>Usually, yes. We seal the room off, keep one bathroom working and set up a small kitchen somewhere else. For a whole house, plan on moving out for part of it.</p></details>
+    <details><summary>Who deals with the city?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary><p>We do. Permits and inspections are in the price, and so are the drawings when the job needs them.</p></details>
+    <details><summary>When do we pay?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary><p>A deposit to order materials, then a payment as each stage is finished. The last one waits until you’ve walked round and you’re happy.</p></details>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="in pad">
+    <div><h2 id="contact-h">What can go at your place?</h2><p>Tell us what’s bothering you. We’ll call back within one working day, and the first visit is free. Or call now:</p><a class="call nums" href="tel:+15125550142" data-phone>(512) 555-0142</a></div>
+    <div>
+      <form id="form" action="https://api.web3forms.com/submit" method="post" novalidate>
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="New request from the website">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <div><label class="f"><span>Your name</span><input id="f-name" name="name" autocomplete="name" required data-msg="Please add your name." aria-describedby="f-name-err"></label><p class="err" id="f-name-err"></p></div>
+        <div><label class="f"><span>Phone</span><input id="f-phone" name="phone" type="tel" autocomplete="tel" required data-msg="Please add a number we can call." aria-describedby="f-phone-err"></label><p class="err" id="f-phone-err"></p></div>
+        <label class="f wide"><span>What’s the problem?</span><select id="f-service" name="service"><option>Not sure yet</option><option>Something else</option></select></label>
+        <label class="f wide"><span>Anything else? (optional)</span><input id="f-msg" name="message" maxlength="300"></label>
+        <p class="err wide" id="form-err" role="alert"></p>
+      <button class="go wide" type="submit">Ask for a visit</button>
+      </form>
+      <div class="thanks" id="thanks" hidden tabindex="-1" role="status"><h3 id="thanks-h">Thank you.</h3><p>We have your message and will call you back.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr"><div class="pad">
+  <p><b data-biz>Keystone Remodeling</b><br>Remodeling and building in <span data-city>Austin</span></p>
+  <p class="small">© 2026 Keystone Remodeling. Your license number, insurance and address go here.</p>
+</div></footer>
+
+<div class="bar-m" id="bar"><a href="tel:+15125550142">Call</a><a href="#contact">Ask for a visit</a></div>
+
+<script>
+(function () {
+  // Your business: change it here (and in the page text, see README.txt).
+  var D = { biz: "Keystone Remodeling", city: "Austin", phone: "(512) 555-0142", label: "Remodeling", tagline: "remodeling and building" };
+  function clean(v, max) { return v ? String(v).replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max) : ""; }
+  function $(id) { return document.getElementById(id); }
+  function all(s, f) { Array.prototype.forEach.call(document.querySelectorAll(s), f); }
+  function el(tag, attrs) { var e = document.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  var biz = D.biz, city = D.city, phone = D.phone;
+  var bare = phone.replace(/\D/g, "");
+  if (bare.length === 11 && bare.charAt(0) === "1") bare = bare.slice(1);
+  if (bare.length === 10) phone = "(" + bare.slice(0, 3) + ") " + bare.slice(3, 6) + "-" + bare.slice(6);
+  var tel = bare.length === 10 ? "+1" + bare : phone.replace(/[^\d+]/g, "");
+  [["biz", biz], ["city", city], ["phone", phone]].forEach(function (p) { all("[data-" + p[0] + "]", function (e) { e.textContent = p[1]; }); });
+  all('a[href^="tel:"]', function (a) { a.setAttribute("href", "tel:" + tel); a.setAttribute("aria-label", "Call " + biz + " at " + phone); });
+  document.title = biz + " | " + D.label + " in " + city;
+  document.querySelector('meta[name="description"]').setAttribute("content", biz + ": " + D.tagline + " in " + city + ".");
+
+
+  // the wall comes out, and goes back
+  var hero = $("hero");
+  $("take").addEventListener("click", function () { hero.classList.add("gone"); setTimeout(function () { $("beam").focus({ preventScroll: true }); }, 700); });
+  $("back").addEventListener("click", function () { hero.classList.remove("gone"); setTimeout(function () { $("take").focus({ preventScroll: true }); }, 60); });
+
+  // plan: each problem marks its part of the house in red (plain list without JS)
+  var hl = $("hl"), hits = $("hits"), service = $("f-service"), rows = [];
+  function pick(n) {
+    rows.forEach(function (r, i) { r.li.classList.toggle("on", i === n); r.btn.setAttribute("aria-expanded", String(i === n)); });
+    var c = hl.cloneNode(); c.setAttribute("d", rows[n].d); hl.parentNode.replaceChild(c, hl); hl = c;
+  }
+  all("#rooms li", function (li) {
+    var i = rows.length, name = li.querySelector("b"), btn = el("button", { type: "button", "aria-controls": "room-" + i }), more = el("div", { "class": "more", id: "room-" + i }), box = el("div", {}), o = el("option", {});
+    while (name.nextSibling) box.appendChild(name.nextSibling);
+    btn.appendChild(name); more.appendChild(box); li.appendChild(btn); li.appendChild(more);
+    var d = li.getAttribute("data-d"), hit = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    hit.setAttribute("d", d); hit.setAttribute("class", "hit"); hits.appendChild(hit);
+    o.textContent = name.textContent; service.insertBefore(o, service.lastElementChild);
+    rows.push({ li: li, btn: btn, d: d });
+    btn.addEventListener("click", function () { pick(i); service.value = name.textContent; });
+    hit.addEventListener("click", function () { pick(i); service.value = name.textContent; });
+  });
+  pick(0);
+
+  // noise chart
+  var steps = [], say = $("say");
+  all("#noise li", function (li) {
+    var btn = el("button", { type: "button" }), bars = el("span", { "class": "bars", "aria-hidden": "true" }), st = el("strong", {}), em = el("em", {}), p = li.querySelector("p");
+    li.getAttribute("data-h").split(" ").forEach(function (h) { bars.appendChild(el("i", { style: "--h:" + h })); });
+    var nm = el("span", {}), dw = el("u", {});
+    nm.textContent = li.querySelector("b").textContent; dw.textContent = "Days "; em.appendChild(dw);
+    em.appendChild(document.createTextNode(li.querySelector("i").textContent.replace("Days ", ""))); st.appendChild(nm); st.appendChild(em); li.textContent = ""; btn.appendChild(bars); btn.appendChild(st); btn.appendChild(p); li.appendChild(btn);
+    steps.push(btn);
+    function show() { steps.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); }); say.textContent = p.textContent; }
+    btn.addEventListener("click", show);
+    btn.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(); });
+    if (steps.length === 1) show();
+  });
+
+  // form: checked here, then sent to your email through Web3Forms
+  var form = $("form"), thanks = $("thanks");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var first = null;
+    [$("f-name"), $("f-phone")].forEach(function (f) {
+      var bad = f.type === "tel" ? f.value.replace(/\D/g, "").length < 7 : !f.value.trim();
+      f.setAttribute("aria-invalid", bad ? "true" : "false");
+      $(f.id + "-err").textContent = bad ? f.getAttribute("data-msg") : "";
+      if (bad && !first) first = f;
+    });
+    if (first) { first.focus(); return; }
+    var btn = form.querySelector("[type=submit]"), oops = $("form-err"), label = btn.textContent;
+    oops.textContent = ""; btn.disabled = true; btn.textContent = "Sending";
+    fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.success) throw d;
+        $("thanks-h").textContent = "Thank you, " + clean(form.elements.name.value, 40).split(" ")[0] + ".";
+        form.hidden = true; thanks.hidden = false; thanks.focus();
+      })
+      .catch(function () { oops.textContent = "That didn’t send. Please try again, or call " + phone + "."; })
+      .then(function () { btn.disabled = false; btn.textContent = label; });
+  });
+
+  // phones: call bar after the first screen, not over the form
+  if ("IntersectionObserver" in window) {
+    var past = false, atForm = false, upd = function () { $("bar").classList.toggle("show", past && !atForm); };
+    new IntersectionObserver(function (es) { es.forEach(function (x) { past = !x.isIntersecting && x.boundingClientRect.top < 0; }); upd(); }).observe(hero);
+    new IntersectionObserver(function (es) { es.forEach(function (x) { atForm = x.isIntersecting; }); upd(); }).observe($("contact"));
+  }
+})();
+</script>
+<script>
+// Slide and scroll moves, run by scroll.js. A red wall slides off every photo, the floor plan draws itself and the noisy days grow.
+var MOVE = { ease: "cubic-bezier(.22,1,.36,1)", ms: 800, moves: [
+  ["#plan-h,#loud-h,#found-h,#who-h,#faq-h,#contact-h,.quote blockquote", "words left", { gap: 60, by: 90 }],
+  [".rooms li", "left", { gap: 90, by: 160 }],
+  [".draw svg path", "draw", { ms: 1700, gap: 60 }],
+  [".noise .bars i", "grow", { gap: 38, ms: 700 }],
+  [".msgs .pic img", "drift"],
+  [".chat li", "sides", { gap: 520, chat: 1, ms: 600, by: 140 }],
+  [".done figure", "cover", { color: "#c93a22", ms: 900, gap: 170 }],
+  [".who .pic", "cover", { color: "#c93a22", ms: 1100 }],
+  [".faq details", "right", { gap: 90 }],
+  ["#form > *", "up", { gap: 70, by: 50 }]
+] };
+</script>
+<script src="scroll.js" defer></script>
+<script src="/preview.js" defer></script><script src="/count.js" defer></script></body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plumber website template, live preview</title><link rel="canonical" href="https://pagecrate-templates.github.io/plumber-website/"><meta property="og:title" content="Plumber website template"><meta property="og:description" content="A one-page site for a plumber. The tap on the first screen really drips, and the page counts the drops."><meta property="og:image" content="https://pagecrate-templates.github.io/plumber-website/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="A one-page site for a plumber. The tap on the first screen really drips, and the page counts the drops.">
+<meta name="theme-color" content="#101b33">
+
+
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b4fd0'/%3E%3Cpath d='M16 5c4 6 7 9 7 14a7 7 0 0 1-14 0c0-5 3-8 7-14z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Besley;src:url(fonts/besley.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Hanken;src:url(fonts/hanken.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --ink:#101b33; --ink-2:#46506a; --blue:#0b4fd0; --red:#d8141c; --white:#fff;
+  --pad:clamp(20px,4vw,84px); --gap:clamp(88px,10.5vw,176px);
+  --slab:Besley,Georgia,serif; --sans:Hanken,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --in:cubic-bezier(.22,1,.36,1); --move:cubic-bezier(.65,0,.35,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font:400 18px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+h1,h2,h3,p,ol,ul,dl,dd,figure,blockquote,fieldset{margin:0;padding:0;border:0}
+ol,ul{list-style:none}
+h1,h2,h3{font-family:var(--slab);font-weight:500;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(42px,5.6vw,104px)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.pad{padding-inline:var(--pad)}
+.nums{font-variant-numeric:tabular-nums lining-nums}
+.lead{font-size:clamp(19px,1.5vw,25px);line-height:1.45;max-width:38ch}
+.skip{position:fixed;left:12px;top:-70px;z-index:100;background:var(--ink);color:#fff;padding:12px 16px}
+.skip:focus{top:12px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border:0;border-radius:0;background:var(--red);color:#fff;font-weight:700;font-size:19px;text-decoration:none;transition:background-color .15s}
+.go:hover{background:var(--ink)}
+
+
+/* the tap on the wall */
+.tap{position:relative}
+.hero{position:relative;height:calc(100svh - 92px);min-height:560px;max-height:1160px;background:#e6e8ea;overflow:hidden;container-type:size}
+.scene{position:absolute;left:50%;top:53.5%;width:max(100cqw,181cqh);aspect-ratio:3850/2310;transform:translate(-50%,-50%)}
+.scene>img{position:absolute;inset:0}
+.scene .shut{left:26.29%;top:38.53%;width:15.06%;height:12.99%;opacity:0}
+.off .scene .shut{opacity:1}
+.turn{position:absolute;left:24%;top:35.5%;width:19%;height:36%;border:0;background:none;padding:0}
+.hdr{position:absolute;z-index:3;left:0;right:0;top:0}
+.hdr .pad{display:flex;align-items:center;gap:32px;min-height:84px}
+.brand{margin-right:auto;font-family:var(--slab);font-weight:700;font-size:22px;line-height:1.1;letter-spacing:-.02em;text-decoration:none;max-width:16em;text-wrap:balance}
+.hdr nav{display:flex;gap:30px}
+.hdr nav a,.hdr .tel{text-decoration:none;white-space:nowrap}
+.hdr nav a:hover,.hdr .tel:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+.hdr .tel{font-weight:700}
+.hero h1{position:absolute;z-index:2;left:0;right:0;top:max(82px,11cqh);text-align:center;font-size:min(9.6cqw,21cqh);letter-spacing:-.045em;line-height:1;pointer-events:none}
+.hero .foot{position:absolute;z-index:3;left:0;right:0;bottom:clamp(22px,3.4cqh,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;pointer-events:none}
+.hero .foot>*{pointer-events:auto}
+.hero .foot p{max-width:25ch;font-size:clamp(18px,1.4vw,23px);line-height:1.4}
+.stop{min-height:58px;padding:0 24px;border:2px solid var(--ink);background:none;font-weight:700;font-size:19px;transition:background-color .15s,color .15s}
+.stop:hover{background:var(--ink);color:#fff}
+.hero .foot div{display:flex;gap:14px}
+.drip{position:absolute;z-index:4;left:var(--dx,50%);top:var(--dy,60%);width:22px;height:30px;margin:-4px 0 0 -11px;pointer-events:none;opacity:0}
+.drip path{fill:#fff;stroke:var(--ink);stroke-width:1.6}.drip .s{fill:none;stroke:var(--blue);stroke-width:2.4}
+.off .drip{display:none}
+
+/* what it adds up to */
+.pool{position:relative;background:var(--blue);color:#fff;overflow:hidden}
+.rings{position:absolute;left:var(--dx,50%);top:0;width:460px;height:64px;margin-left:-230px;overflow:visible;pointer-events:none}
+.rings ellipse{fill:none;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke;opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.pool .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:92px;font-size:clamp(18px,1.4vw,22px)}
+.pool .bar b{font-weight:700}
+.pool .big{padding-block:clamp(56px,7.4vw,130px) var(--gap);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px clamp(36px,6vw,120px);align-items:end}
+.pool h2{font-size:clamp(48px,7.4vw,140px)}
+
+/* turn it off */
+.first{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr)}
+.first .pic{min-height:720px;position:relative}.first .pic img{position:absolute;inset:0;object-position:50% 12%}
+.first .txt{padding:var(--gap) var(--pad) var(--gap) clamp(36px,6vw,120px)}
+.first dl{margin-top:clamp(36px,3.6vw,64px);max-width:720px}
+.first dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:4px 28px;padding:16px 0;border-top:2px solid var(--ink)}
+.first dt{font-weight:700}
+
+/* the pipes, as a subway map */
+.pipes{padding-block:var(--gap)}
+.pipes .top{display:flex;justify-content:space-between;align-items:end;gap:24px clamp(36px,6vw,120px);flex-wrap:wrap}
+.map{position:relative;aspect-ratio:1400/450;margin-top:clamp(36px,4vw,70px);--u:calc((100vw - 2*var(--pad))/1400)}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.map .v{display:none}
+.map path{fill:none;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+.map text{font:700 21px var(--sans)}
+.map button{position:absolute;left:var(--x);top:calc((var(--a) - 78)*var(--u));height:calc((var(--b) - var(--a) + 110)*var(--u));width:calc(180*var(--u));margin-left:calc(-90*var(--u));padding:0;border:0;background:none}
+.map .nm{position:absolute;left:50%;top:0;transform:translateX(-50%);white-space:nowrap;font-weight:700;font-size:clamp(15px,1.5vw,25px);line-height:1.2;padding:3px 9px}
+.map button:hover .nm{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.map [aria-pressed=true] .nm{background:var(--ink);color:#fff}
+.map button i{position:absolute;left:50%;top:calc(78*var(--u));width:calc(34*var(--u));height:calc((var(--b) - var(--a) + 34)*var(--u));margin:calc(-17*var(--u)) 0 0 calc(-17*var(--u));border:calc(6*var(--u)) solid var(--ink);border-radius:99px;background:#fff;transition:background-color .15s}
+.map [aria-pressed=true] i{background:var(--ink)}
+.map button:last-child{height:calc(84*var(--u));top:calc(330*var(--u))}
+.map button:last-child i{top:calc(40*var(--u))}.map button:last-child .nm{top:calc(66*var(--u))}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto;gap:10px clamp(28px,4vw,80px);align-items:baseline;border-top:2px solid var(--ink);padding-top:clamp(20px,2vw,32px);margin-top:clamp(22px,2.6vw,48px)}
+.info h3{font-size:clamp(28px,2.8vw,50px)}
+.info p{max-width:44ch}
+.info b{font-family:var(--slab);font-weight:500;font-size:clamp(46px,5.4vw,100px);letter-spacing:-.045em;line-height:.9}
+
+/* the flattest chart in plumbing */
+.flat{background:var(--ink);color:#fff;padding-block:var(--gap)}
+.flat .bars{display:grid;grid-template-columns:repeat(24,1fr);gap:clamp(3px,.5vw,10px);height:clamp(150px,17vw,310px);margin-top:clamp(36px,4vw,70px)}
+.flat .bars i{background:#fff;position:relative}
+.flat .bars .now{background:var(--red)}
+.flat .bars .now::before{content:"now, $89";position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);font:700 18px/1 var(--sans);white-space:nowrap}
+.flat .bars .lft::before{left:0;transform:none}.flat .bars .rgt::before{left:auto;right:0;transform:none}
+.flat .ax{display:flex;justify-content:space-between;margin-top:12px;font-weight:700}
+.flat .lead{margin-top:clamp(28px,3vw,50px);max-width:52ch}
+
+/* hot water */
+.bath{position:relative}
+.bath .pic{aspect-ratio:1.8;max-height:1100px;width:100%}
+.bath .pic img{object-position:50% 70%}
+.bath h2{position:absolute;right:var(--pad);top:clamp(28px,4.2vw,84px);width:52%}
+.tanks{display:grid;grid-template-columns:1fr 1fr 1.25fr;padding-block:0 var(--gap)}
+.tanks>div{padding:clamp(22px,2.4vw,40px) 28px 0 0}
+.tanks>div+div{padding-left:28px;border-left:2px solid var(--ink)}
+.tanks h3{font-size:clamp(25px,2.3vw,40px);margin-bottom:10px}
+.tanks b{display:block;margin-top:14px;font-weight:700;font-size:20px}
+
+/* things we found */
+.found{padding-block:var(--gap)}
+.found p.l{font-family:var(--slab);font-weight:500;font-size:clamp(33px,4.9vw,94px);letter-spacing:-.035em;line-height:1.13;text-wrap:pretty}
+.found p.l .ring{color:var(--red)}
+.found p+p{margin-top:24px}
+.man{position:relative}
+.man .pic{aspect-ratio:2.1;max-height:1000px;width:100%}.man .pic img{object-position:50% 34%}
+.man .txt{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px clamp(36px,6vw,120px);padding-block:clamp(40px,5vw,84px) var(--gap)}
+.man blockquote+p{margin-top:16px}
+.man blockquote{font-family:var(--slab);font-weight:500;font-size:clamp(30px,3.5vw,64px);letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+.man li{padding:13px 0;border-top:2px solid var(--ink)}
+
+.book{background:var(--blue);color:#fff;padding-block:var(--gap)}
+.book .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,6vw,120px);align-items:end}
+.book h2{font-size:clamp(60px,9vw,170px);line-height:.94}
+.book h2+p{margin-top:28px}
+.book .call{display:inline-block;margin-top:8px;font-family:var(--slab);font-weight:500;font-size:clamp(33px,3.9vw,70px);letter-spacing:-.04em;line-height:1.1;text-decoration:none}
+.book .call:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em}
+.book form{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}
+.wide{grid-column:1/-1}
+.f{display:block}
+.f>span{display:block;font-weight:700;margin-bottom:7px}
+.f input,.f select{display:block;width:100%;height:60px;padding:0 16px;border:0;border-radius:0;background:#fff;color:var(--ink);font-size:19px}
+.f select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none' stroke='%23101b33' stroke-width='2.4'%3E%3Cpath d='M1.5 1.5L8 8l6.5-6.5'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:42px}
+.err{margin-top:7px;font-size:16px;font-weight:700}
+.err:empty{display:none}
+.book [aria-invalid=true]{outline:4px solid var(--ink)}
+.book .go{min-height:64px;background:var(--ink);font-size:20px}.book .go:hover{background:#fff;color:var(--ink)}
+.thanks h3{font-size:clamp(38px,4vw,72px);margin-bottom:14px}
+.thanks:focus{outline:0}
+.ftr{background:var(--ink);color:#fff;padding-block:36px 40px;font-size:16px}
+.ftr .pad{display:grid;grid-template-columns:1.1fr 1fr;gap:24px clamp(40px,6vw,120px)}
+.ftr b{font-family:var(--slab);font-size:20px}
+.bar-m{display:none}
+
+@media (max-width:1100px){.hdr nav{display:none}}
+@media (max-width:899px){
+  .hero{height:calc(100svh - 92px);min-height:500px;max-height:820px}
+  .hdr .pad{min-height:64px;gap:16px}.brand{font-size:19px}
+  .scene{left:62%;top:57%;transform:translate(-37%,-50%);width:200cqh}
+  .hero h1{top:78px;padding-inline:var(--pad);text-align:left;font-size:min(17.4cqw,15cqh);line-height:.95}
+  .hero .foot p{display:none}
+  .hero .foot div{width:100%}.hero .foot div>*{flex:1;padding:0 10px;min-height:56px;font-size:18px}
+  .pool .bar{min-height:92px;align-items:end;padding-bottom:16px;font-size:17px;line-height:1.35}
+  .pool .bar span+span{display:none}
+  .pool .big,.book .in,.ftr .pad,.man .txt{grid-template-columns:minmax(0,1fr)}
+  .first{grid-template-columns:minmax(0,1fr)}
+  .first .pic{min-height:0;aspect-ratio:1}
+  .first .txt{padding:52px var(--pad) var(--gap)}
+  .first dl div{grid-template-columns:minmax(0,1fr)}
+  .map{aspect-ratio:auto;height:560px;margin-top:28px}
+  .map .h{display:none}.map .v{display:block;width:92px;height:560px}
+  .map button,.map button:last-child{left:0;right:0;width:auto;margin:0;top:calc(var(--i)*70px);height:70px;text-align:left}
+  .map .nm,.map button:last-child .nm{left:106px;top:50%;transform:translateY(-50%);font-size:20px;margin-left:-9px}
+  .map button i,.map button:last-child i{left:var(--l);top:50%;width:calc(var(--w) + 24px);height:24px;margin:-12px 0 0 -12px;border-width:4px}
+  .info{position:sticky;bottom:58px;z-index:5;background:#fff;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;margin-inline:calc(-1*var(--pad));padding:16px var(--pad) 18px;box-shadow:0 -1px 0 #fff}
+  .info h3{font-size:25px}.info b{font-size:42px;grid-column:2;grid-row:1}.info p{grid-column:1/-1;font-size:17px;line-height:1.45;min-height:5.8em}
+  .flat .bars{gap:3px;height:130px}
+  .bath{background:#dfe0e4}
+  .bath .pic{aspect-ratio:.7}.bath .pic img{object-position:50% 100%}
+  .bath h2{left:var(--pad);right:var(--pad);width:auto;top:26px;font-size:11.2vw}
+  .tanks{grid-template-columns:minmax(0,1fr)}.tanks>div,.tanks>div+div{padding:22px 0;border-left:0}.tanks>div+div{border-top:2px solid var(--ink)}
+  .man .pic{aspect-ratio:1.1}.man .pic img{object-position:68% 50%}
+  .ftr{padding-bottom:104px}
+  .bar-m{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom);transform:translateY(105%);visibility:hidden;transition:transform .25s var(--move),visibility 0s .25s}
+  .bar-m.show{transform:none;visibility:visible;transition-delay:0s}
+  .bar-m>*{display:grid;place-items:center;min-height:56px;text-decoration:none;font-weight:700}
+  .bar-m a:last-child{background:var(--red);color:#fff}
+}
+@media (max-width:520px){.book form{grid-template-columns:minmax(0,1fr)}}
+@keyframes fall{0%{opacity:1;transform:scale(0)}34%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.5,0,.9,.6)}62%{opacity:1;transform:translateY(var(--fall,200px)) scaleY(1.18)}62.1%,100%{opacity:0;transform:translateY(var(--fall,200px))}}
+@keyframes ring{0%,61%{opacity:0;transform:scale(.04)}63%{opacity:.95}100%{opacity:0;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .drip{transform-origin:50% 0;animation:fall 1.7s linear infinite}
+  .rings ellipse{animation:ring 1.7s linear infinite}
+  .rings ellipse+ellipse{animation-name:ring2}
+}
+@keyframes ring2{0%,70%{opacity:0;transform:scale(.04)}72%{opacity:.7}100%{opacity:0;transform:scale(.62)}}
+.off .rings ellipse{animation:none}
+@media (prefers-reduced-motion:reduce){.drip{opacity:1}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><div class="pv-top"><style>.pv-top{background:#181715;color:#fff;font:500 16px/1.3 system-ui,sans-serif;letter-spacing:0;padding:6px 20px;display:flex;flex-wrap:wrap;gap:0 28px;justify-content:center;position:relative;z-index:1}.pv-top a{color:#fff;font-weight:700;padding:10px 0;text-decoration:underline;text-underline-offset:4px}.pv-top a+a{font-weight:500}@media(max-width:1000px){.pv-bar{display:none}}</style><a href="https://sathvik646.gumroad.com/l/icmbu">Get this template, $29</a><a href="/">All templates</a></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<main id="main">
+<div class="tap" id="tap">
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="hdr"><div class="pad">
+      <a class="brand" href="#top" data-biz>BlueLine Plumbing</a>
+      <nav aria-label="Main"><a href="#shutoff">Turn the water off</a><a href="#pipes">Prices</a><a href="#hot">Hot water</a><a href="#night">Nights</a></nav>
+      <a class="tel nums" href="tel:+15125550142" data-phone>(512) 555-0142</a>
+    </div></div>
+    <div class="scene" id="scene">
+      <img src="img/taps-1900.webp" srcset="img/taps-1200.webp 1200w,img/taps-1900.webp 1900w,img/taps-2900.webp 2900w" sizes="(max-width:899px) 1200px, 100vw" width="1900" height="1140" alt="Two brass taps with red handles on a plain white wall" fetchpriority="high">
+      <img class="shut" src="img/shut-580.webp" width="580" height="300" alt="">
+      <button class="turn" type="button" id="turn" tabindex="-1" aria-hidden="true"></button>
+    </div>
+    <h1 id="hero-h">Can you hear that?</h1>
+    <div class="foot pad"><p><span data-biz>BlueLine Plumbing</span> fixes drips, drains and floods in <span data-city>Austin</span>, day or night.</p><div><button class="stop" type="button" id="stop-b">Turn it off</button><a class="go" href="tel:+15125550142">Call a plumber</a></div></div>
+  </section>
+  <section class="pool" aria-labelledby="pool-h">
+    <svg class="rings" viewBox="0 0 460 64" aria-hidden="true"><ellipse cx="230" cy="30" rx="226" ry="28"/><ellipse cx="230" cy="30" rx="226" ry="28"/></svg>
+    <div class="bar pad nums"><span id="meter"><b>0 drops</b> since you opened this page.</span><span id="meter-2"></span></div>
+    <div class="big pad"><h2 id="pool-h">One drip a second is 3,000 gallons a year.</h2><p class="lead">You pay for every one of them. The part that stops it costs about a dollar, and having us fit it is $95. If it turns out you can do it yourself, we’ll tell you how on the phone.</p></div>
+  </section>
+  <svg class="drip" id="drip" viewBox="0 0 22 30" aria-hidden="true"><path d="M11 1.5c4 7.500 9 11.500 9 17.500a9 9 0 0 1-18 0c0-6 5-10 9-17.500z"/><path class="s" d="M6 19a5 5 0 0 0 4 5"/></svg>
+</div>
+
+<section class="first" id="shutoff" aria-labelledby="first-h">
+  <div class="pic"><img src="img/valve-1300.webp" srcset="img/valve-700.webp 700w,img/valve-1300.webp 1300w" sizes="(max-width:899px) 100vw, 41vw" width="1300" height="1625" alt="An orange valve wheel on a blue water pipe" loading="lazy" decoding="async"></div>
+  <div class="txt">
+    <h2 id="first-h">Water on the floor? Find this and turn it right.</h2>
+    <p class="lead" style="margin-top:24px">Clockwise, until it stops. Then call us, and mop.</p>
+    <dl>
+      <div><dt>House with a basement</dt><dd>On the front wall, about knee high, where the pipe comes in.</dd></div>
+      <div><dt>House on a slab</dt><dd>In the garage or next to the water heater. Sometimes behind a small white panel.</dd></div>
+      <div><dt>Apartment</dt><dd>Under the kitchen sink, or on the wall behind the toilet.</dd></div>
+      <div><dt>Can’t find it</dt><dd>There’s one at the meter by the curb. Call <a class="nums" href="tel:+15125550142" data-phone>(512) 555-0142</a> and we’ll talk you through it.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="pipes pad" id="pipes" aria-labelledby="pipes-h">
+  <div class="top"><h2 id="pipes-h">Which stop is yours?</h2><p class="lead">The pipes in a normal house, and what the usual trouble costs at each one.</p></div>
+  <div class="map" id="map" role="group" aria-label="Pick the part of the house">
+    <svg class="h" viewBox="0 0 1400 450" aria-hidden="true"><path stroke="var(--blue)" d="M8 110H1320"/><path stroke="var(--red)" d="M520 200H1130"/><path stroke="#8d95a8" d="M1130 290H230L150 370H8"/><text x="1160" y="207" fill="var(--red)">Hot</text><text x="1160" y="297" fill="var(--ink-2)">Drain</text><text x="1160" y="146" fill="var(--blue)">Cold</text></svg>
+    <svg class="v" viewBox="0 0 92 560" aria-hidden="true"><path style="stroke-width:9" stroke="var(--blue)" d="M14 5V455"/><path style="stroke-width:9" stroke="var(--red)" d="M46 175V385"/><path style="stroke-width:9" stroke="#8d95a8" d="M78 105V525"/></svg>
+      <button type="button" data-s="shutoff" aria-controls="stop" style="--x:7.86%;--a:110;--b:110;--i:0;--l:14px;--w:0px"><span class="nm">Main shutoff</span><i></i></button>
+      <button type="button" data-s="toilet" aria-controls="stop" style="--x:22.86%;--a:110;--b:290;--i:1;--l:14px;--w:64px"><span class="nm">Toilet</span><i></i></button>
+      <button type="button" data-s="heater" aria-controls="stop" style="--x:37.14%;--a:110;--b:200;--i:2;--l:14px;--w:32px"><span class="nm">Water heater</span><i></i></button>
+      <button type="button" data-s="shower" aria-controls="stop" style="--x:52.14%;--a:110;--b:290;--i:3;--l:14px;--w:64px"><span class="nm">Shower</span><i></i></button>
+      <button type="button" data-s="kitchen" aria-controls="stop" style="--x:66.43%;--a:110;--b:290;--i:4;--l:14px;--w:64px"><span class="nm">Kitchen sink</span><i></i></button>
+      <button type="button" data-s="laundry" aria-controls="stop" style="--x:80.71%;--a:110;--b:290;--i:5;--l:14px;--w:64px"><span class="nm">Laundry</span><i></i></button>
+      <button type="button" data-s="outside" aria-controls="stop" style="--x:94.29%;--a:110;--b:110;--i:6;--l:14px;--w:0px"><span class="nm">Outside tap</span><i></i></button>
+      <button type="button" data-s="sewer" aria-controls="stop" style="--x:7.86%;--a:370;--b:370;--i:7;--l:78px;--w:0px"><span class="nm">Sewer line</span><i></i></button>
+  </div>
+  <div class="info" id="stop" role="status"><h3 id="s-h"></h3><p id="s-p"></p><b class="nums" id="s-c"></b></div>
+</section>
+
+<section class="flat pad" id="night" aria-labelledby="night-h">
+  <h2 id="night-h">What we charge to come out, hour by hour</h2>
+  <div class="bars" id="bars" role="img" aria-label="Twenty-four bars, one for each hour of the day, all the same height: $89"></div>
+  <div class="ax" aria-hidden="true"><span>Midnight</span><span>6am</span><span>Noon</span><span>6pm</span><span>Midnight</span></div>
+  <p class="lead">$89 at 2am, on Sunday and on Thanksgiving. It comes off the bill if we do the job, and you hear the full price before we start.</p>
+</section>
+
+<section class="bath" id="hot" aria-labelledby="hot-h">
+  <div class="pic"><picture><source media="(max-width:899px)" srcset="img/bath-tall-560.webp 560w,img/bath-tall-1040.webp 1040w" sizes="100vw"><img src="img/bath-1900.webp" srcset="img/bath-1200.webp 1200w,img/bath-1900.webp 1900w,img/bath-2900.webp 2900w" sizes="100vw" width="1900" height="1056" alt="A bearded man grinning in a white clawfoot bathtub, one arm hanging over the side" loading="lazy" decoding="async"></picture></div>
+  <h2 id="hot-h">Somebody used all the hot water.</h2>
+  <div class="tanks pad">
+    <div><h3>40 gallons</h3><p>Two showers. The third person gets a surprise.</p><b class="nums">$1,650 fitted</b></div>
+    <div><h3>50 gallons</h3><p>Three showers and the dishwasher, if nobody sings.</p><b class="nums">$1,890 fitted</b></div>
+    <div><h3>No tank at all</h3><p>Heats it as it runs, so it doesn’t run out. Hangs on the wall and gives you a closet back.</p><b class="nums">$3,900 fitted</b></div>
+  </div>
+</section>
+
+<section class="found pad" aria-label="Things we have found in drains">
+  <p class="l">Found in drains this year: fourteen spoons, four Lego men, half a phone, <span class="ring">one wedding ring (returned)</span>, somebody’s retainer, and a goldfish that had already been said goodbye to.</p>
+  <p class="lead">Dropped something? Stop the water, don’t touch the disposal, and call. It’s usually sitting in the bend.</p>
+</section>
+
+<section class="man" aria-label="Who comes to the house">
+  <div class="pic"><img src="img/floor-1600.webp" srcset="img/floor-900.webp 900w,img/floor-1600.webp 1600w,img/floor-2400.webp 2400w" sizes="100vw" width="1600" height="1067" alt="A plumber with white hair kneeling on a bathroom floor, checking around the base of the toilet with a moisture meter" loading="lazy" decoding="async"></div>
+  <div class="txt pad">
+    <div><blockquote>“He found it in four minutes and spent ten showing me how to shut it off myself.”</blockquote><p>Paul, <span data-city>Austin</span>. A sample review.</p></div>
+    <ul><li>A licensed plumber every time, never a trainee alone.</li><li>We measure for damp before we open a wall.</li><li>Two years on the work, in writing.</li><li>The floor is left drier than we found it.</li></ul>
+  </div>
+</section>
+
+<section class="book" id="book" aria-labelledby="book-h"><div class="in pad">
+  <div><h2 id="book-h">Go back to sleep</h2><p class="lead">Leave a number and a plumber rings back within ten minutes. If it can’t wait ten minutes:</p><a class="call nums" href="tel:+15125550142" data-phone>(512) 555-0142</a></div>
+  <div>
+    <form id="form" action="https://api.web3forms.com/submit" method="post" novalidate>
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="New request from the website">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <div><label class="f"><span>Your name</span><input id="f-name" name="name" autocomplete="name" required data-msg="Please add your name." aria-describedby="f-name-err"></label><p class="err" id="f-name-err"></p></div>
+      <div><label class="f"><span>Phone</span><input id="f-phone" name="phone" type="tel" autocomplete="tel" required data-msg="Please add a number we can call." aria-describedby="f-phone-err"></label><p class="err" id="f-phone-err"></p></div>
+      <label class="f"><span>Where is it?</span><select id="f-what" name="what"></select></label>
+      <label class="f"><span>How bad?</span><select name="when"><option>It’s dripping</option><option>It’s running</option><option>It’s on the floor</option><option>Just a price, please</option></select></label>
+      <p class="err wide" id="form-err" role="alert"></p>
+      <button class="go wide" type="submit">Call me back</button>
+    </form>
+    <div class="thanks" id="thanks" hidden tabindex="-1" role="status"><h3 id="thanks-h">Thank you.</h3><p>We have your message and will call you back.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="ftr"><div class="pad">
+  <p><b data-biz>BlueLine Plumbing</b><br>Plumbing and drains in <span data-city>Austin</span></p>
+  <p>© 2026 BlueLine Plumbing. Your license number and address go here.</p>
+</div></footer>
+
+<div class="bar-m" id="bar"><a href="tel:+15125550142">Call now</a><a href="#book">Call me back</a></div>
+
+<script>
+(function () {
+  // Your business: change it here (and in the page text, see README.txt).
+  var D = { biz: "BlueLine Plumbing", city: "Austin", phone: "(512) 555-0142", label: "Plumber", tagline: "plumber" };
+  function clean(v, max) { return v ? String(v).replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max) : ""; }
+  function $(id) { return document.getElementById(id); }
+  function all(s, f) { Array.prototype.forEach.call(document.querySelectorAll(s), f); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var biz = D.biz, city = D.city, phone = D.phone;
+  var bare = phone.replace(/\D/g, "");
+  if (bare.length === 11 && bare.charAt(0) === "1") bare = bare.slice(1);
+  if (bare.length === 10) phone = "(" + bare.slice(0, 3) + ") " + bare.slice(3, 6) + "-" + bare.slice(6);
+  var tel = bare.length === 10 ? "+1" + bare : phone.replace(/[^\d+]/g, "");
+  [["biz", biz], ["city", city], ["phone", phone]].forEach(function (p) { all("[data-" + p[0] + "]", function (e) { e.textContent = p[1]; }); });
+  all('a[href^="tel:"]', function (a) { a.setAttribute("href", "tel:" + tel); a.setAttribute("aria-label", a.textContent.trim() + (a.hasAttribute("data-phone") ? ", call " : ", ") + biz + (a.hasAttribute("data-phone") ? "" : " at " + phone)); });
+  document.title = biz + " | " + D.label + " in " + city;
+  document.querySelector('meta[name="description"]').setAttribute("content", biz + ": " + D.tagline + " in " + city + ".");
+
+
+  // the tap: drops until it's shut. The picture is cropped to fit, so the drop's path is measured.
+  var tap = $("tap"), scene = $("scene"), drops = 0, off = false, t0 = 0;
+  function place() {
+    var a = tap.getBoundingClientRect(), s = scene.getBoundingClientRect(), h = $("top").getBoundingClientRect();
+    var y = s.top - a.top + s.height * .689;
+    tap.style.setProperty("--dx", (s.left - a.left + s.width * .3377) + "px");
+    tap.style.setProperty("--dy", y + "px");
+    tap.style.setProperty("--fall", Math.max(20, h.bottom - a.top - y + 8) + "px");
+  }
+  place(); window.addEventListener("resize", place); window.addEventListener("load", place);
+  function meter() {
+    var m = $("meter"), b = el("b", "", drops + (drops === 1 ? " drop" : " drops"));
+    m.textContent = off ? " and not one more." : " since you opened this page."; m.insertBefore(b, m.firstChild);
+    $("meter-2").textContent = off ? "That was the easy part." : "A real one doesn’t stop when you scroll.";
+  }
+  meter();
+  setInterval(function () { if (!off && !document.hidden) { drops++; meter(); } }, 1700);
+  function turn() {
+    off = !off; tap.classList.toggle("off", off);
+    $("hero-h").textContent = off ? "Hear that? Nothing." : "Can you hear that?";
+    $("stop-b").textContent = off ? "Turn it on again" : "Turn it off"; meter();
+  }
+  $("turn").addEventListener("click", turn); $("stop-b").addEventListener("click", turn);
+
+  // the map
+  var STOP = {
+    shutoff: ["Won’t turn, or weeps when it does", "$185", "Old ones seize up. Have it changed before the day you need it. Forty-five minutes with the water off."],
+    toilet: ["Runs all night", "$120", "Nearly always a worn rubber flapper. If the base rocks or the floor feels soft, tell us that first."],
+    heater: ["No hot water, or not much", "$160", "Usually the thermostat, the element or years of sediment. We test it before anyone talks about a new one."],
+    shower: ["Won’t go hot, or won’t stop", "$210", "A worn cartridge inside the wall valve. It comes out from the front, so no tiles are harmed."],
+    kitchen: ["Slow, smelly or gurgling", "$165", "We run a cable through it, then a camera, so you can see it’s clear. If it gurgles when the washer empties, it’s the sewer line."],
+    laundry: ["Bangs when the washer stops", "$140", "That’s the water hitting a closed valve. Two small shock absorbers and it’s quiet."],
+    outside: ["Drips in the yard", "$190", "Often split by a freeze, and the split is inside the wall. We fit a frost-free one and check behind it."],
+    sewer: ["Everything backs up at once", "$325", "Roots, most of the time. Camera first, then we clear it. Digging is the last idea, not the first."]
+  };
+  var stops = document.querySelectorAll("#map button"), what = $("f-what");
+  Array.prototype.forEach.call(stops, function (b) {
+    var o = el("option", "", b.firstChild.textContent); o.value = b.getAttribute("data-s"); what.appendChild(o);
+    b.addEventListener("click", function () { go(b.getAttribute("data-s")); });
+  });
+  what.appendChild(el("option", "", "Somewhere else"));
+  function go(k) {
+    Array.prototype.forEach.call(stops, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-s") === k ? "true" : "false"); });
+    $("s-h").textContent = STOP[k][0]; $("s-c").textContent = STOP[k][1]; $("s-p").textContent = STOP[k][2]; what.value = k;
+  }
+  go("kitchen");
+
+  // twenty-four identical bars
+  var hour = new Date().getHours();
+  for (var i = 0; i < 24; i++) $("bars").appendChild(el("i", i === hour ? "now" + (i < 2 ? " lft" : i > 21 ? " rgt" : "") : ""));
+
+  // form: checked here, then sent to your email through Web3Forms
+  var form = $("form"), thanks = $("thanks");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var first = null;
+    [$("f-name"), $("f-phone")].forEach(function (f) {
+      var bad = f.type === "tel" ? f.value.replace(/\D/g, "").length < 7 : !f.value.trim();
+      f.setAttribute("aria-invalid", bad ? "true" : "false");
+      $(f.id + "-err").textContent = bad ? f.getAttribute("data-msg") : "";
+      if (bad && !first) first = f;
+    });
+    if (first) { first.focus(); return; }
+    var btn = form.querySelector("[type=submit]"), oops = $("form-err"), label = btn.textContent;
+    oops.textContent = ""; btn.disabled = true; btn.textContent = "Sending";
+    fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.success) throw d;
+        $("thanks-h").textContent = "Thank you, " + clean(form.elements.name.value, 40).split(" ")[0] + ".";
+        form.hidden = true; thanks.hidden = false; thanks.focus();
+      })
+      .catch(function () { oops.textContent = "That didn’t send. Please try again, or call " + phone + "."; })
+      .then(function () { btn.disabled = false; btn.textContent = label; });
+  });
+
+  // phones: call bar after the first screen, not over the form
+  if ("IntersectionObserver" in window) {
+    var past = false, atForm = false, upd = function () { $("bar").classList.toggle("show", past && !atForm); };
+    new IntersectionObserver(function (es) { es.forEach(function (x) { past = !x.isIntersecting; }); upd(); }).observe($("top"));
+    new IntersectionObserver(function (es) { es.forEach(function (x) { atForm = x.isIntersecting; }); upd(); }, { rootMargin: "0px 0px -30% 0px" }).observe($("book"));
+  }
+})();
+</script>
+<script>
+// Slide and scroll moves, run by scroll.js. Everything falls like water: words drop in, pipes fill, pictures rise.
+var MOVE = { ease: "cubic-bezier(.3,1.3,.5,1)", ms: 700, moves: [
+  ["#pool-h,#first-h,#pipes-h,#night-h,#hot-h,#book-h,.man blockquote", "words drop", { gap: 55, by: 45 }],
+  [".first .pic", "wipeup", { ms: 1300, ease: "cubic-bezier(.65,0,.35,1)" }],
+  [".first dl > div", "drop", { gap: 110, by: 50 }],
+  [".map path", "draw", { ms: 1300, gap: 150 }],
+  [".map text", "fade", { delay: 1000 }],
+  [".map button", "pop", { gap: 110, delay: 200 }],
+  [".bars i", "grow", { gap: 42, ms: 650 }],
+  [".bath .pic img", "drift"],
+  [".tanks > div", "drop", { gap: 140 }],
+  [".found .l", "words up", { gap: 28, by: 40 }],
+  [".man .pic", "wipeup", { ms: 1300, ease: "cubic-bezier(.65,0,.35,1)" }],
+  [".man li", "right", { gap: 100 }],
+  ["#form > *", "up", { gap: 70, by: 50 }]
+] };
+</script>
+<script src="scroll.js" defer></script>
+<script src="/preview.js" defer></script><script src="/count.js" defer></script></body>
+</html>

@@ -26,6 +26,18 @@ Guests tap a dish and a real plate of it lands on a red tablecloth, with the cos
 
 [Live preview](https://pagecrate-templates.github.io/restaurant-table-planner/) · [Get it on Gumroad, $29](https://sathvik646.gumroad.com/l/restaurant-table-planner)
 
+## Local business templates
+
+- [Roofing website template](https://pagecrate-templates.github.io/roofing-website/): Thirteen pages. A full estimate priced line by line, a cost calculator and a storm damage page.
+- [HVAC website template](https://pagecrate-templates.github.io/hvac-website/): A too hot or too cold switch, a repair or replace calculator, and what usually breaks.
+- [Plumber website template](https://pagecrate-templates.github.io/plumber-website/): The tap on the first screen drips and counts. A map of the pipes gives a price for each stop.
+- [Remodeling contractor website template](https://pagecrate-templates.github.io/remodeling-contractor-website/): A wall comes out of the kitchen on the first screen. Visitors pick their problem on a floor plan.
+- [Cleaning business website template](https://pagecrate-templates.github.io/cleaning-business-website/): The cleaners are a band, the rooms are the set list, and the price adds itself up.
+- [Dental website template](https://pagecrate-templates.github.io/dental-website/): It starts with how long it's been. People point at the tooth that hurts and see plain prices.
+- [Med spa website template](https://pagecrate-templates.github.io/med-spa-website/): Sixteen pages. Six treatments, a price list, results, a treatment planner and booking.
+- [Chiropractor website template](https://pagecrate-templates.github.io/chiropractor-website/): A skeleton shows a stretch for wherever it hurts, and six visits stack up into a spine.
+- [Free hair salon website template](https://pagecrate-templates.github.io/hair-salon-website/): Slide the scissors along a real braid and cut it. The page tells you the price.
+
 ## Free tools
 
 - [3D coffee drum in three.js](https://pagecrate-templates.github.io/free-3d-coffee-drum/): drag to roast 560 beans, then take the code.

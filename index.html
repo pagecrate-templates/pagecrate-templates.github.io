@@ -8,26 +8,47 @@
 @font-face{font-family:Familjen;font-weight:400 700;src:url(/fonts/familjen-grotesk.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#223B2D;font:400 19px/1.5 Familjen,sans-serif}
 header,main,footer{padding-inline:clamp(20px,5vw,80px)}
-header{background:#F0C64A;padding-block:28px clamp(40px,6vw,84px)}header p{margin:0;max-width:34em;font-size:21px}
-.name{font-weight:700;margin-bottom:clamp(40px,7vw,96px)!important}
-h1{font-size:clamp(40px,7vw,104px);line-height:.98;letter-spacing:-.035em;margin:0 0 24px;max-width:12em;text-wrap:balance}
-ul{list-style:none;margin:0;padding:clamp(40px,6vw,88px) 0;display:grid;gap:clamp(48px,7vw,104px)}
-li{display:grid;grid-template-columns:8fr 4fr;gap:clamp(20px,3vw,48px);align-items:end}
+header{background:#F0C64A;padding-block:24px clamp(24px,3vw,44px)}header p{margin:0;max-width:34em;font-size:21px}
+.name{font-weight:700;margin-bottom:clamp(28px,4vw,56px)!important}
+h1{font-size:clamp(40px,6vw,88px);line-height:.98;letter-spacing:-.035em;margin:0 0 24px;max-width:12em;text-wrap:balance}
+nav{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:22px}nav a{font-weight:700;padding:9px 0;text-underline-offset:5px;text-decoration-thickness:2px}
+section{padding-top:clamp(40px,5vw,76px)}section>h2{font-size:clamp(32px,4.2vw,60px);line-height:1.02;letter-spacing:-.03em}section>p{margin:0;max-width:36em}
+ul{list-style:none;margin:0;padding:clamp(24px,3vw,44px) 0 0;display:grid;gap:clamp(48px,7vw,104px)}
+.small{grid-template-columns:repeat(4,1fr);gap:36px clamp(16px,2vw,32px)}.nine{grid-template-columns:repeat(2,1fr);gap:clamp(40px,4.5vw,72px) clamp(20px,3vw,48px)}
+h3{font-size:23px;line-height:1.15;letter-spacing:-.01em;margin:14px 0 4px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.nine h3{font-size:clamp(25px,2.2vw,32px)}.small .shot,.nine .shot{aspect-ratio:16/9;overflow:hidden}.small img,.nine img{height:100%;object-fit:cover}
+.small .go,.nine .go{margin-top:2px!important}
+.big li{display:grid;grid-template-columns:8fr 4fr;gap:clamp(20px,3vw,48px);align-items:end}
 .shot{display:block;border:1px solid #C9D2CC}img{display:block;width:100%;height:auto}
 h2{font-size:clamp(28px,2.8vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px}li p{margin:0}
 .go{display:grid;justify-items:start;margin-top:14px!important}a{color:inherit}.go a{font-weight:700;padding:9px 0;text-underline-offset:5px;text-decoration-thickness:2px}
 a:hover{text-decoration-thickness:4px}:focus-visible{outline:3px solid #223B2D;outline-offset:4px}
-footer{border-top:1px solid #C9D2CC;padding-block:28px 48px}footer p{margin:0}
-@media(max-width:800px){li{grid-template-columns:1fr}}
+footer{border-top:1px solid #C9D2CC;margin-top:clamp(48px,6vw,96px);padding-block:28px 48px}footer p{margin:0}
+@media(max-width:1000px){.small{grid-template-columns:repeat(2,1fr)}}@media(max-width:800px){.big li,.nine{grid-template-columns:1fr}}@media(max-width:420px){.small h3{font-size:20px}.small{font-size:17px}}
 </style></head><body>
-<header><p class="name">Pagecrate</p><h1>Website templates you can try first</h1><p>Each one is a finished page of plain HTML. Open it, click around, then download the files and host them free.</p></header>
-<main><ul>
+<header><p class="name">Pagecrate</p><h1>Website templates you can try first</h1><p>Open one, click around, then download the plain HTML files and host them free. No monthly fee.</p><nav aria-label="On this page"><a href="#free">Free ones</a><a href="#3d">3D and animated</a><a href="#local">Local business, $29</a></nav></header>
+<main><section id="free"><h2>Free to take</h2><ul class="small">
+<li><a class="shot" href="/hair-salon-website/"><img src="/hair-salon-website/cover.jpg" width="1280" height="720" alt="Hair salon website" loading="lazy"></a><h3><a href="/hair-salon-website/">Hair salon website</a></h3><p>Slide the scissors along a braid and cut it.</p><p class="go"><a href="https://sathvik646.gumroad.com/l/lrsvzg">Take it, free</a></p></li>
+<li><a class="shot" href="/free-3d-coffee-drum/"><img src="/free-3d-coffee-drum/cover.jpg" width="1280" height="720" alt="3D coffee drum" loading="lazy"></a><h3><a href="/free-3d-coffee-drum/">3D coffee drum</a></h3><p>560 beans to drag and roast, in three.js.</p><p class="go"><a href="https://sathvik646.gumroad.com/l/3d-coffee-drum">Take the code, free</a></p></li>
+<li><a class="shot" href="/coffee-bag-mockup/"><img src="/coffee-bag-mockup/cover.jpg" width="1280" height="720" alt="Coffee bag mockup maker" loading="lazy"></a><h3><a href="/coffee-bag-mockup/">Coffee bag mockup maker</a></h3><p>Put your label on a 3D bag and save the picture.</p><p class="go"><a href="/coffee-bag-mockup/">Open the tool</a></p></li>
+<li><a class="shot" href="/restaurant-seating-planner/"><img src="/restaurant-seating-planner/cover.jpg" width="1280" height="720" alt="Restaurant seating planner" loading="lazy"></a><h3><a href="/restaurant-seating-planner/">Restaurant seating planner</a></h3><p>Drag tables into your room and count the seats.</p><p class="go"><a href="/restaurant-seating-planner/">Open the tool</a></p></li>
+</ul></section>
+<section id="3d"><h2>3D and animated</h2><ul class="big">
 <li><a class="shot" href="/3d-home-builder/"><img src="/3d-home-builder/cover.jpg" width="1280" height="720" alt="First screen of the 3d home builder template"></a>
 <div><h2><a href="/home-builder-website-template/">3D home builder</a></h2><p>A house goes up as visitors scroll, from empty lot to keys. Then they pick the size and siding and see a price range.</p><p class="go"><a href="/3d-home-builder/">Open the live preview</a><a href="https://sathvik646.gumroad.com/l/3d-home-builder">Get it, $49</a></p></div></li>
 <li><a class="shot" href="/3d-coffee-roaster/"><img src="/3d-coffee-roaster/cover.jpg" width="1280" height="720" alt="First screen of the 3d coffee roaster template" loading="lazy"></a>
 <div><h2><a href="/coffee-roaster-website-template/">3D coffee roaster</a></h2><p>Visitors drag the roast clock, watch the beans darken and order a bag stopped at their minute.</p><p class="go"><a href="/3d-coffee-roaster/">Open the live preview</a><a href="https://sathvik646.gumroad.com/l/3d-coffee-roaster">Get it, $29 until Sunday</a></p></div></li>
 <li><a class="shot" href="/restaurant-table-planner/"><img src="/restaurant-table-planner/cover.jpg" width="1280" height="720" alt="First screen of the restaurant template" loading="lazy"></a>
 <div><h2><a href="/restaurant-website-template/">Restaurant</a></h2><p>Guests tap a dish and a plate of it lands on their table. They see the cost each, then send it with their booking.</p><p class="go"><a href="/restaurant-table-planner/">Open the live preview</a><a href="https://sathvik646.gumroad.com/l/restaurant-table-planner">Get it, $29</a></p></div></li>
-</ul></main>
-<footer><p>Free code: a <a href="/free-3d-coffee-drum/">3D coffee drum in three.js</a> that visitors drag to roast.</p><p style="margin-top:10px">Free template: a <a href="/hair-salon-website/">hair salon website</a> where you cut the braid yourself.</p><p style="margin-top:10px">Free tools: the <a href="/coffee-bag-mockup/">3D coffee bag mockup maker</a> puts your label on a bag, and the <a href="/restaurant-seating-planner/">restaurant seating planner</a> counts how many seats fit your room.</p><p style="margin-top:10px">All templates are sold <a href="https://sathvik646.gumroad.com">on Gumroad</a>.</p></footer>
-</body></html>
+</ul></section>
+<section id="local"><h2>For local businesses, $29 each</h2><p>Eight trades, each designed from scratch. Or <a href="https://sathvik646.gumroad.com/l/lupae">take all of them for $79</a>.</p><ul class="nine">
+<li><a class="shot" href="/roofing-website/"><img src="/roofing-website/cover.jpg" width="1280" height="720" alt="Roofing" loading="lazy"></a><h3><a href="/roofing-website/">Roofing</a></h3><p>Thirteen pages. A full estimate priced line by line, a cost calculator and a storm damage page.</p><p class="go"><a href="https://sathvik646.gumroad.com/l/nmuwp">Get it, $29</a></p></li>
+<li><a class="shot" href="/hvac-website/"><img src="/hvac-website/cover.jpg" width="1280" height="720" alt="Heating and air" loading="lazy"></a><h3><a href="/hvac-website/">Heating and air</a></h3><p>A too hot or too cold switch, a repair or replace calculator, and what usually breaks.</p><p class="go"><a href="https://sathvik646.gumroad.com/l/ojwdo">Get it, $29</a></p></li>
+<li><a class="shot" href="/plumber-website/"><img src="/plumber-website/cover.jpg" width="1280" height="720" alt="Plumbing" loading="lazy"></a><h3><a href="/plumber-website/">Plumbing</a></h3><p>The tap on the first screen drips and counts. A map of the pipes gives a price for each stop.</p><p class="go"><a href="https://sathvik646.gumroad.com/l/icmbu">Get it, $29</a></p></li>
+<li><a class="shot" href="/remodeling-contractor-website/"><img src="/remodeling-contractor-website/cover.jpg" width="1280" height="720" alt="Remodeling" loading="lazy"></a><h3><a href="/remodeling-contractor-website/">Remodeling</a></h3><p>A wall comes out of the kitchen on the first screen. Visitors pick their problem on a floor plan.</p><p class="go"><a href="https://sathvik646.gumroad.com/l/bmgxu">Get it, $29</a></p></li>
+<li><a class="shot" href="/cleaning-business-website/"><img src="/cleaning-business-website/cover.jpg" width="1280" height="720" alt="House cleaning" loading="lazy"></a><h3><a href="/cleaning-business-website/">House cleaning</a></h3><p>The cleaners are a band, the rooms are the set list, and the price adds itself up.</p><p class="go"><a href="https://sathvik646.gumroad.com/l/oqscoy">Get it, $29</a></p></li>
+<li><a class="shot" href="/dental-website/"><img src="/dental-website/cover.jpg" width="1280" height="720" alt="Dental practice" loading="lazy"></a><h3><a href="/dental-website/">Dental practice</a></h3><p>It starts with how long it&#x27;s been. People point at the tooth that hurts and see plain prices.</p><p class="go"><a href="https://sathvik646.gumroad.com/l/xcvdr">Get it, $29</a></p></li>
+<li><a class="shot" href="/med-spa-website/"><img src="/med-spa-website/cover.jpg" width="1280" height="720" alt="Med spa" loading="lazy"></a><h3><a href="/med-spa-website/">Med spa</a></h3><p>Sixteen pages. Six treatments, a price list, results, a treatment planner and booking.</p><p class="go"><a href="https://sathvik646.gumroad.com/l/bdqic">Get it, $29</a></p></li>
+<li><a class="shot" href="/chiropractor-website/"><img src="/chiropractor-website/cover.jpg" width="1280" height="720" alt="Chiropractic clinic" loading="lazy"></a><h3><a href="/chiropractor-website/">Chiropractic clinic</a></h3><p>A skeleton shows a stretch for wherever it hurts, and six visits stack up into a spine.</p><p class="go"><a href="https://sathvik646.gumroad.com/l/iqybwm">Get it, $29</a></p></li>
+</ul></section></main>
+<footer><p>Making labels in Photoshop or Canva? <a href="https://sathvik646.gumroad.com/l/blank-coffee-bags">15 blank coffee bags as PNGs</a> are free too.</p><p style="margin-top:10px">Everything is on <a href="https://sathvik646.gumroad.com">the Gumroad store</a>. This site counts visits as totals only, without cookies.</p></footer>
+<script src="/count.js" defer></script></body></html>
