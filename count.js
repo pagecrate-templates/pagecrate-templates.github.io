@@ -1,4 +1,4 @@
-/* Counts page visits, where they came from, and store clicks. Totals only: no cookies, nothing about the visitor is stored. */
+/* Counts page visits, where they came from, and store clicks and saves in the free tools. Totals only: no cookies, nothing about the visitor is stored. */
 (() => {
   if (location.hostname !== 'pagecrate-templates.github.io' || navigator.webdriver) return;
   try { if (location.hash === '#me') localStorage.setItem('pc-me', '1'); if (localStorage.getItem('pc-me')) return; } catch (e) {}
@@ -11,5 +11,5 @@
   }
   hit('page-' + page);
   if (from) hit('from-' + from);
-  addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href*="gumroad.com"]'); if (a) hit('store-' + page); }, true);
+  addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href*="gumroad.com"]'); if (a) hit('store-' + page); const s = e.target.closest && e.target.closest('#save,#print,#pdf,#png'); if (s) hit('did-' + s.id + '-' + page); }, true);
 })();
