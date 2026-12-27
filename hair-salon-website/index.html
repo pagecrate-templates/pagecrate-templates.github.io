@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free hair salon website template, live preview</title>
+<meta name="description" content="A free one-page hair salon website template. Drag the scissors along a braid and cut it. HTML, CSS and JavaScript.">
+<link rel="canonical" href="https://pagecrate-templates.github.io/hair-salon-website/">
+<meta property="og:image" content="https://pagecrate-templates.github.io/hair-salon-website/cover.jpg">
+<meta name="theme-color" content="#d3e05a">
+<meta property="og:title" content="Sunday Hair">
+<meta property="og:description" content="How much are we taking off?">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d3e05a'/%3E%3Cpath d='M9 4c14 5 0 11 7 13s7 6 6 11M23 4C9 9 23 15 16 17s-7 6-6 11' fill='none' stroke='%232a190f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Anybody;src:url(fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Golos;src:url(fonts/golos.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{
+  --hair:#2a190f; --hair-2:#5d4636; --lime:#d3e05a; --white:#fff;
+  --pad:clamp(20px,3.4vw,72px); --gap:clamp(84px,10vw,170px);
+  --big:Anybody,"Arial Black",sans-serif; --sans:Golos,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --in:cubic-bezier(.22,1,.36,1); --move:cubic-bezier(.65,0,.35,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--hair);font:400 18px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ol,ul,dl,dd,figure,blockquote{margin:0;padding:0}
+ol,ul{list-style:none}
+h1,h2,h3,.word{font-family:var(--big);font-weight:800;font-stretch:88%;letter-spacing:-.035em;line-height:.93;text-wrap:balance}
+h2{font-size:clamp(44px,7vw,132px)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:var(--hair);color:var(--lime)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.pad{padding-inline:var(--pad)}
+.nums{font-variant-numeric:tabular-nums lining-nums}
+.lead{font-size:clamp(19px,1.45vw,25px);line-height:1.42;max-width:36ch}
+.skip{position:fixed;left:12px;top:-70px;z-index:100;background:var(--hair);color:#fff;padding:12px 16px}
+.skip:focus{top:12px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border:0;border-radius:0;background:var(--hair);color:#fff;font-weight:600;font-size:19px;text-decoration:none;transition:background-color .15s,color .15s}
+.go:hover{background:#fff;color:var(--hair)}
+.under{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}
+
+
+/* the cut */
+.hero{position:relative;height:calc(100svh);min-height:640px;max-height:1240px;background:var(--lime);overflow:hidden;container-type:size}
+.hdr .pad{display:flex;align-items:center;gap:32px;min-height:78px}
+.brand{margin-right:auto;font-family:var(--big);font-weight:800;font-stretch:88%;font-size:25px;letter-spacing:-.03em;line-height:1;text-decoration:none}
+.hdr nav{display:flex;gap:30px}
+.hdr nav a,.hdr .tel{text-decoration:none;white-space:nowrap}
+.hdr nav a:hover,.hdr .tel:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+.hdr .tel{font-weight:600}
+.hero h1{position:absolute;z-index:1;left:var(--pad);right:var(--pad);top:88px;font-size:min(11cqw,16.4cqh);line-height:.86}
+.stage{--bw:106cqw;--cy:55.5cqh;position:absolute;inset:0;pointer-events:none}
+.stage>*{position:absolute}
+.braid{left:0;top:calc(var(--cy) - var(--bw)*.054);width:var(--bw);will-change:transform}
+.keep{clip-path:inset(-80% calc(100% - var(--x)) -80% 0)}
+.off{clip-path:inset(-80% 0 -80% var(--x));transform-origin:var(--x) 50%}
+.sc{left:var(--x);top:var(--cy);width:auto;height:66cqh;transform:translate(-46%,-19.9%)}
+.ticks{left:0;right:0;top:calc(var(--cy) - var(--bw)*.066);height:0;font-size:14px;font-weight:600}
+.ticks i{position:absolute;bottom:0;width:2px;height:9px;background:var(--hair);font-style:normal}
+.ticks i.t{height:18px}
+.ticks i span{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.drag{position:absolute;z-index:4;left:var(--rl);right:var(--rr);top:calc(var(--cy) - var(--bw)*.09);bottom:0;width:auto;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;pointer-events:auto}
+.ring{left:calc(var(--x) - 34px);top:calc(var(--cy) - 34px);width:68px;height:68px;border:3px solid var(--hair);border-radius:50%;opacity:0}
+.drag:focus-visible~.ring{opacity:1}
+.read{position:absolute;z-index:5;left:var(--pad);bottom:clamp(24px,4.4cqh,56px);width:min(31cqw,470px);pointer-events:none}
+.read>*{pointer-events:auto}
+.read output{display:block}
+.read .word{display:block;font-size:clamp(34px,3.7cqw,72px)}
+.read p{margin-top:12px;font-size:clamp(17px,1.3cqw,22px);line-height:1.4;min-height:4.2em}
+.read .do{display:flex;align-items:center;gap:24px;margin-top:18px}
+.done .drag{display:none}
+.done .off{transform:translateY(120cqh) rotate(17deg)}
+.done .ticks{opacity:0}
+@media (prefers-reduced-motion:no-preference){.done .off{transition:transform 1.15s cubic-bezier(.5,0,.85,.55)}.done .sc{animation:snip .32s var(--move)}.ticks{transition:opacity .3s}}
+@keyframes snip{45%{transform:translate(-46%,-24%) rotate(-2.5deg)}}
+
+/* sundays */
+.sun{background:var(--hair);color:var(--lime);padding-block:clamp(64px,7.4vw,128px);display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:30px clamp(36px,6vw,120px);align-items:end}
+.sun .lead{color:#fff}
+
+/* roots */
+.roots{padding-block:var(--gap) clamp(60px,6vw,100px);overflow:hidden}
+.roots .top{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:26px clamp(36px,6vw,120px);align-items:end}
+.wk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px clamp(24px,3vw,56px);align-items:center;margin-top:clamp(34px,4vw,70px)}
+.wk output{font-family:var(--big);font-weight:800;font-stretch:88%;font-size:clamp(28px,2.6vw,46px);letter-spacing:-.03em;line-height:1;min-width:8.4em}
+.wk input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(var(--hair),var(--hair)) center/100% 3px no-repeat;cursor:ew-resize;touch-action:pan-y}
+.wk input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--lime);border:3px solid var(--hair)}
+.wk input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--lime);border:3px solid var(--hair)}
+.dye li{margin-top:clamp(30px,3.4vw,58px)}
+.dye .ln{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:4px 28px;align-items:baseline}
+.dye h3{font-size:clamp(25px,2.3vw,40px)}
+.dye b{font-weight:600;font-size:clamp(19px,1.5vw,25px)}
+.dye .st{transition:background-color .2s}
+.dye .due .st{background:var(--lime);box-shadow:0 0 0 6px var(--lime);justify-self:start}
+.strand{position:relative;height:max(84px,10.7vw);margin-top:8px;overflow:hidden}
+.strand img{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none}
+.strand img+img{-webkit-mask:linear-gradient(90deg,#000 var(--r),transparent calc(var(--r) + var(--soft)));mask:linear-gradient(90deg,#000 var(--r),transparent calc(var(--r) + var(--soft)))}
+
+/* talk or not */
+.chat{background:var(--lime);padding-top:var(--gap)}
+.chat h2{max-width:12ch}
+.two{display:grid;grid-template-columns:1.25fr 1fr;margin-top:clamp(36px,4.4vw,76px)}
+.two button{position:relative;display:flex;flex-direction:column;padding:0;border:0;background:none;text-align:left;outline-offset:-6px}
+.two .pic{height:clamp(300px,46vw,820px);overflow:hidden;width:100%}
+.two img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;transition:transform .9s var(--in)}
+.two button:hover img{transform:scale(1.03)}
+.two .say{flex:1;width:100%;padding:clamp(18px,2vw,34px) var(--pad) clamp(26px,3vw,50px);background:#fff;transition:background-color .2s,color .2s}
+.two .word{display:block;font-size:clamp(32px,4.4vw,84px)}
+.two .say span+span{display:block;margin-top:10px;font-size:clamp(17px,1.35vw,22px);line-height:1.4;max-width:34ch}
+.two [aria-pressed=true] .say{background:var(--hair);color:#fff}
+.two [aria-pressed=true] .word{color:var(--lime)}
+
+/* whose chair */
+.who{padding-block:var(--gap)}
+.who .hd{margin-bottom:clamp(30px,3.4vw,60px)}
+.who li{border-top:3px solid var(--hair)}
+.who li:last-child{border-bottom:3px solid var(--hair)}
+.who h3{font-size:inherit;letter-spacing:inherit;line-height:inherit}
+.who li>h3>button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:4px 28px;align-items:baseline;width:100%;padding:clamp(16px,1.6vw,28px) var(--pad);border:0;background:none;text-align:left;transition:background-color .15s}
+.who li>h3>button:hover{background:var(--lime)}
+.who .word{font-size:clamp(50px,8.4vw,160px);line-height:.85}
+.who button span+span{font-family:var(--sans);font-weight:400;font-stretch:100%;letter-spacing:0;font-size:clamp(18px,1.5vw,25px);line-height:1.4}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--in)}
+.fold>div{overflow:hidden;visibility:hidden;transition:visibility 0s .6s}
+.open .fold{grid-template-rows:1fr}
+.open .fold>div{visibility:visible;transition-delay:0s}
+.fold img{height:clamp(300px,54vw,980px);object-fit:cover;object-position:50% var(--y,30%)}
+
+/* everything else */
+.rest{background:var(--hair);color:#fff;padding-block:var(--gap)}
+.rest h2{color:var(--lime)}
+.rest dl{columns:2;column-gap:clamp(36px,6vw,120px);margin-top:clamp(36px,4vw,70px);font-size:clamp(19px,1.5vw,25px)}
+.rest dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:15px 0;border-top:2px solid #ffffff59;break-inside:avoid}
+.rest dd{font-weight:600}
+.rest .sm{margin-top:28px;font-size:17px}
+
+.said{position:relative}
+.said .pic{height:clamp(520px,54vw,1040px)}
+.said img{height:100%;object-fit:cover;object-position:20% 22%}
+.said .txt{padding:clamp(40px,4.6vw,84px) var(--pad) var(--gap)}
+.said blockquote{font-family:var(--big);font-weight:800;font-stretch:88%;font-size:clamp(42px,8.1vw,156px);letter-spacing:-.04em;line-height:.89;text-wrap:balance}
+.said p{margin-top:18px;font-weight:500}
+
+.book{background:var(--lime);padding-block:var(--gap)}
+.book .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px clamp(40px,6vw,120px);align-items:start}
+.book h2{font-size:clamp(60px,9.6vw,184px);line-height:.86}
+.book h2+p{margin-top:28px}
+.book .call{display:inline-block;margin-top:10px;font-family:var(--big);font-weight:800;font-stretch:88%;font-size:clamp(30px,3.4vw,62px);letter-spacing:-.04em;line-height:1.1;text-decoration:none}
+.book .call:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em}
+.hrs{margin-top:30px;max-width:420px}
+.hrs div{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-top:2px solid var(--hair)}
+.hrs dd{font-weight:600}
+.book form{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}
+.wide{grid-column:1/-1}
+.f{display:block}
+.f>span{display:block;font-weight:600;margin-bottom:7px}
+.f input,.f select{display:block;width:100%;height:60px;padding:0 16px;border:0;border-radius:0;background:#fff;font-size:18px}
+.f select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none' stroke='%232a190f' stroke-width='2.4'%3E%3Cpath d='M1.5 1.5L8 8l6.5-6.5'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:42px;text-overflow:ellipsis}
+.err{margin-top:7px;font-size:16px;font-weight:600}
+.err:empty{display:none}
+.book [aria-invalid=true]{outline:3px solid var(--hair)}
+.book .go{min-height:64px;font-size:20px}
+.thanks h3{font-size:clamp(38px,4vw,72px);margin-bottom:14px}
+.thanks:focus{outline:0}
+
+.ftr{position:relative;overflow-x:clip;background:#fff;padding-block:clamp(120px,13vw,220px) 44px;font-size:16px}
+.fell{position:absolute;left:0;right:0;top:0;height:clamp(110px,12vw,200px);overflow:hidden;pointer-events:none}
+.fell{overflow:visible;clip-path:inset(-80px 0 0 0)}
+.fell img{position:absolute;right:-3%;top:-36px;width:auto;height:clamp(76px,9.4vw,170px);max-width:none;clip-path:polygon(55.2% -40%,55% 30%,55.5% 52%,55% 78%,55.3% 140%,100% 140%,100% -40%);transform:rotate(-5deg);transform-origin:80% 50%}
+.ftr .pad{display:grid;grid-template-columns:1.15fr 1fr;gap:24px clamp(40px,6vw,120px)}
+.ftr b{font-family:var(--big);font-weight:800;font-stretch:88%;font-size:24px;letter-spacing:-.03em}
+.bar-m{display:none}
+
+@media (max-width:1100px){.hdr nav{display:none}}
+@media (max-width:899px){
+  .hero{height:calc(100svh);min-height:600px;max-height:820px}
+  .hdr .pad{min-height:62px;gap:16px}.brand{font-size:21px}
+  .hero{--fs:min(15.6cqw,8.4cqh)}
+  .hero h1{top:60px;font-size:var(--fs);max-width:none}
+  .stage{--bw:250cqw;--cy:62.5cqh}.sc{height:56cqh}
+  .read{position:static}.read output{position:absolute;z-index:3;top:calc(74px + var(--fs)*2.62);left:var(--pad);right:var(--pad);pointer-events:none}
+  .read .word{font-size:min(8.2cqw,4.8cqh)}.read p{margin-top:6px;font-size:16px;line-height:1.35;max-width:38ch;min-height:0}
+  .read .do{display:contents}
+  .read .do .go{position:absolute;z-index:5;left:0;right:0;bottom:0;width:100%;min-height:68px;font-size:21px}
+  .read .do .under{display:none}
+  .drag{bottom:68px}
+  .sun,.roots .top,.book .in,.ftr .pad{grid-template-columns:minmax(0,1fr)}
+  .wk{grid-template-columns:minmax(0,1fr);position:sticky;top:0;z-index:3;background:#fff;padding-block:14px 8px;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad)}
+  .dye .ln{grid-template-columns:minmax(0,1fr) auto}.dye .st{grid-column:1/-1;grid-row:2;font-size:17px}
+  .two{grid-template-columns:minmax(0,1fr)}.two .pic{height:78vw}
+  .who li>h3>button{grid-template-columns:minmax(0,1fr)}
+  .fold img{height:74vw}
+  .rest dl{columns:1}
+  .said .pic{height:auto;aspect-ratio:1}.said img{object-position:26% 30%}
+  .ftr{padding-bottom:104px}.fell img{right:-30%}
+  .bar-m{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:3px solid var(--hair);padding-bottom:env(safe-area-inset-bottom);transform:translateY(105%);visibility:hidden;transition:transform .25s var(--move),visibility 0s .25s}
+  .bar-m.show{transform:none;visibility:visible;transition-delay:0s}
+  .bar-m>*{display:grid;place-items:center;min-height:56px;text-decoration:none;font-weight:600}
+  .bar-m a:last-child{background:var(--hair);color:#fff}
+}
+@media (max-width:520px){.book form{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div style="background:#181715;color:#fff;font:500 16px/1.3 system-ui,sans-serif;padding:8px 20px;display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:center;align-items:center;position:relative;z-index:1"><a href="https://sathvik646.gumroad.com/l/lrsvzg" style="color:#fff;font-weight:700;padding:8px 0;text-decoration:underline;text-underline-offset:4px">Take this template, free</a></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="hdr"><div class="pad">
+    <a class="brand" href="#top" data-biz>Sunday Hair</a>
+    <nav aria-label="Main"><a href="#color">Color</a><a href="#chair">In the chair</a><a href="#who">Who’s who</a><a href="#prices">Prices</a><a href="#book">Book</a></nav>
+    <a class="tel nums" href="tel:+15125550142" data-phone>(512) 555-0142</a>
+  </div></div>
+  <h1 id="hero-h">How much are we taking off?</h1>
+  <div class="stage" id="stage">
+    <div class="ticks" id="ticks" aria-hidden="true"></div>
+    <img class="sc" src="img/scissors-back.webp" width="768" height="924" alt="">
+    <img class="braid keep" src="img/braid-1400.webp" srcset="img/braid-1400.webp 1400w,img/braid-2600.webp 2600w" sizes="(max-width:899px) 250vw, 106vw" width="2600" height="273" alt="A long brown braid stretched across the page, with a hand holding scissors to it" fetchpriority="high">
+    <img class="braid off" src="img/braid-1400.webp" srcset="img/braid-1400.webp 1400w,img/braid-2600.webp 2600w" sizes="(max-width:899px) 250vw, 106vw" width="2600" height="273" alt="">
+    <img class="sc" src="img/scissors-front.webp" width="768" height="924" alt="">
+    <input class="drag" id="inches" type="range" dir="rtl" min="1" max="14" step="0.25" value="4" aria-label="Inches to take off">
+    <i class="ring" aria-hidden="true"></i>
+  </div>
+  <div class="read">
+    <output for="inches" id="cut"><span class="word" id="cut-n">4 inches</span><p id="cut-p">A proper cut. Somebody will say something. $74, and about an hour.</p></output>
+    <div class="do"><button class="go" type="button" id="snip">Cut it</button><a class="under" href="#book">Book a chair</a></div>
+  </div>
+</section>
+
+<section class="sun pad" aria-labelledby="sun-h">
+  <h2 id="sun-h">Open Sundays, when you finally have time</h2>
+  <p class="lead"><span data-biz>Sunday Hair</span> is four chairs and one kettle in <span data-city>Austin</span>. Your first visit runs ten minutes longer, because we’d like to see your hair dry before we get it wet.</p>
+</section>
+
+<section class="roots" id="color" aria-labelledby="color-h">
+  <div class="pad">
+    <div class="top"><h2 id="color-h">How soon will we see you again?</h2><p class="lead">Hair grows about half an inch a month. Slide the weeks along and watch your own color come back.</p></div>
+    <div class="wk"><output for="weeks" id="wk-o" class="nums">8 weeks later</output><input id="weeks" type="range" min="0" max="20" step="1" value="8" aria-label="Weeks since your color"></div>
+  </div>
+  <ul class="dye" id="dye">
+    <li data-due="5"><div class="ln pad"><h3>All-over color</h3><span class="st"></span><b class="nums">$95</b></div><div class="strand" style="--soft:14px"><img src="img/braid-copper.webp" width="1800" height="189" alt="Copper braid" loading="lazy"><img src="img/braid-1400.webp" width="1400" height="147" alt="" loading="lazy"></div></li>
+    <li data-due="10"><div class="ln pad"><h3>Highlights</h3><span class="st"></span><b class="nums">$165</b></div><div class="strand" style="--soft:60px"><img src="img/braid-blonde.webp" width="1800" height="189" alt="Blonde braid" loading="lazy"><img src="img/braid-1400.webp" width="1400" height="147" alt="" loading="lazy"></div></li>
+    <li data-due="18" data-from="22"><div class="ln pad"><h3>Balayage</h3><span class="st"></span><b class="nums">$210</b></div><div class="strand" style="--soft:44%"><img src="img/braid-blonde.webp" width="1800" height="189" alt="Braid fading from brown to blonde" loading="lazy"><img src="img/braid-1400.webp" width="1400" height="147" alt="" loading="lazy"></div></li>
+    <li data-due="4"><div class="ln pad"><h3>Something loud</h3><span class="st"></span><b class="nums">$140</b></div><div class="strand" style="--soft:14px"><img src="img/braid-pink.webp" width="1800" height="189" alt="Hot pink braid" loading="lazy"><img src="img/braid-1400.webp" width="1400" height="147" alt="" loading="lazy"></div></li>
+  </ul>
+</section>
+
+<section class="chat" id="chair" aria-labelledby="chair-h">
+  <h2 class="pad" id="chair-h" style="max-width:none">Do you want to talk?</h2>
+  <div class="two" role="group" aria-label="Pick one, and we’ll put it on your booking">
+    <button type="button" data-chat="Talk to me" aria-pressed="false"><span class="pic"><img src="img/talk-800.webp" srcset="img/talk-800.webp 800w,img/talk-1600.webp 1600w" sizes="(max-width:899px) 100vw, 56vw" width="1600" height="1368" alt="A woman with long braids laughing against an orange wall" loading="lazy"></span><span class="say"><span class="word">Talk to me</span><span>We have stories. Some of them are about other salons.</span></span></button>
+    <button type="button" data-chat="Not a word" aria-pressed="false"><span class="pic"><img src="img/quiet-800.webp" srcset="img/quiet-800.webp 800w,img/quiet-1500.webp 1500w" sizes="(max-width:899px) 100vw, 45vw" width="1500" height="1755" alt="A client with her eyes closed while her hair is washed" loading="lazy"></span><span class="say"><span class="word">Not a word</span><span>You get a nod, a tea and an hour of nobody needing you.</span></span></button>
+  </div>
+</section>
+
+<section class="who" id="who" aria-labelledby="who-h">
+  <h2 class="pad hd" id="who-h">Whose chair?</h2>
+  <ul id="people">
+    <li class="open"><h3><button type="button" aria-expanded="true" aria-controls="p1" data-who="Ines"><span class="word">Ines</span><span>Long hair, and people who say “just a trim” and mean it.</span></button></h3><div class="fold" id="p1"><div><img src="img/ines-900.webp" srcset="img/ines-900.webp 900w,img/ines-2000.webp 2000w" sizes="100vw" width="2000" height="1106" alt="Ines, arms folded, in front of the mirrors" loading="lazy"></div></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="p2" data-who="Theo"><span class="word">Theo</span><span>Color. Will talk you out of black, once.</span></button></h3><div class="fold" id="p2"><div><img src="img/theo-900.webp" srcset="img/theo-900.webp 900w,img/theo-2000.webp 2000w" sizes="100vw" width="2000" height="1380" style="--y:62%" alt="Theo in a black apron" loading="lazy"></div></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="p3" data-who="Jo"><span class="word">Jo</span><span>Short hair, curls, and fixing what you did in the bathroom.</span></button></h3><div class="fold" id="p3"><div><img src="img/jo-900.webp" srcset="img/jo-900.webp 900w,img/jo-2000.webp 2000w" sizes="100vw" width="2000" height="1350" style="--y:70%" alt="Jo pointing a pair of scissors at the camera" loading="lazy"></div></div></li>
+  </ul>
+</section>
+
+<section class="rest pad" id="prices" aria-labelledby="prices-h">
+  <h2 id="prices-h">And the small stuff</h2>
+  <dl class="nums">
+    <div><dt>Bangs, between cuts</dt><dd>Free</dd></div>
+    <div><dt>Wash and blow-dry</dt><dd>$45</dd></div>
+    <div><dt>Curly cut, dry</dt><dd>$85</dd></div>
+    <div><dt>Gloss, for shine</dt><dd>$55</dd></div>
+    <div><dt>Hair up, for an occasion</dt><dd>$80</dd></div>
+    <div><dt>Undoing a home dye</dt><dd>from $120</dd></div>
+    <div><dt>Kids under ten</dt><dd>$28</dd></div>
+    <div><dt>Changing your mind in the chair</dt><dd>Free</dd></div>
+  </dl>
+  <p class="sm">Same price whoever you are. Longer or thicker hair can take more time, and we say so before we start.</p>
+</section>
+
+<section class="said" aria-label="A review">
+  <div class="pic"><img src="img/curls-1600.webp" srcset="img/curls-900.webp 900w,img/curls-1600.webp 1600w,img/curls-2400.webp 2400w" sizes="100vw" width="1600" height="1067" alt="A client with short dark curls smiling in the salon chair" loading="lazy"></div>
+  <div class="txt"><blockquote>“I showed her a photo of my dog. She said, no problem.”</blockquote><p>Marisol, <span data-city>Austin</span>. A sample review.</p></div>
+</section>
+
+<section class="book" id="book" aria-labelledby="book-h"><div class="in pad">
+  <div><h2 id="book-h">See you Sunday?</h2><p class="lead">Or another day. Tell us what you’re after and we’ll text you a time.</p><a class="call nums" href="tel:+15125550142" data-phone>(512) 555-0142</a>
+    <dl class="hrs nums"><div><dt>Sunday</dt><dd>10 to 5</dd></div><div><dt>Monday</dt><dd>Asleep</dd></div><div><dt>Tuesday to Friday</dt><dd>10 to 7</dd></div><div><dt>Saturday</dt><dd>9 to 5</dd></div></dl></div>
+  <div>
+    <form id="form" action="https://api.web3forms.com/submit" method="post" novalidate>
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="New request from the website">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <div><label class="f"><span>Your name</span><input id="f-name" name="name" autocomplete="name" required data-msg="Please add your name." aria-describedby="f-name-err"></label><p class="err" id="f-name-err"></p></div>
+      <div><label class="f"><span>Phone</span><input id="f-phone" name="phone" type="tel" autocomplete="tel" required data-msg="Please add a number we can text." aria-describedby="f-phone-err"></label><p class="err" id="f-phone-err"></p></div>
+      <label class="f"><span>What are we doing?</span><select id="f-what" name="what"><option id="o-cut">A cut, 4 inches off</option><option>All-over color</option><option>Highlights</option><option>Balayage</option><option>Something loud</option><option>Not sure, let’s talk</option></select></label>
+      <label class="f"><span>With whom?</span><select id="f-who" name="stylist"><option>Whoever’s free</option><option>Ines</option><option>Theo</option><option>Jo</option></select></label>
+      <label class="f"><span>In the chair</span><select id="f-chat" name="chat"><option>Either way</option><option>Talk to me</option><option>Not a word</option></select></label>
+      <label class="f"><span>Best day</span><select name="day"><option>Sunday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></label>
+      <p class="err wide" id="form-err" role="alert"></p>
+      <button class="go wide" type="submit">Text me a time</button>
+    </form>
+    <div class="thanks" id="thanks" hidden tabindex="-1" role="status"><h3 id="thanks-h">Thank you.</h3><p>We have your message and will call you back.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="ftr"><div class="fell" aria-hidden="true"><img src="img/braid-1400.webp" width="1400" height="147" alt="" loading="lazy"></div><div class="pad">
+  <p><b data-biz>Sunday Hair</b><br>Hair salon in <span data-city>Austin</span>. We sweep up, too.</p>
+  <p>© 2026 Sunday Hair. Your address, parking notes and cancellation policy go here.</p>
+</div></footer>
+
+<div class="bar-m" id="bar"><a href="tel:+15125550142">Call</a><a href="#book">Book a chair</a></div>
+
+<script>
+(function () {
+  // Your business: change it here (and in the page text, see README.txt).
+  var D = { biz: "Sunday Hair", city: "Austin", phone: "(512) 555-0142", label: "Hair Salon", tagline: "hair salon" };
+  // What the scissors say. Each line covers cuts up to that many inches.
+  var CUTS = [[1.5, "A dusting. You’ll know, and that’s the point.", "$58, 45 minutes."],
+    [3, "A trim. Nobody at work will notice.", "$58, 45 minutes."],
+    [6, "A proper cut. Somebody will say something.", "$74, about an hour."],
+    [10, "A change. Sleep on it, then come in.", "$88, 75 minutes."],
+    [14, "A new person. In two goes, so you can stop us halfway.", "$110, 90 minutes."]];
+  function clean(v, max) { return v ? String(v).replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max) : ""; }
+  function $(id) { return document.getElementById(id); }
+  function all(s, f) { Array.prototype.forEach.call(document.querySelectorAll(s), f); }
+  var biz = D.biz, city = D.city, phone = D.phone;
+  var bare = phone.replace(/\D/g, "");
+  if (bare.length === 11 && bare.charAt(0) === "1") bare = bare.slice(1);
+  if (bare.length === 10) phone = "(" + bare.slice(0, 3) + ") " + bare.slice(3, 6) + "-" + bare.slice(6);
+  var tel = bare.length === 10 ? "+1" + bare : phone.replace(/[^\d+]/g, "");
+  [["biz", biz], ["city", city], ["phone", phone]].forEach(function (p) { all("[data-" + p[0] + "]", function (e) { e.textContent = p[1]; }); });
+  all('a[href^="tel:"]', function (a) { a.setAttribute("href", "tel:" + tel); a.setAttribute("aria-label", a.textContent.trim() + (a.hasAttribute("data-phone") ? ", call " : ", ") + biz + (a.hasAttribute("data-phone") ? "" : " at " + phone)); });
+  document.title = biz + " | " + D.label + " in " + city;
+  document.querySelector('meta[name="description"]').setAttribute("content", biz + ": " + D.tagline + " in " + city + ".");
+
+  // the braid: inches run from the right-hand end, and the scissors stand where the slider says
+  var hero = $("top"), stage = $("stage"), inches = $("inches"), done = false, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var MAX = 14, from = 0, to = 0;
+  function at(n) { return from + (to - from) * (n - 1) / (MAX - 1); }
+  function lay() {
+    var w = hero.clientWidth, small = w < 900;
+    from = w * (small ? .9 : .955); to = w * (small ? .14 : .53);
+    stage.style.setProperty("--rl", to + "px"); stage.style.setProperty("--rr", (w - from) + "px");
+    var t = $("ticks"); t.textContent = "";
+    for (var n = 1; n <= MAX; n++) {
+      var i = document.createElement("i"); i.style.left = at(n) + "px";
+      if (n % 2 === 0) { i.className = "t"; var s = document.createElement("span"); s.textContent = n + (n === 2 ? " in" : ""); i.appendChild(s); }
+      t.appendChild(i);
+    }
+    put();
+  }
+  function words(n) { var f = n % 1, w = Math.floor(n); return (f ? w + (f === .5 ? "½" : f === .25 ? "¼" : "¾") : w) + (n === 1 ? " inch" : " inches"); }
+  function put() {
+    var n = +inches.value, c = CUTS.filter(function (x) { return n <= x[0]; })[0];
+    stage.style.setProperty("--x", at(n) + "px");
+    $("cut-n").textContent = words(n); $("cut-p").textContent = c[1] + " " + c[2];
+    inches.setAttribute("aria-valuetext", words(n)); $("o-cut").textContent = "A cut, " + words(n) + " off";
+  }
+  inches.addEventListener("input", function () { touched = true; put(); });
+  addEventListener("resize", lay); lay();
+  $("snip").addEventListener("click", function () {
+    touched = true; done = !done; hero.classList.toggle("done", done);
+    $("hero-h").textContent = done ? "There. That’s better." : "How much are we taking off?";
+    $("snip").textContent = done ? "Put it back" : "Cut it";
+    if (done) { $("cut-n").textContent = words(+inches.value) + ", gone"; $("cut-p").textContent = "In the real chair there’s no button for putting it back, so we ask twice."; $("f-what").selectedIndex = 0; } else put();
+  });
+  // on arrival the scissors walk in from the end, so it's clear they move
+  var touched = false;
+  if (!still) {
+    var goal = +inches.value, t0 = 0; inches.value = 1; put();
+    setTimeout(function () {
+      requestAnimationFrame(function step(t) {
+        if (touched) return;
+        t0 = t0 || t; var k = Math.min(1, (t - t0) / 1500), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        inches.value = 1 + (goal - 1) * e; put(); if (k < 1) requestAnimationFrame(step);
+      });
+    }, 500);
+  }
+
+  // roots: the natural braid lies over the dyed one and grows in from the left
+  var weeks = $("weeks"), shown = 0, run = 0;
+  function grow(w) {
+    all("#dye li", function (li) { li.querySelector(".strand").style.setProperty("--r", (+(li.dataset.from || 0) + w * 1.9 - .5) + "%"); });
+  }
+  function told() {
+    var w = +weeks.value;
+    $("wk-o").textContent = w === 0 ? "Today" : w === 1 ? "1 week later" : w + " weeks later"; weeks.setAttribute("aria-valuetext", $("wk-o").textContent);
+    all("#dye li", function (li) {
+      var due = +li.dataset.due; li.classList.toggle("due", w >= due);
+      li.querySelector(".st").textContent = w === 0 ? "Lasts about " + due + " weeks" : w < due * .6 ? "Still looks like you just left" : w < due ? "You’ll see it. Nobody else will" : w < due * 2 ? "Time to come in" : "We’ve seen worse. Come in";
+    });
+  }
+  weeks.addEventListener("input", function () { run++; shown = +weeks.value; told(); grow(shown); });
+  told(); grow(+weeks.value);
+  if (!still && "IntersectionObserver" in window) {
+    grow(0);
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      var me = run, a = 0;
+      requestAnimationFrame(function step(t) { if (me !== run) return; a = a || t; var k = Math.min(1, (t - a) / 1900); grow(+weeks.value * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); });
+    }, { threshold: .25 });
+    io.observe($("dye"));
+  }
+
+  // talk or not, and whose chair: both go on the booking
+  all("[data-chat]", function (b) { b.addEventListener("click", function () {
+    var on = b.getAttribute("aria-pressed") !== "true";
+    all("[data-chat]", function (o) { o.setAttribute("aria-pressed", String(o === b && on)); });
+    $("f-chat").value = on ? b.dataset.chat : "Either way";
+  }); });
+  all("#people button", function (b) { b.addEventListener("click", function () {
+    var li = b.closest("li"), on = !li.classList.contains("open");
+    all("#people li", function (o) { var y = o === li && on; o.classList.toggle("open", y); o.querySelector("button").setAttribute("aria-expanded", String(y)); });
+    if (on) $("f-who").value = b.dataset.who;
+  }); });
+
+  // form: checked here, then sent to your email through Web3Forms
+  var form = $("form"), thanks = $("thanks");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var first = null;
+    [$("f-name"), $("f-phone")].forEach(function (f) {
+      var bad = f.type === "tel" ? f.value.replace(/\D/g, "").length < 7 : !f.value.trim();
+      f.setAttribute("aria-invalid", bad ? "true" : "false");
+      $(f.id + "-err").textContent = bad ? f.getAttribute("data-msg") : "";
+      if (bad && !first) first = f;
+    });
+    if (first) { first.focus(); return; }
+    var btn = form.querySelector("[type=submit]"), oops = $("form-err"), label = btn.textContent;
+    oops.textContent = ""; btn.disabled = true; btn.textContent = "Sending";
+    fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.success) throw d;
+        $("thanks-h").textContent = "Thank you, " + clean(form.elements.name.value, 40).split(" ")[0] + ".";
+        form.hidden = true; thanks.hidden = false; thanks.focus();
+      })
+      .catch(function () { oops.textContent = "That didn’t send. Please try again, or call " + phone + "."; })
+      .then(function () { btn.disabled = false; btn.textContent = label; });
+  });
+
+  // phones: call bar after the first screen, not over the form
+  if ("IntersectionObserver" in window) {
+    var past = false, atForm = false, upd = function () { $("bar").classList.toggle("show", past && !atForm); };
+    new IntersectionObserver(function (es) { es.forEach(function (x) { past = !x.isIntersecting; }); upd(); }).observe(hero);
+    new IntersectionObserver(function (es) { es.forEach(function (x) { atForm = x.isIntersecting; }); upd(); }, { rootMargin: "0px 0px -30% 0px" }).observe($("book"));
+  }
+})();
+</script>
+<script>
+// Slide and scroll moves, run by scroll.js. Braids are pulled in from the side, and lines are cut open from the left.
+var MOVE = { ease: "cubic-bezier(.22,1,.36,1)", ms: 850, moves: [
+  ["#sun-h,#color-h,#chair-h,#who-h,#prices-h,#book-h,.said blockquote", "words up", { gap: 55, by: 80 }],
+  [".strand", "enterleft", { ms: 1500, gap: 130 }],
+  [".dye .ln", "fade", { delay: 300 }],
+  [".two button:first-child", "enterleft", { ms: 1200 }],
+  [".two button:last-child", "enterright", { ms: 1200 }],
+  ["#people .word", "left", { gap: 130, by: 200 }],
+  [".rest dl > div", "wiperight", { gap: 70, ms: 900 }],
+  [".said .pic img", "drift"],
+  ["#form > *", "up", { gap: 70, by: 50 }],
+  [".fell img", "right", { by: 500, ms: 1300 }]
+] };
+</script>
+<script src="scroll.js" defer></script>
+</body>
+</html>
