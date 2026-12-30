@@ -67,16 +67,19 @@ button{cursor:pointer}
 .table .go{margin-top:24px;min-height:66px;padding:0 36px;border-radius:33px;font-size:21px;font-weight:700}
 
 /* where does it hurt */
-.where{padding-top:var(--gap)}
-.where .pick{display:flex;flex-wrap:wrap;gap:2px clamp(20px,2vw,42px);margin:clamp(26px,2.8vw,48px) 0 clamp(30px,3.4vw,60px)}
+/* the question, the choices, the skeleton and the answer fit on one screen together */
+.where{padding-block:clamp(40px,3.6vw,72px) clamp(28px,2.6vw,52px)}
+.where h2{font-size:clamp(46px,4.9vw,96px)}
+.show{display:grid;grid-template-columns:min(62vw,max(560px,calc((100svh - 140px - 8.6vw)*2))) minmax(0,1fr);align-items:center}
+.where .pick{display:flex;flex-wrap:wrap;gap:2px clamp(20px,2vw,42px);margin:clamp(14px,1.2vw,24px) 0 clamp(18px,1.5vw,30px)}
 .where .pick button{border:0;background:none;padding:8px 0;font-family:var(--disp);font-size:clamp(25px,2.1vw,40px);letter-spacing:-.015em;line-height:1.15;color:var(--ink-2);border-bottom:4px solid transparent}
 .where .pick button:hover{color:var(--ink)}
 .where .pick [aria-pressed=true]{color:var(--ink);border-color:var(--pink)}
-.poses{position:relative;aspect-ratio:2;max-height:1150px;width:100%;background:var(--pink)}
+.poses{position:relative;aspect-ratio:2;width:100%;background:var(--pink)}
 .pose{position:absolute;inset:0}
-.do{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px clamp(36px,7vw,140px);padding-block:clamp(36px,4vw,72px) var(--gap)}
-.do h3{font-size:clamp(27px,2.4vw,42px);margin-bottom:12px}
-.do p{max-width:44ch;font-size:clamp(18px,1.4vw,23px)}
+.do{display:grid;gap:clamp(20px,2.2vw,44px);padding-left:clamp(28px,3.4vw,72px)}
+.do h3{font-size:clamp(26px,2vw,40px);margin-bottom:10px}
+.do p{max-width:36ch;font-size:clamp(18px,1.25vw,23px);line-height:1.45}
 
 /* the noise */
 .noise{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);background:var(--pink)}
@@ -131,9 +134,11 @@ button{cursor:pointer}
   .hero h1{top:62px;font-size:min(16cqw,13cqh);line-height:.9;padding-inline:var(--pad)}
   .table{position:static;width:auto;background:var(--sand)}.table .pad{padding:18px var(--pad) 22px}
   .table b{font-size:24px;margin-bottom:6px}.table p{font-size:19px}.table .go{width:100%;margin-top:16px;min-height:62px}
-  .where .pick{gap:0 22px}.where .pick button{font-size:26px}
-  .poses{aspect-ratio:1.15}
-  .do,.noise,.not,.dance .txt,.ftr .pad{grid-template-columns:minmax(0,1fr)}
+  .where{padding-block:28px 64px}.where h2{font-size:min(10vw,64px)}
+  .where .pick{gap:0 20px;margin:8px 0 14px}.where .pick button{font-size:22px;padding:6px 0 4px}
+  .show{grid-template-columns:minmax(0,1fr)}.poses{aspect-ratio:1.15;width:min(80vw,60svh)}
+  .do{gap:26px;padding:18px var(--pad) 0}.do h3{font-size:27px;margin-bottom:6px}
+  .noise,.not,.dance .txt,.ftr .pad{grid-template-columns:minmax(0,1fr)}
   .noise .pic{min-height:0;aspect-ratio:1.1}.noise .txt{padding:52px var(--pad) 72px}
   .six ol{--h:56px}
   .six li{grid-template-columns:112px minmax(0,1fr);gap:2px 20px;padding-block:0 26px;align-items:start;position:relative}
@@ -173,8 +178,8 @@ button{cursor:pointer}
 
 <section class="where" id="where" aria-labelledby="where-h">
   <div class="pad"><h2 id="where-h">Where does it hurt?</h2><div class="pick" id="pick" role="group" aria-label="Pick a place"><button type="button" data-p="neck">My neck</button><button type="button" data-p="shoulders">Between my shoulders</button><button type="button" data-p="back">My low back</button><button type="button" data-p="hip">My hip</button><button type="button" data-p="leg">It goes down my leg</button><button type="button" data-p="all">All of it</button></div></div>
-  <div class="poses" id="poses"><div class="pose" data-p="neck" hidden><picture><source media="(max-width:899px)" srcset="img/p59-m-560.webp 560w,img/p59-m-1040.webp 1040w" sizes="100vw"><img src="img/p59-1900.webp" srcset="img/p59-1200.webp 1200w,img/p59-1900.webp 1900w,img/p59-2700.webp 2700w" sizes="100vw" width="1900" height="950" alt="A skeleton leaning back with its hands behind its head" loading="lazy" decoding="async"></picture></div><div class="pose" data-p="shoulders" hidden><picture><source media="(max-width:899px)" srcset="img/p63-m-560.webp 560w,img/p63-m-1040.webp 1040w" sizes="100vw"><img src="img/p63-1900.webp" srcset="img/p63-1200.webp 1200w,img/p63-1900.webp 1900w,img/p63-2700.webp 2700w" sizes="100vw" width="1900" height="950" alt="A skeleton reaching both arms out to one side" loading="lazy" decoding="async"></picture></div><div class="pose" data-p="back" hidden><picture><source media="(max-width:899px)" srcset="img/p60-m-560.webp 560w,img/p60-m-1040.webp 1040w" sizes="100vw"><img src="img/p60-1900.webp" srcset="img/p60-1200.webp 1200w,img/p60-1900.webp 1900w,img/p60-2700.webp 2700w" sizes="100vw" width="1900" height="950" alt="A skeleton on hands and knees with one leg straight out behind" loading="lazy" decoding="async"></picture></div><div class="pose" data-p="hip" hidden><picture><source media="(max-width:899px)" srcset="img/p56-m-560.webp 560w,img/p56-m-1040.webp 1040w" sizes="100vw"><img src="img/p56-1900.webp" srcset="img/p56-1200.webp 1200w,img/p56-1900.webp 1900w,img/p56-2700.webp 2700w" sizes="100vw" width="1900" height="950" alt="A skeleton in a long lunge with one arm out in front" loading="lazy" decoding="async"></picture></div><div class="pose" data-p="leg" hidden><picture><source media="(max-width:899px)" srcset="img/p64-m-560.webp 560w,img/p64-m-1040.webp 1040w" sizes="100vw"><img src="img/p64-1900.webp" srcset="img/p64-1200.webp 1200w,img/p64-1900.webp 1900w,img/p64-2700.webp 2700w" sizes="100vw" width="1900" height="950" alt="A skeleton sitting on the floor with its legs apart" loading="lazy" decoding="async"></picture></div><div class="pose" data-p="all" hidden><picture><source media="(max-width:899px)" srcset="img/p55-m-560.webp 560w,img/p55-m-1040.webp 1040w" sizes="100vw"><img src="img/p55-1900.webp" srcset="img/p55-1200.webp 1200w,img/p55-1900.webp 1900w,img/p55-2700.webp 2700w" sizes="100vw" width="1900" height="950" alt="A skeleton balancing on one arm in a very showy side plank" loading="lazy" decoding="async"></picture></div></div>
-  <div class="do pad" role="status"><div><h3>Try this tonight</h3><p id="p-home"></p></div><div><h3>Still there on Monday?</h3><p id="p-here"></p></div></div>
+  <div class="show"><div class="poses" id="poses"><div class="pose" data-p="neck" hidden><picture><source media="(max-width:899px)" srcset="img/p59-m-560.webp 560w,img/p59-m-1040.webp 1040w" sizes="100vw"><img src="img/p59-1900.webp" srcset="img/p59-1200.webp 1200w,img/p59-1900.webp 1900w,img/p59-2700.webp 2700w" sizes="100vw" width="1900" height="950" alt="A skeleton leaning back with its hands behind its head" loading="lazy" decoding="async"></picture></div><div class="pose" data-p="shoulders" hidden><picture><source media="(max-width:899px)" srcset="img/p63-m-560.webp 560w,img/p63-m-1040.webp 1040w" sizes="100vw"><img src="img/p63-1900.webp" srcset="img/p63-1200.webp 1200w,img/p63-1900.webp 1900w,img/p63-2700.webp 2700w" sizes="100vw" width="1900" height="950" alt="A skeleton reaching both arms out to one side" loading="lazy" decoding="async"></picture></div><div class="pose" data-p="back" hidden><picture><source media="(max-width:899px)" srcset="img/p60-m-560.webp 560w,img/p60-m-1040.webp 1040w" sizes="100vw"><img src="img/p60-1900.webp" srcset="img/p60-1200.webp 1200w,img/p60-1900.webp 1900w,img/p60-2700.webp 2700w" sizes="100vw" width="1900" height="950" alt="A skeleton on hands and knees with one leg straight out behind" loading="lazy" decoding="async"></picture></div><div class="pose" data-p="hip" hidden><picture><source media="(max-width:899px)" srcset="img/p56-m-560.webp 560w,img/p56-m-1040.webp 1040w" sizes="100vw"><img src="img/p56-1900.webp" srcset="img/p56-1200.webp 1200w,img/p56-1900.webp 1900w,img/p56-2700.webp 2700w" sizes="100vw" width="1900" height="950" alt="A skeleton in a long lunge with one arm out in front" loading="lazy" decoding="async"></picture></div><div class="pose" data-p="leg" hidden><picture><source media="(max-width:899px)" srcset="img/p64-m-560.webp 560w,img/p64-m-1040.webp 1040w" sizes="100vw"><img src="img/p64-1900.webp" srcset="img/p64-1200.webp 1200w,img/p64-1900.webp 1900w,img/p64-2700.webp 2700w" sizes="100vw" width="1900" height="950" alt="A skeleton sitting on the floor with its legs apart" loading="lazy" decoding="async"></picture></div><div class="pose" data-p="all" hidden><picture><source media="(max-width:899px)" srcset="img/p55-m-560.webp 560w,img/p55-m-1040.webp 1040w" sizes="100vw"><img src="img/p55-1900.webp" srcset="img/p55-1200.webp 1200w,img/p55-1900.webp 1900w,img/p55-2700.webp 2700w" sizes="100vw" width="1900" height="950" alt="A skeleton balancing on one arm in a very showy side plank" loading="lazy" decoding="async"></picture></div></div>
+  <div class="do pad" role="status"><div><h3>Try this tonight</h3><p id="p-home"></p></div><div><h3>Still there on Monday?</h3><p id="p-here"></p></div></div></div>
 </section>
 
 <section class="noise" id="noise" aria-labelledby="noise-h">
@@ -309,7 +314,7 @@ button{cursor:pointer}
 var MOVE = { ease: "cubic-bezier(.22,1,.36,1)", ms: 1000, moves: [
   ["#where-h,#noise-h,#six-h,#not-h,#dance-h,#book-h", "stretch", { ms: 1300 }],
   ["#pick button", "pop", { gap: 80, by: 0.7 }],
-  ["#poses", "enterright", { ms: 1500 }],
+  ["#poses", "enterleft", { ms: 1300 }],
   [".do > div", "up", { gap: 140 }],
   [".noise .pic", "wipeup", { ms: 1200, ease: "cubic-bezier(.65,0,.35,1)" }],
   [".noise .lead", "right", { gap: 160, by: 90 }],
