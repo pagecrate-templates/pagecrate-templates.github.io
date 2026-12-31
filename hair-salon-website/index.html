@@ -210,8 +210,13 @@ button{cursor:pointer}
   .pad{padding-inline:var(--side)}.hdr .pad{padding-inline:var(--pad)}
   h2{font-size:clamp(42px,4.2vw,76px)}
   .lead{font-size:clamp(19px,1.3vw,22px)}
-  .hero h1{font-size:min(8.4cqw,13.6cqh);top:90px}
-  .read .word{font-size:clamp(32px,3cqw,56px)}
+  /* first screen: the braid sits halfway between the headline and the words below it, so the ruler never meets either, on short screens too */
+  .hero{min-height:560px}
+  .hero h1{font-size:min(6.6cqw,20cqh - 52px);top:80px;white-space:nowrap}
+  .stage{--top:calc(86px + min(6.6cqw,20cqh - 52px)*.94 + 42px + var(--bw)*.058);--low:calc(100cqh - 90px - clamp(20px,4cqh,56px) - clamp(32px,3cqw,56px) - clamp(17px,1.3cqw,22px)*2.8 - var(--bw)*.05);--cy:max(47cqh,calc((var(--top) + var(--low))/2))}
+  .sc{height:70cqh}.ticks{top:calc(var(--cy) - var(--bw)*.058)}
+  .read{bottom:clamp(20px,4cqh,56px);width:min(41cqw,600px)}
+  .read .word{font-size:clamp(32px,3cqw,56px)}.read p{margin-top:10px;min-height:2.8em}.read .do{margin-top:16px}
   .sun{padding-block:clamp(52px,4.6vw,88px)}
   .sun,.roots .top{align-items:center}
   /* roots: the braids come in from the left edge, the words stand beside them */
