@@ -38,7 +38,7 @@ input[type=color]{width:58px;height:44px;padding:0;border:1px solid #7D8C83;back
 <p class="name"><a href="/">Pagecrate</a><a href="/3d-coffee-roaster/">Coffee website template, $49</a></p>
 <h1>Coffee bag mockup maker</h1>
 <p class="lead">Put your label on the bag, turn it, and save the picture. It’s free, with no account and no watermark, and you can use the pictures in your shop. Your artwork stays in your browser.</p>
-<p class="hint" id="kit" style="margin-bottom:16px">Printing labels for several coffees? <a href="https://sathvik646.gumroad.com/l/coffee-label-kit">The label kit has 12 designs, $5 or more</a></p>
+<p class="hint" id="kit" style="margin-bottom:16px">Printing labels for several coffees? <a href="https://sathvik646.gumroad.com/l/coffee-label-kit?utm_source=bagmaker&amp;utm_medium=site&amp;utm_campaign=labelkit">The label kit has 12 designs, $5</a></p>
 <form id="controls">
 <fieldset><legend>Label</legend>
 <label class="up"><input type="file" name="file" accept="image/*">Use your own artwork (PNG, JPG, SVG)</label>
@@ -67,7 +67,7 @@ input[type=color]{width:58px;height:44px;padding:0;border:1px solid #7D8C83;back
 <button class="btn" type="button" id="save">Save the PNG</button><p id="say" role="status"></p><p class="hint" id="blank">Rather use Photoshop or Canva? <a href="https://sathvik646.gumroad.com/l/blank-coffee-bags">Get 15 blank bags as PNGs, free</a></p></fieldset>
 <fieldset><legend>Print the label</legend><p class="hint">Got plain bags already? Save the label as a PDF and print it on sticker paper. Using a small label printer? Pick the width it prints.</p>
 <div class="seg" role="radiogroup" aria-label="Printed width"><label><input type="radio" name="wide" value="full" checked><span>3.25 in</span></label><label><input type="radio" name="wide" value="72"><span>72 mm</span></label><label><input type="radio" name="wide" value="48"><span>48 mm</span></label></div>
-<label class="check typed"><input type="checkbox" name="mono">Print it black on white</label><button class="btn line" type="button" id="print">Save the label PDF</button><p id="sayprint" role="status"></p><p class="hint">This prints one label. For a full sheet with different coffees on it, there’s <a href="https://sathvik646.gumroad.com/l/coffee-label-kit">a label kit</a>, $5 or more.</p></fieldset>
+<label class="check typed"><input type="checkbox" name="mono">Print it black on white</label><button class="btn line" type="button" id="print">Save the label PDF</button><p id="sayprint" role="status"></p><p class="hint">This prints one label. For a full sheet with different coffees on it, there’s <a href="https://sathvik646.gumroad.com/l/coffee-label-kit?utm_source=bagmaker&amp;utm_medium=site&amp;utm_campaign=labelkit">a label kit</a>, $5.</p></fieldset>
 </form>
 <div class="site"><p><b>Need a website to sell it on?</b></p><p>We also sell a 3D coffee roaster website template. Shoppers roast the beans themselves, then order a bag. It’s $49 once, with no monthly fee.</p><p><a href="/3d-coffee-roaster/">Try the coffee roaster site</a></p></div>
 </main>
@@ -79,7 +79,7 @@ input[type=color]{width:58px;height:44px;padding:0;border:1px solid #7D8C83;back
 document.querySelectorAll('#save,#print').forEach(b => b.addEventListener('click', () => setTimeout(() => {
   let n = document.querySelector('.after');
   if (!n) { n = document.createElement('p'); n.className = 'after';
-    n.innerHTML = '<a href="https://sathvik646.gumroad.com/l/coffee-label-kit"><img src="label-kit.jpg" width="720" height="287" alt="Twelve coffee labels in different designs"></a>Need a label for every coffee? The label kit has 12 more designs and prints a mixed sheet.<br><a href="https://sathvik646.gumroad.com/l/coffee-label-kit">Get the label kit, $5 or more</a><br><a href="https://sathvik646.gumroad.com/l/blank-coffee-bags">Or take 15 blank bag pictures, free</a>'; }
+    n.innerHTML = '<a href="https://sathvik646.gumroad.com/l/coffee-label-kit?utm_source=bagmaker&amp;utm_medium=site&amp;utm_campaign=labelkit"><img src="label-kit.jpg" width="720" height="287" alt="Twelve coffee labels in different designs"></a>Need a label for every coffee? The label kit has 12 more designs and prints a mixed sheet.<br><a href="https://sathvik646.gumroad.com/l/coffee-label-kit?utm_source=bagmaker&amp;utm_medium=site&amp;utm_campaign=labelkit">Get the label kit, $5</a><br><a href="https://sathvik646.gumroad.com/l/blank-coffee-bags">Or take 15 blank bag pictures, free</a>'; }
   b.closest('fieldset').append(n);
   document.querySelector('#blank').hidden = b.id === 'save';
 }, 1200)));
